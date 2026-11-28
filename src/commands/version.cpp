@@ -40,7 +40,6 @@ console_result version::invoke(std::ostream& output, std::ostream&)
 {
     output << BX_VERSION_HEADER << std::endl;
     output << "secp256k1............ " << system::secp256k1_library() << std::endl;
-    output << "tls.................. " << network::tls_library() << std::endl;
     output << "libbitcoin-system.... " << thumb(system::build_version()) << std::endl;
     output << "libbitcoin-network... " << thumb(network::build_version()) << std::endl;
     output << "libbitcoin-explorer.. " << thumb(explorer::build_version()) << std::endl;
