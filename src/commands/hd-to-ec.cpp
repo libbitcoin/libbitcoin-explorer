@@ -32,21 +32,21 @@ using namespace bc::system::config;
 console_result hd_to_ec::invoke(std::ostream& output, std::ostream& error)
 {
     // Bound parameters.
-    const auto& key = get_hd_key_argument();
+    const wallet::hd_key& key = get_hd_key_argument();
     const auto private_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
 
-    const auto key_version = key.version();
+    const auto key_version = from_big_endian<uint32_t>(key);
     if (key_version != private_version && key_version != public_version)
     {
         error << BX_HD_TO_EC_VERSION_MISMATCH << std::endl;
         return console_result::failure;
     }
 
-    if (key.version() == private_version)
+    if (key_version == private_version)
     {
         const auto prefixes = wallet::hd_private::to_prefixes(
-            key.version(), public_version);
+            key_version, public_version);
 
         // Create the private key from hd_key and the public version.
         const auto private_key = wallet::hd_private(key, prefixes);
