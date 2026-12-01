@@ -19,6 +19,7 @@
 #ifndef BX_CLIENT_HPP
 #define BX_CLIENT_HPP
 
+#include <filesystem>
 #include <functional>
 #include <string>
 #include <bitcoin/system.hpp>
@@ -35,9 +36,24 @@ class BCX_API client
 public:
     typedef std::function<bool(const system::json::value&)> notifier;
 
+    /// Transport security and authorization (https and wss urls are secured).
+    struct security
+    {
+        /// Directory of trusted server certificates (*.PEM), none unanchored.
+        std::filesystem::path cert_auth;
+
+        /// Client certificate and private key files (.PEM), for client auth.
+        std::filesystem::path cert_path;
+        std::filesystem::path key_path;
+        std::string key_pass;
+
+        /// The 'username:password' basic authorization, none if empty.
+        std::string credential;
+    };
+
     /// Construct a client for the given service url.
     client(const system::config::url& url, uint8_t retries,
-        uint16_t timeout_seconds) NOEXCEPT;
+        uint16_t timeout_seconds, const security& secure={}) NOEXCEPT;
 
     /// Construct a client for the command's server, from the url argument
     /// when it specifies a port and otherwise from the url setting.
@@ -65,6 +81,7 @@ private:
     const system::config::url url_;
     const uint8_t retries_;
     const uint16_t timeout_seconds_;
+    const security security_;
 };
 
 /// The native interface path of a block, by hash unless the hash is null

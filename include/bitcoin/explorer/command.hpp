@@ -239,6 +239,31 @@ public:
             "server.connect_timeout_seconds",
             po::setting(&setting_.server.connect_timeout_seconds)->default_value(5),
             "The time limit for connection establishment, defaults to 5."
+        )
+        (
+            "server.cert_auth",
+            po::setting(&setting_.server.cert_auth),
+            "The trusted server certificate directory (*.PEM), enables server authentication."
+        )
+        (
+            "server.cert_path",
+            po::setting(&setting_.server.cert_path),
+            "The path to the client certificate file (.PEM), enables client authentication."
+        )
+        (
+            "server.key_path",
+            po::setting(&setting_.server.key_path),
+            "The path to the client private key file (.PEM), for client authentication."
+        )
+        (
+            "server.key_pass",
+            po::secret(&setting_.server.key_pass),
+            "The password to decrypt the client private key file (.PEM), optional."
+        )
+        (
+            "server.credential",
+            po::secret(&setting_.server.credential),
+            "The 'username:password' authorization (not secure)."
         );
     }
 
@@ -504,6 +529,86 @@ public:
         setting_.server.connect_timeout_seconds = value;
     }
 
+    /**
+     * Get the value of the server.cert_auth setting.
+     */
+    virtual std::filesystem::path get_server_cert_auth_setting() const
+    {
+        return setting_.server.cert_auth;
+    }
+
+    /**
+     * Set the value of the server.cert_auth setting.
+     */
+    virtual void set_server_cert_auth_setting(std::filesystem::path value)
+    {
+        setting_.server.cert_auth = value;
+    }
+
+    /**
+     * Get the value of the server.cert_path setting.
+     */
+    virtual std::filesystem::path get_server_cert_path_setting() const
+    {
+        return setting_.server.cert_path;
+    }
+
+    /**
+     * Set the value of the server.cert_path setting.
+     */
+    virtual void set_server_cert_path_setting(std::filesystem::path value)
+    {
+        setting_.server.cert_path = value;
+    }
+
+    /**
+     * Get the value of the server.key_path setting.
+     */
+    virtual std::filesystem::path get_server_key_path_setting() const
+    {
+        return setting_.server.key_path;
+    }
+
+    /**
+     * Set the value of the server.key_path setting.
+     */
+    virtual void set_server_key_path_setting(std::filesystem::path value)
+    {
+        setting_.server.key_path = value;
+    }
+
+    /**
+     * Get the value of the server.key_pass setting.
+     */
+    virtual std::string get_server_key_pass_setting() const
+    {
+        return setting_.server.key_pass;
+    }
+
+    /**
+     * Set the value of the server.key_pass setting.
+     */
+    virtual void set_server_key_pass_setting(std::string value)
+    {
+        setting_.server.key_pass = value;
+    }
+
+    /**
+     * Get the value of the server.credential setting.
+     */
+    virtual std::string get_server_credential_setting() const
+    {
+        return setting_.server.credential;
+    }
+
+    /**
+     * Set the value of the server.credential setting.
+     */
+    virtual void set_server_credential_setting(std::string value)
+    {
+        setting_.server.credential = value;
+    }
+
 protected:
 
     /**
@@ -582,13 +687,23 @@ private:
             server()
               : url(),
                 connect_retries(),
-                connect_timeout_seconds()
+                connect_timeout_seconds(),
+                cert_auth(),
+                cert_path(),
+                key_path(),
+                key_pass(),
+                credential()
             {
             }
 
             system::config::url url;
             explorer::config::byte connect_retries;
             uint16_t connect_timeout_seconds;
+            std::filesystem::path cert_auth;
+            std::filesystem::path cert_path;
+            std::filesystem::path key_path;
+            std::string key_pass;
+            std::string credential;
         } server;
 
         setting()

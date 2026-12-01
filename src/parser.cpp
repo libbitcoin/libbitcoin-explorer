@@ -73,6 +73,26 @@ void parser::load_command_variables(std::istream& input, int argc,
         instance_.load_fallbacks(input, variables_);
 }
 
+void parser::root_paths()
+{
+    const auto file = get_config_option(BX_CONFIG_VARIABLE);
+    if (file.empty())
+        return;
+
+    const auto root = file.parent_path();
+    const auto relative = [&](const std::filesystem::path& path)
+    {
+        return path.empty() ? path : root / path;
+    };
+
+    instance_.set_server_cert_auth_setting(
+        relative(instance_.get_server_cert_auth_setting()));
+    instance_.set_server_cert_path_setting(
+        relative(instance_.get_server_cert_path_setting()));
+    instance_.set_server_key_path_setting(
+        relative(instance_.get_server_key_path_setting()));
+}
+
 bool parser::parse(std::string& out_error, std::istream& input,
     int argc, const char* argv[])
 {
@@ -93,6 +113,7 @@ bool parser::parse(std::string& out_error, std::istream& input,
 
             // Set variable defaults, send notifications and update bound vars.
             notify(variables_);
+            root_paths();
 
             // Set the instance defaults from config values.
             instance_.set_defaults_from_config(variables_);

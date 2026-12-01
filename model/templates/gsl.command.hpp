@@ -184,7 +184,7 @@ public:
 .       identifiers = section + "." + name
 .       variable = "setting_.$(section:lower,c).$(name:lower,c)"
 .       expression = setting_semantic(type, is_xml_true(required),\
-            is_xml_true(multiple), variable, default)
+            is_xml_true(multiple), is_xml_true(secret), variable, default)
         (
             "$(identifiers)",
             $(expression),

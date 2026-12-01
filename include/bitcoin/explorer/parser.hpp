@@ -57,6 +57,9 @@ protected:
     virtual void load_command_variables(std::istream& input, int argc,
         const char* argv[]);
 
+    /// Root relative setting paths at the configuration file directory.
+    virtual void root_paths();
+
     // Expose polymorphic load_command_variables method from base.
     using system::options::parser::load_command_variables;
 

@@ -45,6 +45,11 @@
     <setting name="url" type="url" default="http://mainnet.libbitcoin.net:8181" description="The URL of the Libbitcoin server native interface." />
     <setting name="connect_retries" type="byte" default="0" description="The number of times to retry contacting a server, defaults to 0." />
     <setting name="connect_timeout_seconds" default="5" type="uint16_t" description="The time limit for connection establishment, defaults to 5." />
+    <setting name="cert_auth" type="path" description="The trusted server certificate directory (*.PEM), enables server authentication." />
+    <setting name="cert_path" type="path" description="The path to the client certificate file (.PEM), enables client authentication." />
+    <setting name="key_path" type="path" description="The path to the client private key file (.PEM), for client authentication." />
+    <setting name="key_pass" type="string" secret="true" description="The password to decrypt the client private key file (.PEM), optional." />
+    <setting name="credential" type="string" secret="true" description="The 'username:password' authorization (not secure)." />
   </configuration>
 
   <!-- General resources. -->
