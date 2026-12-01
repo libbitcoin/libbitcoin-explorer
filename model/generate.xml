@@ -422,6 +422,18 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
   </command>
 
+  <command symbol="fetch-spend" output="point" category="ONLINE" network="true" description="Get the input point that spends the output, from the confirmed chain. Requires a Libbitcoin server connection.">
+    <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
+    <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-spenders" output="point_list" category="ONLINE" network="true" description="Get the input points of all known transactions that spend the output, confirmed or not. Requires a Libbitcoin server connection.">
+    <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
+    <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">
     <option name="witness" description="Include witness as applicable." />
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN." />

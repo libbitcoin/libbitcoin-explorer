@@ -805,6 +805,40 @@ BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__fetch_spend__round_trips)
+{
+    fetch_spend command;
+
+    const uint32_t index_argument{ 42 };
+    command.set_index_argument(index_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
+
+    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_argument(hash_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_spenders__round_trips)
+{
+    fetch_spenders command;
+
+    const uint32_t index_argument{ 42 };
+    command.set_index_argument(index_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
+
+    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_argument(hash_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__fetch_tx__round_trips)
 {
     fetch_tx command;

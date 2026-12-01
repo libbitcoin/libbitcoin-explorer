@@ -500,6 +500,22 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_history__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__fetch_spend__returns_expected_values)
+{
+    fetch_spend command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_spenders__returns_expected_values)
+{
+    fetch_spenders command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__fetch_tx__returns_expected_values)
 {
     fetch_tx command;

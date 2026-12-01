@@ -201,6 +201,12 @@
     <ClCompile Include="..\..\..\..\test\commands\fetch-history.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\test\commands\fetch-spend.cpp">
+      <Filter>src\commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\test\commands\fetch-spenders.cpp">
+      <Filter>src\commands</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\test\commands\fetch-tx-index.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>

@@ -121,6 +121,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-header.cpp \
     ${srcdir}/../../src/commands/fetch-height.cpp \
     ${srcdir}/../../src/commands/fetch-history.cpp \
+    ${srcdir}/../../src/commands/fetch-spend.cpp \
+    ${srcdir}/../../src/commands/fetch-spenders.cpp \
     ${srcdir}/../../src/commands/fetch-tx-index.cpp \
     ${srcdir}/../../src/commands/fetch-tx.cpp \
     ${srcdir}/../../src/commands/fetch-utxo.cpp \
@@ -298,6 +300,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-height.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-history.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-spend.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-spenders.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx-index.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-utxo.hpp \
@@ -511,6 +515,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-header.cpp \
     ${srcdir}/../../test/commands/fetch-height.cpp \
     ${srcdir}/../../test/commands/fetch-history.cpp \
+    ${srcdir}/../../test/commands/fetch-spend.cpp \
+    ${srcdir}/../../test/commands/fetch-spenders.cpp \
     ${srcdir}/../../test/commands/fetch-tx-index.cpp \
     ${srcdir}/../../test/commands/fetch-tx.cpp \
     ${srcdir}/../../test/commands/fetch-utxo.cpp \

@@ -322,6 +322,16 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_history__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_history::symbol(), "fetch-history");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__fetch_spend__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_spend::symbol(), "fetch-spend");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_spenders__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_spenders::symbol(), "fetch-spenders");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__fetch_tx__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_tx::symbol(), "fetch-tx");

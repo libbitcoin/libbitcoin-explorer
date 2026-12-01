@@ -322,6 +322,16 @@ BC_AUTO_TEST_CASE(generated__find__fetch_history__returns_object)
     BC_REQUIRE(find("fetch-history") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__fetch_spend__returns_object)
+{
+    BC_REQUIRE(find("fetch-spend") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_spenders__returns_object)
+{
+    BC_REQUIRE(find("fetch-spenders") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__fetch_tx__returns_object)
 {
     BC_REQUIRE(find("fetch-tx") != nullptr);

@@ -66,6 +66,8 @@ _bx()
         fetch-header
         fetch-height
         fetch-history
+        fetch-spend
+        fetch-spenders
         fetch-tx
         fetch-tx-index
         fetch-utxo
