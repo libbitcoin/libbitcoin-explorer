@@ -373,6 +373,15 @@
     <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
   </command>
 
+  <command symbol="fetch-block-tx" category="ONLINE" output="transaction" network="true" description="Get the transaction at the specified position of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="POSITION" required="true" type="uint32_t" description="The position of the transaction within the block, zero for the coinbase."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="witness" description="Include witness as applicable." />
+  </command>
+
   <command symbol="fetch-filter" category="ONLINE" output="compact_filter" network="true" description="Get the compact filter of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>

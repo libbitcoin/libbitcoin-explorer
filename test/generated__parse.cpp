@@ -975,6 +975,28 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_height__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__fetch_block_tx__okay)
+{
+    fetch_block_tx command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-block-tx",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--witness",
+        "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
 {
     fetch_filter command;

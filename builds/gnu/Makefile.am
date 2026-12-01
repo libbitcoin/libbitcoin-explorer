@@ -114,6 +114,7 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-balance.cpp \
     ${srcdir}/../../src/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../src/commands/fetch-block-height.cpp \
+    ${srcdir}/../../src/commands/fetch-block-tx.cpp \
     ${srcdir}/../../src/commands/fetch-block.cpp \
     ${srcdir}/../../src/commands/fetch-filter-hash.cpp \
     ${srcdir}/../../src/commands/fetch-filter-header.cpp \
@@ -293,6 +294,7 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-balance.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-hashes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-height.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-hash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-header.hpp \
@@ -508,6 +510,7 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-balance.cpp \
     ${srcdir}/../../test/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../test/commands/fetch-block-height.cpp \
+    ${srcdir}/../../test/commands/fetch-block-tx.cpp \
     ${srcdir}/../../test/commands/fetch-block.cpp \
     ${srcdir}/../../test/commands/fetch-filter-hash.cpp \
     ${srcdir}/../../test/commands/fetch-filter-header.cpp \

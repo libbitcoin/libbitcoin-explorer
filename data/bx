@@ -60,6 +60,7 @@ _bx()
         fetch-block
         fetch-block-hashes
         fetch-block-height
+        fetch-block-tx
         fetch-filter
         fetch-filter-hash
         fetch-filter-header
@@ -230,6 +231,9 @@ _bx()
             ;;
         fetch-block-hashes)
             options="--hash -s --height -t --candidate -c"
+            ;;
+        fetch-block-tx)
+            options="--hash -s --height -t --candidate -c --witness -w"
             ;;
         fetch-filter)
             options="--hash -s --height -t --candidate -c --type -f"
