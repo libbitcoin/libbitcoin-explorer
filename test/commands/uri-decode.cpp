@@ -38,7 +38,7 @@ BC_AUTO_TEST_SUITE(uri_decode__invoke)
 
 #define URI_DECODE_WITNESS_ADDRESS "{\"uri\":{\"address\":\"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\",\"scheme\":\"bitcoin\"}}\n"
 
-#define URI_DECODE_AMOUNT"{\"uri\":{\"amount\":10000120000,\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_AMOUNT "{\"uri\":{\"amount\":10000120000,\"scheme\":\"bitcoin\"}}\n"
 
 #define URI_DECODE_LABEL "{\"uri\":{\"label\":\"&=\\\\n#\",\"scheme\":\"bitcoin\"}}\n"
 
