@@ -19,6 +19,7 @@
 #include "http_server.hpp"
 
 #include <array>
+#include <mutex>
 #include <string>
 #include <vector>
 #include <bitcoin/explorer.hpp>
@@ -74,6 +75,12 @@ http_server::~http_server() NOEXCEPT
 std::string http_server::url() const NOEXCEPT
 {
     return "http://" BX_TEST_HTTP_AUTHORITY;
+}
+
+std::string http_server::target() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return target_;
 }
 
 void http_server::accept() NOEXCEPT
@@ -155,6 +162,12 @@ void http_server::handle_accept(const code& ec) NOEXCEPT
     http::read(peer_, buffer, request, result);
     if (result == bc::network::error::upgrade)
         result.clear();
+
+    {
+        const std::lock_guard lock{ mutex_ };
+        const auto target = request.target();
+        target_.assign(target.data(), target.size());
+    }
 
     if (!result)
     {
