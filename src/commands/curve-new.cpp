@@ -49,7 +49,7 @@ console_result curve_new::invoke(std::ostream& output, std::ostream& error)
 
     x25519::key secret{};
     x25519::key point{};
-    std::copy_n(entropy.begin(), x25519::key_size, secret.begin());
+    std::copy_n(entropy.cbegin(), x25519::key_size, secret.begin());
 
     std::string private_key{};
     std::string public_key{};

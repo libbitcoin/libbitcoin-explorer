@@ -39,9 +39,9 @@ console_result ec_add_secrets::invoke(std::ostream& output, std::ostream& error)
 
     ec_secret sum(secrets.front());
 
-    const auto end = secrets.end();
+    const auto end = secrets.cend();
 
-    for (auto secret = std::next(secrets.begin()); secret != end; ++secret)
+    for (auto secret = std::next(secrets.cbegin()); secret != end; ++secret)
     {
         // Elliptic curve function (INTEGER + INTEGER) % curve-order.
         if (!system::ec_add(sum, *secret))

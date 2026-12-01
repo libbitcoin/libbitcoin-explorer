@@ -56,7 +56,7 @@ std::istream& operator>>(std::istream& input, bytes& argument)
 std::ostream& operator<<(std::ostream& output, const bytes& argument)
 {
     std::ostreambuf_iterator<char> iterator(output);
-    std::copy(argument.value_.begin(), argument.value_.end(), iterator);
+    std::copy(argument.value_.cbegin(), argument.value_.cend(), iterator);
     return output;
 }
 

@@ -31,10 +31,10 @@ value checked_to_json(const data_chunk& checked) NOEXCEPT
 {
     BC_ASSERT(checked.size() > checksum_default_size);
 
-    const auto payload = std::next(checked.begin());
-    const auto tail = std::prev(checked.end(), checksum_default_size);
+    const auto payload = std::next(checked.cbegin());
+    const auto tail = std::prev(checked.cend(), checksum_default_size);
     data_array<checksum_default_size> checksum{};
-    std::copy(tail, checked.end(), checksum.begin());
+    std::copy(tail, checked.cend(), checksum.begin());
 
     return object
     {

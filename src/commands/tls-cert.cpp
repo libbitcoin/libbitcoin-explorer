@@ -86,7 +86,7 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
     }
 
     const auto hash = sha256_hash(point);
-    std::copy_n(hash.begin(), subject.serial.size(), subject.serial.begin());
+    std::copy_n(hash.cbegin(), subject.serial.size(), subject.serial.begin());
     subject.not_before = is_zero(not_before) ? now() : not_before;
     subject.not_after = ceilinged_add(subject.not_before,
         days * seconds_per_day);

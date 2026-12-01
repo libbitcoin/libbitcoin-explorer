@@ -41,7 +41,7 @@ console_result ek_address::invoke(std::ostream& output, std::ostream& error)
     }
 
     ek_seed bytes;
-    std::copy_n(entropy.begin(), ek_seed_size, bytes.begin());
+    std::copy_n(entropy.cbegin(), ek_seed_size, bytes.begin());
     const auto compressed = !uncompressed;
 
     ec_compressed point;

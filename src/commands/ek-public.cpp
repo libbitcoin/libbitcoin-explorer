@@ -42,7 +42,7 @@ console_result commands::ek_public::invoke(std::ostream& output,
     }
 
     ek_seed bytes;
-    std::copy_n(entropy.begin(), ek_seed_size, bytes.begin());
+    std::copy_n(entropy.cbegin(), ek_seed_size, bytes.begin());
     const auto compressed = !uncompressed;
 
     encrypted_private unused1;

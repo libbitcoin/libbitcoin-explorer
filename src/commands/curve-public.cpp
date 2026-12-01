@@ -45,7 +45,7 @@ console_result curve_public::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    std::copy_n(secret.begin(), x25519::key_size, scalar.begin());
+    std::copy_n(secret.cbegin(), x25519::key_size, scalar.begin());
     if (!x25519::multiply(point, scalar) || !encode_base85(public_key, point))
     {
         error << BX_CURVE_PUBLIC_INVALID << std::endl;

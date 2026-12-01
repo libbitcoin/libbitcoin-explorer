@@ -59,13 +59,13 @@ console_result token_new::invoke(std::ostream& output, std::ostream& error)
     if (is_zero(lot) && is_zero(sequence) && salt.size() >= ek_entropy_size)
     {
         ek_entropy bytes;
-        std::copy(salt.begin(), salt.begin() + bytes.size(), bytes.begin());
+        std::copy_n(salt.cbegin(), bytes.size(), bytes.begin());
         created = create_token(token, passphrase, bytes);
     }
     else
     {
         ek_salt bytes;
-        std::copy(salt.begin(), salt.begin() + bytes.size(), bytes.begin());
+        std::copy_n(salt.cbegin(), bytes.size(), bytes.begin());
         created = create_token(token, passphrase, bytes, lot, sequence);
     }
 

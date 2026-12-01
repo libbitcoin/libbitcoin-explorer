@@ -57,7 +57,7 @@ console_result noise_cert::invoke(std::ostream& output, std::ostream& error)
             return console_result::failure;
         }
 
-        std::copy(auxiliary.begin(), auxiliary.end(), entropy.begin());
+        std::copy(auxiliary.cbegin(), auxiliary.cend(), entropy.begin());
     }
 
     ec_xonly server_key{};

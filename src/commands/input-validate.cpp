@@ -53,7 +53,7 @@ console_result input_validate::invoke(std::ostream& output,
 
     data_chunk point;
     ec_signature signature;
-    const data_slice der{ endorse.begin(), std::prev(endorse.end()) };
+    const data_slice der{ endorse.cbegin(), std::prev(endorse.cend()) };
     const auto sighash = endorse.back();
     const auto version = segwit ? chain::script_version::segwit :
         chain::script_version::unversioned;

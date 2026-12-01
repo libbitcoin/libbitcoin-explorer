@@ -29,8 +29,8 @@ static data_chunk scanlines(const data_chunk& png)
 {
     constexpr size_t field = sizeof(uint32_t);
     const std::string type{ "IDAT" };
-    const auto it = std::search(png.begin(), png.end(), type.begin(),
-        type.end());
+    const auto it = std::search(png.cbegin(), png.cend(), type.cbegin(),
+        type.cend());
 
     const data_chunk length(std::prev(it, field), it);
     const auto begin = std::next(it, field);

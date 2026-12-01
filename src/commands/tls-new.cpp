@@ -40,7 +40,7 @@ console_result tls_new::invoke(std::ostream& output, std::ostream& error)
         return console_result::failure;
     }
 
-    std::copy_n(entropy.begin(), secret.size(), secret.begin());
+    std::copy_n(entropy.cbegin(), secret.size(), secret.begin());
     const auto key = x509::encode_private_key(secret);
     if (key.empty())
     {
