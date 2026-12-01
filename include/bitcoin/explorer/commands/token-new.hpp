@@ -47,6 +47,8 @@ namespace commands {
 /**
  * Various localizable strings.
  */
+#define BX_TOKEN_NEW_INVALID \
+    "The token could not be created."
 #define BX_TOKEN_NEW_MAXIMUM_LOT \
     "The lot exceeds the maximum value of 1048575."
 #define BX_TOKEN_NEW_MAXIMUM_SEQUENCE \

@@ -54,22 +54,27 @@ console_result token_new::invoke(std::ostream& output, std::ostream& error)
         return console_result::failure;
     }
 
+    bool created;
     encrypted_token token;
-    if (lot == 0 && sequence == 0 && salt.size() >= ek_entropy_size)
+    if (is_zero(lot) && is_zero(sequence) && salt.size() >= ek_entropy_size)
     {
         ek_entropy bytes;
         std::copy(salt.begin(), salt.begin() + bytes.size(), bytes.begin());
-        /* bool */ create_token(token, passphrase, bytes);
+        created = create_token(token, passphrase, bytes);
     }
     else
     {
         ek_salt bytes;
         std::copy(salt.begin(), salt.begin() + bytes.size(), bytes.begin());
-        /* bool */ create_token(token, passphrase, bytes, lot, sequence);
+        created = create_token(token, passphrase, bytes, lot, sequence);
     }
 
-    // TODO: handle this scenario as hard error.
-    // In the case of creation failure a null token is presented.
+    if (!created)
+    {
+        error << BX_TOKEN_NEW_INVALID << std::endl;
+        return console_result::failure;
+    }
+
     output << ek_token(token) << std::endl;
     return console_result::okay;
 }
