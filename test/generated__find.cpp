@@ -717,6 +717,16 @@ BC_AUTO_TEST_CASE(generated__find__subscribe_block__returns_object)
     BC_REQUIRE(find("subscribe-block") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__subscribe_template__returns_object)
+{
+    BC_REQUIRE(find("subscribe-template") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__subscribe_top__returns_object)
+{
+    BC_REQUIRE(find("subscribe-top") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__subscribe_tx__returns_object)
 {
     BC_REQUIRE(find("subscribe-tx") != nullptr);

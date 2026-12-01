@@ -158,6 +158,8 @@
 #include <bitcoin/explorer/commands/stealth-secret.hpp>
 #include <bitcoin/explorer/commands/stealth-shared.hpp>
 #include <bitcoin/explorer/commands/subscribe-block.hpp>
+#include <bitcoin/explorer/commands/subscribe-template.hpp>
+#include <bitcoin/explorer/commands/subscribe-top.hpp>
 #include <bitcoin/explorer/commands/subscribe-tx.hpp>
 #include <bitcoin/explorer/commands/tls-cert.hpp>
 #include <bitcoin/explorer/commands/tls-new.hpp>

@@ -207,6 +207,8 @@
     <ClCompile Include="..\..\..\..\test\commands\stealth-secret.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\stealth-shared.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\subscribe-block.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\subscribe-template.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\subscribe-top.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\subscribe-tx.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\tls-cert.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\tls-new.cpp" />

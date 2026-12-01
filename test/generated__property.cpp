@@ -1898,6 +1898,32 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_block__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
 }
 
+BC_AUTO_TEST_CASE(generated__property__subscribe_template__round_trips)
+{
+    subscribe_template command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const uint32_t duration_option{ 42 };
+    command.set_duration_option(duration_option);
+    BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__subscribe_top__round_trips)
+{
+    subscribe_top command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const uint32_t duration_option{ 42 };
+    command.set_duration_option(duration_option);
+    BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__subscribe_tx__round_trips)
 {
     subscribe_tx command;

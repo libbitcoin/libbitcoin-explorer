@@ -173,6 +173,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/stealth-secret.cpp \
     ${srcdir}/../../src/commands/stealth-shared.cpp \
     ${srcdir}/../../src/commands/subscribe-block.cpp \
+    ${srcdir}/../../src/commands/subscribe-template.cpp \
+    ${srcdir}/../../src/commands/subscribe-top.cpp \
     ${srcdir}/../../src/commands/subscribe-tx.cpp \
     ${srcdir}/../../src/commands/tls-cert.cpp \
     ${srcdir}/../../src/commands/tls-new.cpp \
@@ -386,6 +388,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-secret.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-shared.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-block.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-template.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-top.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-cert.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-new.hpp \
@@ -582,6 +586,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/stealth-secret.cpp \
     ${srcdir}/../../test/commands/stealth-shared.cpp \
     ${srcdir}/../../test/commands/subscribe-block.cpp \
+    ${srcdir}/../../test/commands/subscribe-template.cpp \
+    ${srcdir}/../../test/commands/subscribe-top.cpp \
     ${srcdir}/../../test/commands/subscribe-tx.cpp \
     ${srcdir}/../../test/commands/tls-cert.cpp \
     ${srcdir}/../../test/commands/tls-new.cpp \

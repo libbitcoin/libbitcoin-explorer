@@ -2529,6 +2529,42 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_block__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__subscribe_template__okay)
+{
+    subscribe_template command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "subscribe-template",
+        "--duration", "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__subscribe_top__okay)
+{
+    subscribe_top command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "subscribe-top",
+        "--duration", "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__subscribe_tx__okay)
 {
     subscribe_tx command;

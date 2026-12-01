@@ -1959,6 +1959,34 @@ BC_AUTO_TEST_CASE(generated__help__subscribe_block__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__subscribe_template__okay_output)
+{
+    subscribe_template command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "subscribe-template", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__subscribe_top__okay_output)
+{
+    subscribe_top command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "subscribe-top", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__subscribe_tx__okay_output)
 {
     subscribe_tx command;

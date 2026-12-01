@@ -145,6 +145,8 @@ _bx()
         stealth-secret
         stealth-shared
         subscribe-block
+        subscribe-template
+        subscribe-top
         subscribe-tx
         tls-cert
         tls-new
@@ -332,6 +334,12 @@ _bx()
             options="--exponent -e --group -g --identifier -i --passphrase -p --secret -s --threshold -t --unextendable -u"
             ;;
         subscribe-block)
+            options="--duration -d"
+            ;;
+        subscribe-template)
+            options="--duration -d"
+            ;;
+        subscribe-top)
             options="--duration -d"
             ;;
         subscribe-tx)

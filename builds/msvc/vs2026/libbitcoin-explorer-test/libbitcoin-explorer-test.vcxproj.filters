@@ -360,6 +360,12 @@
     <ClCompile Include="..\..\..\..\test\commands\subscribe-block.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\test\commands\subscribe-template.cpp">
+      <Filter>src\commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\test\commands\subscribe-top.cpp">
+      <Filter>src\commands</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\test\commands\subscribe-tx.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>

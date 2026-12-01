@@ -717,6 +717,16 @@ BC_AUTO_TEST_CASE(generated__symbol__subscribe_block__returns_expected_value)
     BC_REQUIRE_EQUAL(subscribe_block::symbol(), "subscribe-block");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__subscribe_template__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(subscribe_template::symbol(), "subscribe-template");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__subscribe_top__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(subscribe_top::symbol(), "subscribe-top");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__subscribe_tx__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(subscribe_tx::symbol(), "subscribe-tx");

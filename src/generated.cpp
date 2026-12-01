@@ -169,6 +169,8 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<stealth_secret>());
     func(make_shared<stealth_shared>());
     func(make_shared<subscribe_block>());
+    func(make_shared<subscribe_template>());
+    func(make_shared<subscribe_top>());
     func(make_shared<subscribe_tx>());
     func(make_shared<tls_cert>());
     func(make_shared<tls_new>());
@@ -467,6 +469,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<stealth_shared>();
     if (symbol == subscribe_block::symbol())
         return make_shared<subscribe_block>();
+    if (symbol == subscribe_template::symbol())
+        return make_shared<subscribe_template>();
+    if (symbol == subscribe_top::symbol())
+        return make_shared<subscribe_top>();
     if (symbol == subscribe_tx::symbol())
         return make_shared<subscribe_tx>();
     if (symbol == tls_cert::symbol())

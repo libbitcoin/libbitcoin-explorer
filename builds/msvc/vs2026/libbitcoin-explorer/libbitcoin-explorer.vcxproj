@@ -225,6 +225,8 @@
     <ClCompile Include="..\..\..\..\src\commands\stealth-secret.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\stealth-shared.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\subscribe-block.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\subscribe-template.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\subscribe-top.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\subscribe-tx.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\tls-cert.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\tls-new.cpp" />
@@ -406,6 +408,8 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\stealth-secret.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\stealth-shared.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-block.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-template.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-top.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-tx.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\tls-cert.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\tls-new.hpp" />
