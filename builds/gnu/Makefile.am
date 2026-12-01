@@ -189,7 +189,6 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/config/bytes.cpp \
     ${srcdir}/../../src/config/ec_private.cpp \
     ${srcdir}/../../src/config/electrum.cpp \
-    ${srcdir}/../../src/config/endorsement.cpp \
     ${srcdir}/../../src/config/group.cpp \
     ${srcdir}/../../src/config/hd_key.cpp \
     ${srcdir}/../../src/config/language.cpp \
@@ -399,7 +398,6 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/bytes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/ec_private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/electrum.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/endorsement.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/group.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/hd_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/language.hpp \

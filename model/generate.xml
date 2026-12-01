@@ -653,7 +653,7 @@
     <option name="value" type="uint64_t" description="The satoshi value of the previous output, which a version 0 witness endorsement commits to, defaults to 0." />
     <argument name="EC_PUBLIC_KEY" required="true" type="ec_public" description="The Base16 EC public key to verify against."/>
     <argument name="CONTRACT" required="true" type="script" description="The previous output script used in signing. Multiple tokens must be quoted." />
-    <argument name="ENDORSEMENT" required="true" type="endorsement" description="The endorsement to validate."/>
+    <argument name="ENDORSEMENT" required="true" type="base16" description="The Base16 endorsement to validate."/>
     <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction. If not specified the transaction is read from STDIN."/>
     <define name="BX_INPUT_VALIDATE_INDEX_OUT_OF_RANGE" value="The index does not refer to an existing input." />
     <define name="BX_INPUT_VALIDATE_INDEX_VALID_ENDORSEMENT" value="The endorsement is valid." />

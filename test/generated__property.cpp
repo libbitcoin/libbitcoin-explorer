@@ -1267,7 +1267,7 @@ BC_AUTO_TEST_CASE(generated__property__input_validate__round_trips)
     command.set_contract_argument(contract_argument);
     BC_REQUIRE_EQUAL(serial(command.get_contract_argument()), serial(contract_argument));
 
-    const explorer::config::endorsement endorsement_argument{ "3044022039a36013301597daef41fbe593a02cc513d0b55527ec2df1050e2e8ff49c85c202201035fe810e283bcf394485c6a9dfd117ad9f684cdd83d36453718f5d0491b9dd01" };
+    const system::config::base16 endorsement_argument{ "baadf00d" };
     command.set_endorsement_argument(endorsement_argument);
     BC_REQUIRE_EQUAL(serial(command.get_endorsement_argument()), serial(endorsement_argument));
 

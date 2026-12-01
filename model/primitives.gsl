@@ -34,7 +34,6 @@ function global.map_type(type)
     my.type_ek_public = "ek_public"
     my.type_ek_token = "ek_token"
     my.type_electrum = "electrum"
-    my.type_endorsement = "endorsement"
     my.type_endpoint = "endpoint"
     my.type_group = "group"
     my.type_url = "url"
@@ -81,7 +80,6 @@ function global.map_type(type)
     my.type_ek_public_bx = "system::wallet::ek_public"
     my.type_ek_token_bx = "system::wallet::ek_token"
     my.type_electrum_bx = "explorer::config::electrum"
-    my.type_endorsement_bx = "explorer::config::endorsement"
     my.type_endpoint_bx = "system::config::endpoint"
     my.type_group_bx = "explorer::config::group"
     my.type_url_bx = "system::config::url"
@@ -147,8 +145,6 @@ function global.map_type(type)
         return my.type_ek_token_bx
     elsif my.type = my.type_electrum
         return my.type_electrum_bx
-    elsif my.type = my.type_endorsement
-        return my.type_endorsement_bx
     elsif my.type = my.type_url
         return my.type_url_bx
     elsif my.type = my.type_endpoint
@@ -280,8 +276,6 @@ function global.sample_value(type)
         return "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475"
     elsif (my.type = "explorer::config::electrum")
         return "standard"
-    elsif (my.type = "explorer::config::endorsement")
-        return "3044022039a36013301597daef41fbe593a02cc513d0b55527ec2df1050e2e8ff49c85c202201035fe810e283bcf394485c6a9dfd117ad9f684cdd83d36453718f5d0491b9dd01"
     elsif (my.type = "explorer::config::group")
         return "2/3"
     elsif (my.type = "explorer::config::hd_key")
@@ -374,7 +368,6 @@ endfunction
 #include <bitcoin/explorer/config/bytes.hpp>
 #include <bitcoin/explorer/config/ec_private.hpp>
 #include <bitcoin/explorer/config/electrum.hpp>
-#include <bitcoin/explorer/config/endorsement.hpp>
 #include <bitcoin/explorer/config/group.hpp>
 #include <bitcoin/explorer/config/hd_key.hpp>
 #include <bitcoin/explorer/config/language.hpp>

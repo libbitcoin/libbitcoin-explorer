@@ -29,7 +29,6 @@
 #include <bitcoin/explorer/config/bytes.hpp>
 #include <bitcoin/explorer/config/ec_private.hpp>
 #include <bitcoin/explorer/config/electrum.hpp>
-#include <bitcoin/explorer/config/endorsement.hpp>
 #include <bitcoin/explorer/config/group.hpp>
 #include <bitcoin/explorer/config/hd_key.hpp>
 #include <bitcoin/explorer/config/language.hpp>
@@ -181,8 +180,8 @@ public:
         )
         (
             "ENDORSEMENT",
-            value<explorer::config::endorsement>(&argument_.endorsement)->required(),
-            "The endorsement to validate."
+            value<system::config::base16>(&argument_.endorsement)->required(),
+            "The Base16 endorsement to validate."
         )
         (
             "TRANSACTION",
@@ -249,7 +248,7 @@ public:
     /**
      * Get the value of the ENDORSEMENT argument.
      */
-    virtual explorer::config::endorsement& get_endorsement_argument()
+    virtual system::config::base16& get_endorsement_argument()
     {
         return argument_.endorsement;
     }
@@ -258,7 +257,7 @@ public:
      * Set the value of the ENDORSEMENT argument.
      */
     virtual void set_endorsement_argument(
-        const explorer::config::endorsement& value)
+        const system::config::base16& value)
     {
         argument_.endorsement = value;
     }
@@ -350,7 +349,7 @@ private:
 
         system::wallet::ec_public ec_public_key;
         system::config::script contract;
-        explorer::config::endorsement endorsement;
+        system::config::base16 endorsement;
         system::config::transaction transaction;
     } argument_;
 
