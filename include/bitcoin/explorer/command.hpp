@@ -22,20 +22,7 @@
 #include <filesystem>
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
-#include <bitcoin/explorer/config/address.hpp>
-#include <bitcoin/explorer/config/algorithm.hpp>
-#include <bitcoin/explorer/config/btc.hpp>
-#include <bitcoin/explorer/config/byte.hpp>
-#include <bitcoin/explorer/config/bytes.hpp>
-#include <bitcoin/explorer/config/ec_private.hpp>
-#include <bitcoin/explorer/config/electrum.hpp>
-#include <bitcoin/explorer/config/group.hpp>
-#include <bitcoin/explorer/config/hd_key.hpp>
-#include <bitcoin/explorer/config/language.hpp>
-#include <bitcoin/explorer/config/share.hpp>
-#include <bitcoin/explorer/config/sighash.hpp>
-#include <bitcoin/explorer/config/signature.hpp>
-#include <bitcoin/explorer/config/wrapper.hpp>
+#include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/utility.hpp>
 
 /********* GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY **********/

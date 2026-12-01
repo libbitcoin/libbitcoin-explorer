@@ -926,6 +926,9 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\bytes.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\config.hpp">
+      <Filter>include\bitcoin\explorer\config</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\ec_private.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>

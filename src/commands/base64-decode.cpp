@@ -18,7 +18,7 @@
  */
 #include <bitcoin/explorer/commands/base64-decode.hpp>
 
-#include <bitcoin/explorer/config/bytes.hpp>
+#include <bitcoin/explorer/config/config.hpp>
 
 namespace libbitcoin {
 namespace explorer {

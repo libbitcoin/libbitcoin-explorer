@@ -20,7 +20,7 @@
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
-#include <bitcoin/explorer/config/btc.hpp>
+#include <bitcoin/explorer/config/config.hpp>
 
 namespace libbitcoin {
 namespace explorer {

@@ -19,7 +19,7 @@
 #ifndef BX_UTILITY_HPP
 #define BX_UTILITY_HPP
 
-#include <bitcoin/explorer/config/share.hpp>
+#include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 
 namespace libbitcoin {

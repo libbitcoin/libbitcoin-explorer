@@ -19,7 +19,7 @@
 #include <bitcoin/explorer/commands/electrum-to-prefix.hpp>
 
 #include <bitcoin/system.hpp>
-#include <bitcoin/explorer/config/electrum.hpp>
+#include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 
 namespace libbitcoin {

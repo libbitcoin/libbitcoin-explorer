@@ -396,6 +396,7 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/btc.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/byte.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/bytes.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/config/config.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/ec_private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/electrum.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/group.hpp \
