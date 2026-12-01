@@ -169,7 +169,7 @@ public:
         (
             "TEXT",
             value<std::string>(&argument_.text),
-            "The text to encode, trimmed of surrounding whitespace. If not specified the text is read from STDIN."
+            "The text to encode, trimmed of surrounding whitespace. A witness address is encoded in upper case. If not specified the text is read from STDIN."
         );
 
         return options;

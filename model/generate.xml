@@ -721,7 +721,7 @@
     <option name="margin" type="uint16_t" default="2" description="The pixel width of the QRCODE margin, defaults to 2." />
     <option name="pixels" type="uint16_t" default="8" description="The pixel width of the QRCODE modules, defaults to 8." />
     <option name="version" type="uint8_t" description="The version of the QRCODE, defaults to 0 which is the minimum size." />
-    <argument name="TEXT" stdin="true" type="string" description="The text to encode, trimmed of surrounding whitespace. If not specified the text is read from STDIN."/>
+    <argument name="TEXT" stdin="true" type="string" description="The text to encode, trimmed of surrounding whitespace. A witness address is encoded in upper case. If not specified the text is read from STDIN."/>
     <define name="BX_QRCODE_MINIMUM_SIZE" value="The pixel size of modules must be greater than 0. " />
     <define name="BX_QRCODE_MAXIMUM_SIZE" value="The image is too large for PNG encoding." />
     <define name="BX_QRCODE_MAXIMUM_VERSION" value="The version exceeds the maximum value of 40." />
