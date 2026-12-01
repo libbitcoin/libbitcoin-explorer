@@ -46,16 +46,12 @@ std::istream& operator>>(std::istream& input, address& argument)
     std::string text;
     input >> text;
 
-    system::wallet::payment_address payment(text);
-    if (payment)
-    {
-        argument.value_ = text;
-        return input;
-    }
+    if (!system::wallet::payment_address(text) &&
+        !system::wallet::witness_address(text))
+        throw istream_exception(text);
 
-    // TODO: add witness address.
-
-    throw istream_exception(text);
+    argument.value_ = text;
+    return input;
 }
 
 std::ostream& operator<<(std::ostream& output, const address& argument)

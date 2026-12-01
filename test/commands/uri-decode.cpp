@@ -36,7 +36,9 @@ BC_AUTO_TEST_SUITE(uri_decode__invoke)
 
 #define URI_DECODE_ADDRESS "{\"uri\":{\"address\":\"1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E\",\"scheme\":\"bitcoin\"}}\n"
 
-#define URI_DECODE_AMOUNT "{\"uri\":{\"amount\":10000120000,\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_WITNESS_ADDRESS "{\"uri\":{\"address\":\"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\",\"scheme\":\"bitcoin\"}}\n"
+
+#define URI_DECODE_AMOUNT"{\"uri\":{\"amount\":10000120000,\"scheme\":\"bitcoin\"}}\n"
 
 #define URI_DECODE_LABEL "{\"uri\":{\"label\":\"&=\\\\n#\",\"scheme\":\"bitcoin\"}}\n"
 
@@ -108,6 +110,14 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__address__okay_output)
     command.set_uri_argument({ "bitcoin:1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_ADDRESS);
+}
+
+BC_AUTO_TEST_CASE(uri_decode__invoke__witness_address__okay_output)
+{
+    BX_DECLARE_COMMAND(uri_decode);
+    command.set_uri_argument({ "bitcoin:bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(URI_DECODE_WITNESS_ADDRESS);
 }
 
 BC_AUTO_TEST_CASE(uri_decode__invoke__amount__okay_output)
