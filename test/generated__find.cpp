@@ -297,6 +297,16 @@ BC_AUTO_TEST_CASE(generated__find__fetch_block_tx__returns_object)
     BC_REQUIRE(find("fetch-block-tx") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__fetch_configuration__returns_object)
+{
+    BC_REQUIRE(find("fetch-configuration") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_fees__returns_object)
+{
+    BC_REQUIRE(find("fetch-fees") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__fetch_filter__returns_object)
 {
     BC_REQUIRE(find("fetch-filter") != nullptr);
@@ -327,6 +337,11 @@ BC_AUTO_TEST_CASE(generated__find__fetch_history__returns_object)
     BC_REQUIRE(find("fetch-history") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__fetch_pool__returns_object)
+{
+    BC_REQUIRE(find("fetch-pool") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__fetch_spend__returns_object)
 {
     BC_REQUIRE(find("fetch-spend") != nullptr);
@@ -335,6 +350,21 @@ BC_AUTO_TEST_CASE(generated__find__fetch_spend__returns_object)
 BC_AUTO_TEST_CASE(generated__find__fetch_spenders__returns_object)
 {
     BC_REQUIRE(find("fetch-spenders") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_template__returns_object)
+{
+    BC_REQUIRE(find("fetch-template") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_top__returns_object)
+{
+    BC_REQUIRE(find("fetch-top") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_tops__returns_object)
+{
+    BC_REQUIRE(find("fetch-tops") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__fetch_tx__returns_object)

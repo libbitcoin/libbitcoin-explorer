@@ -384,6 +384,14 @@
     <option name="witness" description="Include witness as applicable." />
   </command>
 
+  <command symbol="fetch-configuration" category="ONLINE" output="configuration" network="true" description="Get the configuration of the server. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-fees" category="ONLINE" output="fees" network="true" description="Get the fee estimates and fee histogram of the transaction pool. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
   <command symbol="fetch-filter" category="ONLINE" output="compact_filter" network="true" description="Get the compact filter of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
@@ -435,6 +443,11 @@
     <define name="BX_FETCH_HISTORY_EXCLUSIVE" value="The confirmed and unconfirmed options are exclusive." />
   </command>
 
+  <command symbol="fetch-pool" category="ONLINE" output="hash_list" network="true" description="Get the hashes of the unconfirmed transactions of the transaction pool. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="details" description="Get the transaction details instead of the transaction hashes." />
+  </command>
+
   <command symbol="fetch-spend" output="point" category="ONLINE" network="true" description="Get the input point that spends the output, from the confirmed chain. Requires a Libbitcoin server connection.">
     <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
@@ -445,6 +458,23 @@
     <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-template" category="ONLINE" output="template" network="true" description="Get the block template for the specified height. Requires a Libbitcoin server connection.">
+    <argument name="HEIGHT" required="true" type="uint32_t" description="The height of the block template."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="txs" description="Get the template transactions instead of the template." />
+    <option name="details" description="Get the template transaction details instead of the template." />
+  </command>
+
+  <command symbol="fetch-top" category="ONLINE" output="top" network="true" description="Get the checkpoint and header of the top of the confirmed or candidate chain. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="candidate" description="Get the top of the candidate chain, defaults to the confirmed chain." />
+  </command>
+
+  <command symbol="fetch-tops" category="ONLINE" output="top_list" network="true" description="Get the checkpoints and headers of the tops of the confirmed and candidate chains. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="branches" description="Include the tops of all branches." />
   </command>
 
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">

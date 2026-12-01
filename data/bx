@@ -61,14 +61,20 @@ _bx()
         fetch-block-hashes
         fetch-block-height
         fetch-block-tx
+        fetch-configuration
+        fetch-fees
         fetch-filter
         fetch-filter-hash
         fetch-filter-header
         fetch-header
         fetch-height
         fetch-history
+        fetch-pool
         fetch-spend
         fetch-spenders
+        fetch-template
+        fetch-top
+        fetch-tops
         fetch-tx
         fetch-tx-index
         fetch-utxo
@@ -252,6 +258,18 @@ _bx()
             ;;
         fetch-history)
             options="--confirmed -c --unconfirmed -u"
+            ;;
+        fetch-pool)
+            options="--details -d"
+            ;;
+        fetch-template)
+            options="--txs -t --details -d"
+            ;;
+        fetch-top)
+            options="--candidate -c"
+            ;;
+        fetch-tops)
+            options="--branches -b"
             ;;
         fetch-tx)
             options="--witness -w --details -d --header -h"

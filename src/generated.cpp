@@ -85,14 +85,20 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<fetch_block_hashes>());
     func(make_shared<fetch_block_height>());
     func(make_shared<fetch_block_tx>());
+    func(make_shared<fetch_configuration>());
+    func(make_shared<fetch_fees>());
     func(make_shared<fetch_filter>());
     func(make_shared<fetch_filter_hash>());
     func(make_shared<fetch_filter_header>());
     func(make_shared<fetch_header>());
     func(make_shared<fetch_height>());
     func(make_shared<fetch_history>());
+    func(make_shared<fetch_pool>());
     func(make_shared<fetch_spend>());
     func(make_shared<fetch_spenders>());
+    func(make_shared<fetch_template>());
+    func(make_shared<fetch_top>());
+    func(make_shared<fetch_tops>());
     func(make_shared<fetch_tx>());
     func(make_shared<fetch_tx_index>());
     func(make_shared<fetch_utxo>());
@@ -293,6 +299,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<fetch_block_height>();
     if (symbol == fetch_block_tx::symbol())
         return make_shared<fetch_block_tx>();
+    if (symbol == fetch_configuration::symbol())
+        return make_shared<fetch_configuration>();
+    if (symbol == fetch_fees::symbol())
+        return make_shared<fetch_fees>();
     if (symbol == fetch_filter::symbol())
         return make_shared<fetch_filter>();
     if (symbol == fetch_filter_hash::symbol())
@@ -305,10 +315,18 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<fetch_height>();
     if (symbol == fetch_history::symbol())
         return make_shared<fetch_history>();
+    if (symbol == fetch_pool::symbol())
+        return make_shared<fetch_pool>();
     if (symbol == fetch_spend::symbol())
         return make_shared<fetch_spend>();
     if (symbol == fetch_spenders::symbol())
         return make_shared<fetch_spenders>();
+    if (symbol == fetch_template::symbol())
+        return make_shared<fetch_template>();
+    if (symbol == fetch_top::symbol())
+        return make_shared<fetch_top>();
+    if (symbol == fetch_tops::symbol())
+        return make_shared<fetch_tops>();
     if (symbol == fetch_tx::symbol())
         return make_shared<fetch_tx>();
     if (symbol == fetch_tx_index::symbol())

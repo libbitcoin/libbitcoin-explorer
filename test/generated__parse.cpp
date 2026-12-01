@@ -999,6 +999,40 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_tx__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__fetch_configuration__okay)
+{
+    fetch_configuration command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-configuration",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_fees__okay)
+{
+    fetch_fees command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-fees",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
 {
     fetch_filter command;
@@ -1121,6 +1155,24 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_history__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__fetch_pool__okay)
+{
+    fetch_pool command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-pool",
+        "--details",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__fetch_spend__okay)
 {
     fetch_spend command;
@@ -1155,6 +1207,62 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_spenders__okay)
 
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_template__okay)
+{
+    fetch_template command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-template",
+        "--txs",
+        "--details",
+        "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_top__okay)
+{
+    fetch_top command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-top",
+        "--candidate",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_tops__okay)
+{
+    fetch_tops command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-tops",
+        "--branches",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

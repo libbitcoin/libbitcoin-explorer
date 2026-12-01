@@ -460,6 +460,22 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_block_tx__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__fetch_configuration__returns_expected_values)
+{
+    fetch_configuration command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_fees__returns_expected_values)
+{
+    fetch_fees command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__fetch_filter__returns_expected_values)
 {
     fetch_filter command;
@@ -508,6 +524,14 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_history__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__fetch_pool__returns_expected_values)
+{
+    fetch_pool command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__fetch_spend__returns_expected_values)
 {
     fetch_spend command;
@@ -519,6 +543,30 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_spend__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__fetch_spenders__returns_expected_values)
 {
     fetch_spenders command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_template__returns_expected_values)
+{
+    fetch_template command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_top__returns_expected_values)
+{
+    fetch_top command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_tops__returns_expected_values)
+{
+    fetch_tops command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());

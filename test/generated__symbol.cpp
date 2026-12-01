@@ -297,6 +297,16 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_block_tx__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_block_tx::symbol(), "fetch-block-tx");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__fetch_configuration__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_configuration::symbol(), "fetch-configuration");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_fees__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_fees::symbol(), "fetch-fees");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__fetch_filter__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_filter::symbol(), "fetch-filter");
@@ -327,6 +337,11 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_history__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_history::symbol(), "fetch-history");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__fetch_pool__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_pool::symbol(), "fetch-pool");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__fetch_spend__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_spend::symbol(), "fetch-spend");
@@ -335,6 +350,21 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_spend__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__fetch_spenders__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_spenders::symbol(), "fetch-spenders");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_template__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_template::symbol(), "fetch-template");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_top__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_top::symbol(), "fetch-top");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_tops__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_tops::symbol(), "fetch-tops");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__fetch_tx__returns_expected_value)
