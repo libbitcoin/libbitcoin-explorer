@@ -24,19 +24,17 @@ BX_USING_NAMESPACES()
 BC_AUTO_TEST_SUITE(offline)
 BC_AUTO_TEST_SUITE(ec_add_secrets__invoke)
 
-// TODO: generate overflow condition
-
-////BC_AUTO_TEST_CASE(ec_add_secrets__invoke__overflow__failure_error)
-////{
-////    BX_DECLARE_COMMAND(ec_add_secrets);
-////    command.set_secrets_argument(
-////    {
-////        { "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" },
-////        { "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" }
-////    });
-////    BX_REQUIRE_FAILURE(command.invoke(output, error));
-////    BX_REQUIRE_ERROR(BX_EC_ADD_SECRETS_OUT_OF_RANGE "\n");
-////}
+BC_AUTO_TEST_CASE(ec_add_secrets__invoke__sum_curve_order__failure_error)
+{
+    BX_DECLARE_COMMAND(ec_add_secrets);
+    command.set_secrets_argument(
+    {
+        { "0000000000000000000000000000000000000000000000000000000000000001" },
+        { "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140" }
+    });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_EC_ADD_SECRETS_OUT_OF_RANGE "\n");
+}
 
 BC_AUTO_TEST_CASE(ec_add_secrets__invoke__no_value__okay_output)
 {
