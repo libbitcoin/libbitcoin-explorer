@@ -36,7 +36,9 @@ console_result fetch_header::invoke(std::ostream& output, std::ostream& error)
     const hash_digest& hash = get_hash_option();
     const auto height = get_height_option();
     const auto candidate = get_candidate_option();
-    const auto path = block_path(hash, height, candidate) + "/header";
+    const auto context = get_context_option();
+    const auto path = block_path(hash, height, candidate) +
+        (context ? "/header/context" : "/header");
     client server(*this, get_server_url_argument());
 
     json::value response{};

@@ -35,7 +35,17 @@ console_result fetch_history::invoke(std::ostream& output,
 {
     // Bound parameters.
     const hash_digest& hash = get_hash_argument();
-    const auto path = "address/" + encode_hash(hash);
+    const auto confirmed = get_confirmed_option();
+    const auto unconfirmed = get_unconfirmed_option();
+
+    if (confirmed && unconfirmed)
+    {
+        error << BX_FETCH_HISTORY_EXCLUSIVE << std::endl;
+        return console_result::failure;
+    }
+
+    const auto path = "address/" + encode_hash(hash) +
+        (confirmed ? "/confirmed" : unconfirmed ? "/unconfirmed" : "");
     client server(*this, get_server_url_argument());
 
     json::value response{};

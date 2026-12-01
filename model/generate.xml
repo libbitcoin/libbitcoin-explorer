@@ -364,6 +364,7 @@
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
     <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="details" description="Get the block details instead of the block." />
   </command>
 
   <command symbol="fetch-block-hashes" category="ONLINE" output="hash_list" network="true" description="Get the transaction hashes of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
@@ -371,6 +372,7 @@
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
     <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="details" description="Get the transaction details instead of the transaction hashes." />
   </command>
 
   <command symbol="fetch-block-tx" category="ONLINE" output="transaction" network="true" description="Get the transaction at the specified position of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
@@ -411,6 +413,7 @@
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
     <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="context" description="Get the header context instead of the header." />
   </command>
 
   <command symbol="fetch-block-height" category="ONLINE" output="uint32_t" network="true" description="Get the block height from the specified hash. Requires a Libbitcoin server connection.">
@@ -427,6 +430,9 @@
   <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.">
     <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the key is read from STDIN."/>
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="confirmed" description="Get only the confirmed history." />
+    <option name="unconfirmed" description="Get only the unconfirmed history." />
+    <define name="BX_FETCH_HISTORY_EXCLUSIVE" value="The confirmed and unconfirmed options are exclusive." />
   </command>
 
   <command symbol="fetch-spend" output="point" category="ONLINE" network="true" description="Get the input point that spends the output, from the confirmed chain. Requires a Libbitcoin server connection.">
@@ -443,8 +449,11 @@
 
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">
     <option name="witness" description="Include witness as applicable." />
+    <option name="details" description="Get the transaction details instead of the transaction." />
+    <option name="header" description="Get the transaction header instead of the transaction." />
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN." />
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <define name="BX_FETCH_TX_EXCLUSIVE" value="The details and header options are exclusive." />
   </command>
 
   <command symbol="fetch-tx-index" formerly="fetch-transaction-index" output="string" multipleX="true" category="ONLINE" network="true" description="Get the block height and index of a transaction. Requires a Libbitcoin server connection.">

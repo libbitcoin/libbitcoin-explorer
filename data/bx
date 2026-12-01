@@ -227,10 +227,10 @@ _bx()
             options="--language -l"
             ;;
         fetch-block)
-            options="--hash -s --height -t --candidate -c"
+            options="--hash -s --height -t --candidate -c --details -d"
             ;;
         fetch-block-hashes)
-            options="--hash -s --height -t --candidate -c"
+            options="--hash -s --height -t --candidate -c --details -d"
             ;;
         fetch-block-tx)
             options="--hash -s --height -t --candidate -c --witness -w"
@@ -245,13 +245,16 @@ _bx()
             options="--hash -s --height -t --candidate -c --type -f"
             ;;
         fetch-header)
-            options="--hash -s --height -t --candidate -c"
+            options="--hash -s --height -t --candidate -c --context -c"
             ;;
         fetch-height)
             options="--candidate -c"
             ;;
+        fetch-history)
+            options="--confirmed -c --unconfirmed -u"
+            ;;
         fetch-tx)
-            options="--witness -w"
+            options="--witness -w --details -d --header -h"
             ;;
         fetch-utxo)
             options="--algorithm -a"

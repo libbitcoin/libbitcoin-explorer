@@ -32,6 +32,12 @@ namespace explorer {
 namespace commands {
 
 /**
+ * Various localizable strings.
+ */
+#define BX_FETCH_TX_EXCLUSIVE \
+    "The details and header options are exclusive."
+
+/**
  * Class to implement the fetch-tx command.
  */
 class BCX_API fetch_tx
@@ -134,6 +140,16 @@ public:
             "Include witness as applicable."
         )
         (
+            "details,d",
+            value<bool>(&option_.details)->zero_tokens(),
+            "Get the transaction details instead of the transaction."
+        )
+        (
+            "header,h",
+            value<bool>(&option_.header)->zero_tokens(),
+            "Get the transaction header instead of the transaction."
+        )
+        (
             "HASH",
             value<system::config::hash256>(&argument_.hash),
             "The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN."
@@ -217,6 +233,40 @@ public:
         option_.witness = value;
     }
 
+    /**
+     * Get the value of the details option.
+     */
+    virtual bool& get_details_option()
+    {
+        return option_.details;
+    }
+
+    /**
+     * Set the value of the details option.
+     */
+    virtual void set_details_option(
+        const bool& value)
+    {
+        option_.details = value;
+    }
+
+    /**
+     * Get the value of the header option.
+     */
+    virtual bool& get_header_option()
+    {
+        return option_.header;
+    }
+
+    /**
+     * Set the value of the header option.
+     */
+    virtual void set_header_option(
+        const bool& value)
+    {
+        option_.header = value;
+    }
+
 private:
 
     /**
@@ -244,11 +294,15 @@ private:
     struct option
     {
         option()
-          : witness()
+          : witness(),
+            details(),
+            header()
         {
         }
 
         bool witness;
+        bool details;
+        bool header;
     } option_;
 };
 

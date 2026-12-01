@@ -671,6 +671,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block__round_trips)
     const bool candidate_option{ true };
     command.set_candidate_option(candidate_option);
     BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
@@ -692,6 +696,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
     const bool candidate_option{ true };
     command.set_candidate_option(candidate_option);
     BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_height__round_trips)
@@ -830,6 +838,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_header__round_trips)
     const bool candidate_option{ true };
     command.set_candidate_option(candidate_option);
     BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool context_option{ true };
+    command.set_context_option(context_option);
+    BC_REQUIRE_EQUAL(serial(command.get_context_option()), serial(context_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_height__round_trips)
@@ -856,6 +868,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)
     const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool confirmed_option{ true };
+    command.set_confirmed_option(confirmed_option);
+    BC_REQUIRE_EQUAL(serial(command.get_confirmed_option()), serial(confirmed_option));
+
+    const bool unconfirmed_option{ true };
+    command.set_unconfirmed_option(unconfirmed_option);
+    BC_REQUIRE_EQUAL(serial(command.get_unconfirmed_option()), serial(unconfirmed_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_spend__round_trips)
@@ -907,6 +927,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_tx__round_trips)
     const bool witness_option{ true };
     command.set_witness_option(witness_option);
     BC_REQUIRE_EQUAL(serial(command.get_witness_option()), serial(witness_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
+
+    const bool header_option{ true };
+    command.set_header_option(header_option);
+    BC_REQUIRE_EQUAL(serial(command.get_header_option()), serial(header_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_tx_index__round_trips)

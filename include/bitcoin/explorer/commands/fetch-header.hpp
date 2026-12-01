@@ -134,6 +134,11 @@ public:
             "Use the candidate chain for the height, defaults to the confirmed chain."
         )
         (
+            "context,c",
+            value<bool>(&option_.context)->zero_tokens(),
+            "Get the header context instead of the header."
+        )
+        (
             "server-url",
             value<system::config::url>(&argument_.server_url),
             "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
@@ -229,6 +234,23 @@ public:
         option_.candidate = value;
     }
 
+    /**
+     * Get the value of the context option.
+     */
+    virtual bool& get_context_option()
+    {
+        return option_.context;
+    }
+
+    /**
+     * Set the value of the context option.
+     */
+    virtual void set_context_option(
+        const bool& value)
+    {
+        option_.context = value;
+    }
+
 private:
 
     /**
@@ -256,13 +278,15 @@ private:
         option()
           : hash(),
             height(),
-            candidate()
+            candidate(),
+            context()
         {
         }
 
         system::config::hash256 hash;
         uint32_t height;
         bool candidate;
+        bool context;
     } option_;
 };
 
