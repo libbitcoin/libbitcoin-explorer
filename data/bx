@@ -81,29 +81,46 @@ _bx()
         get-address
         get-amount
         get-bits
+        get-chain
         get-checksum
+        get-coinbase
+        get-confirmed
+        get-count
+        get-estimates
+        get-fee
+        get-fees
         get-hash
         get-header
+        get-height
+        get-histogram
         get-index
         get-input
         get-label
         get-locktime
         get-merkle-root
         get-message
+        get-mtp
         get-nonce
         get-output
         get-payload
         get-point
+        get-position
         get-prefix
         get-previous
         get-program
+        get-reward
         get-scheme
         get-script
         get-sequence
+        get-size
+        get-spend
+        get-state
+        get-subsidy
         get-timestamp
         get-tx
         get-value
         get-version
+        get-weight
         get-witness
         hardware
         hd-new

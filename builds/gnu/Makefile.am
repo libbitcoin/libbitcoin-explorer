@@ -324,29 +324,46 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-amount.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-bits.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-chain.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-checksum.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-coinbase.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-confirmed.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-count.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-estimates.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-fee.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-fees.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-hash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-header.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-height.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-histogram.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-index.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-input.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-label.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-locktime.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-merkle-root.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-message.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-mtp.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-nonce.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-output.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-payload.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-point.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-position.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-prefix.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-previous.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-program.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-reward.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-scheme.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-script.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-sequence.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-size.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-spend.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-state.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-subsidy.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-timestamp.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-value.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-version.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-weight.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-witness.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hardware.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-new.hpp \

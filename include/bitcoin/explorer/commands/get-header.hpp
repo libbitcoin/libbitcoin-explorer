@@ -76,7 +76,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Get the header of a block.";
+        return "Get the header of a block or top.";
     }
 
     /**

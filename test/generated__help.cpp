@@ -1063,12 +1063,110 @@ BC_AUTO_TEST_CASE(generated__help__get_bits__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__get_chain__okay_output)
+{
+    get_chain command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-chain", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__get_checksum__okay_output)
 {
     get_checksum command;
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "get-checksum", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_coinbase__okay_output)
+{
+    get_coinbase command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-coinbase", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_confirmed__okay_output)
+{
+    get_confirmed command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-confirmed", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_count__okay_output)
+{
+    get_count command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-count", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_estimates__okay_output)
+{
+    get_estimates command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-estimates", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_fee__okay_output)
+{
+    get_fee command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-fee", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_fees__okay_output)
+{
+    get_fees command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-fees", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());
@@ -1097,6 +1195,34 @@ BC_AUTO_TEST_CASE(generated__help__get_header__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "get-header", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_height__okay_output)
+{
+    get_height command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-height", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_histogram__okay_output)
+{
+    get_histogram command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-histogram", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());
@@ -1189,6 +1315,20 @@ BC_AUTO_TEST_CASE(generated__help__get_message__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__get_mtp__okay_output)
+{
+    get_mtp command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-mtp", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__get_nonce__okay_output)
 {
     get_nonce command;
@@ -1245,6 +1385,20 @@ BC_AUTO_TEST_CASE(generated__help__get_point__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__get_position__okay_output)
+{
+    get_position command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-position", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__get_prefix__okay_output)
 {
     get_prefix command;
@@ -1287,6 +1441,20 @@ BC_AUTO_TEST_CASE(generated__help__get_program__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__get_reward__okay_output)
+{
+    get_reward command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-reward", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__get_scheme__okay_output)
 {
     get_scheme command;
@@ -1321,6 +1489,62 @@ BC_AUTO_TEST_CASE(generated__help__get_sequence__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "get-sequence", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_size__okay_output)
+{
+    get_size command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-size", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_spend__okay_output)
+{
+    get_spend command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-spend", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_state__okay_output)
+{
+    get_state command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-state", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_subsidy__okay_output)
+{
+    get_subsidy command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-subsidy", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());
@@ -1377,6 +1601,20 @@ BC_AUTO_TEST_CASE(generated__help__get_version__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "get-version", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__get_weight__okay_output)
+{
+    get_weight command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "get-weight", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());

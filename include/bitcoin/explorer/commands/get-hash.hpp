@@ -76,7 +76,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Get the hash of a block header, transaction or point.";
+        return "Get the hash of a block header, transaction, point, top, header context or block details.";
     }
 
     /**

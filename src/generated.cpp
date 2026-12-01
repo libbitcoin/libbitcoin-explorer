@@ -105,29 +105,46 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<get_address>());
     func(make_shared<get_amount>());
     func(make_shared<get_bits>());
+    func(make_shared<get_chain>());
     func(make_shared<get_checksum>());
+    func(make_shared<get_coinbase>());
+    func(make_shared<get_confirmed>());
+    func(make_shared<get_count>());
+    func(make_shared<get_estimates>());
+    func(make_shared<get_fee>());
+    func(make_shared<get_fees>());
     func(make_shared<get_hash>());
     func(make_shared<get_header>());
+    func(make_shared<get_height>());
+    func(make_shared<get_histogram>());
     func(make_shared<get_index>());
     func(make_shared<get_input>());
     func(make_shared<get_label>());
     func(make_shared<get_locktime>());
     func(make_shared<get_merkle_root>());
     func(make_shared<get_message>());
+    func(make_shared<get_mtp>());
     func(make_shared<get_nonce>());
     func(make_shared<get_output>());
     func(make_shared<get_payload>());
     func(make_shared<get_point>());
+    func(make_shared<get_position>());
     func(make_shared<get_prefix>());
     func(make_shared<get_previous>());
     func(make_shared<get_program>());
+    func(make_shared<get_reward>());
     func(make_shared<get_scheme>());
     func(make_shared<get_script>());
     func(make_shared<get_sequence>());
+    func(make_shared<get_size>());
+    func(make_shared<get_spend>());
+    func(make_shared<get_state>());
+    func(make_shared<get_subsidy>());
     func(make_shared<get_timestamp>());
     func(make_shared<get_tx>());
     func(make_shared<get_value>());
     func(make_shared<get_version>());
+    func(make_shared<get_weight>());
     func(make_shared<get_witness>());
     func(make_shared<hardware>());
     func(make_shared<hd_new>());
@@ -341,12 +358,30 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<get_amount>();
     if (symbol == get_bits::symbol())
         return make_shared<get_bits>();
+    if (symbol == get_chain::symbol())
+        return make_shared<get_chain>();
     if (symbol == get_checksum::symbol())
         return make_shared<get_checksum>();
+    if (symbol == get_coinbase::symbol())
+        return make_shared<get_coinbase>();
+    if (symbol == get_confirmed::symbol())
+        return make_shared<get_confirmed>();
+    if (symbol == get_count::symbol())
+        return make_shared<get_count>();
+    if (symbol == get_estimates::symbol())
+        return make_shared<get_estimates>();
+    if (symbol == get_fee::symbol())
+        return make_shared<get_fee>();
+    if (symbol == get_fees::symbol())
+        return make_shared<get_fees>();
     if (symbol == get_hash::symbol())
         return make_shared<get_hash>();
     if (symbol == get_header::symbol())
         return make_shared<get_header>();
+    if (symbol == get_height::symbol())
+        return make_shared<get_height>();
+    if (symbol == get_histogram::symbol())
+        return make_shared<get_histogram>();
     if (symbol == get_index::symbol())
         return make_shared<get_index>();
     if (symbol == get_input::symbol())
@@ -359,6 +394,8 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<get_merkle_root>();
     if (symbol == get_message::symbol())
         return make_shared<get_message>();
+    if (symbol == get_mtp::symbol())
+        return make_shared<get_mtp>();
     if (symbol == get_nonce::symbol())
         return make_shared<get_nonce>();
     if (symbol == get_output::symbol())
@@ -367,18 +404,30 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<get_payload>();
     if (symbol == get_point::symbol())
         return make_shared<get_point>();
+    if (symbol == get_position::symbol())
+        return make_shared<get_position>();
     if (symbol == get_prefix::symbol())
         return make_shared<get_prefix>();
     if (symbol == get_previous::symbol())
         return make_shared<get_previous>();
     if (symbol == get_program::symbol())
         return make_shared<get_program>();
+    if (symbol == get_reward::symbol())
+        return make_shared<get_reward>();
     if (symbol == get_scheme::symbol())
         return make_shared<get_scheme>();
     if (symbol == get_script::symbol())
         return make_shared<get_script>();
     if (symbol == get_sequence::symbol())
         return make_shared<get_sequence>();
+    if (symbol == get_size::symbol())
+        return make_shared<get_size>();
+    if (symbol == get_spend::symbol())
+        return make_shared<get_spend>();
+    if (symbol == get_state::symbol())
+        return make_shared<get_state>();
+    if (symbol == get_subsidy::symbol())
+        return make_shared<get_subsidy>();
     if (symbol == get_timestamp::symbol())
         return make_shared<get_timestamp>();
     if (symbol == get_tx::symbol())
@@ -387,6 +436,8 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<get_value>();
     if (symbol == get_version::symbol())
         return make_shared<get_version>();
+    if (symbol == get_weight::symbol())
+        return make_shared<get_weight>();
     if (symbol == get_witness::symbol())
         return make_shared<get_witness>();
     if (symbol == hardware::symbol())

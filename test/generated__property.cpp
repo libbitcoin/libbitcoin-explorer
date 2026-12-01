@@ -1076,9 +1076,72 @@ BC_AUTO_TEST_CASE(generated__property__get_bits__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_chain__round_trips)
+{
+    get_chain command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_checksum__round_trips)
 {
     get_checksum command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_coinbase__round_trips)
+{
+    get_coinbase command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_confirmed__round_trips)
+{
+    get_confirmed command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_count__round_trips)
+{
+    get_count command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_estimates__round_trips)
+{
+    get_estimates command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_fee__round_trips)
+{
+    get_fee command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_fees__round_trips)
+{
+    get_fees command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -1097,6 +1160,24 @@ BC_AUTO_TEST_CASE(generated__property__get_hash__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_header__round_trips)
 {
     get_header command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_height__round_trips)
+{
+    get_height command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_histogram__round_trips)
+{
+    get_histogram command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -1161,6 +1242,15 @@ BC_AUTO_TEST_CASE(generated__property__get_message__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_mtp__round_trips)
+{
+    get_mtp command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_nonce__round_trips)
 {
     get_nonce command;
@@ -1201,6 +1291,15 @@ BC_AUTO_TEST_CASE(generated__property__get_point__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_position__round_trips)
+{
+    get_position command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_prefix__round_trips)
 {
     get_prefix command;
@@ -1228,6 +1327,15 @@ BC_AUTO_TEST_CASE(generated__property__get_program__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_reward__round_trips)
+{
+    get_reward command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_scheme__round_trips)
 {
     get_scheme command;
@@ -1249,6 +1357,42 @@ BC_AUTO_TEST_CASE(generated__property__get_script__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_sequence__round_trips)
 {
     get_sequence command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_size__round_trips)
+{
+    get_size command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_spend__round_trips)
+{
+    get_spend command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_state__round_trips)
+{
+    get_state command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_subsidy__round_trips)
+{
+    get_subsidy command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -1289,6 +1433,15 @@ BC_AUTO_TEST_CASE(generated__property__get_value__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_version__round_trips)
 {
     get_version command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_weight__round_trips)
+{
+    get_weight command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);

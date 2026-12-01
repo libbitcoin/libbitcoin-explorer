@@ -528,15 +528,51 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-chain" property="chain" output="string" category="JSON" description="Get the chain of a top, confirmed or candidate.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-checksum" property="checksum" output="string" category="JSON" description="Get the checksum of a decoded address or checked value.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
-  <command symbol="get-hash" property="hash" output="string" category="JSON" description="Get the hash of a block header, transaction or point.">
+  <command symbol="get-coinbase" property="coinbase" output="string" category="JSON" description="Get the coinbase flag of transaction details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
-  <command symbol="get-header" property="header" output="string" category="JSON" description="Get the header of a block.">
+  <command symbol="get-confirmed" property="confirmed" output="string" category="JSON" description="Get the confirmation of header context state or transaction details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-count" property="count" output="string" category="JSON" description="Get the transaction count of block details, header context state or fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-estimates" property="estimates" output="string" category="JSON" description="Get the fee estimates of fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-fee" property="fee" output="string" category="JSON" description="Get the fee of transaction details or fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-fees" property="fees" output="string" category="JSON" description="Get the fees of block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-hash" property="hash" output="string" category="JSON" description="Get the hash of a block header, transaction, point, top, header context or block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-header" property="header" output="string" category="JSON" description="Get the header of a block or top.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-height" property="height" output="string" category="JSON" description="Get the height of a top, header context, block details or confirmation.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-histogram" property="histogram" output="string" category="JSON" description="Get the fee histogram of fees.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
@@ -565,6 +601,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-mtp" property="mtp" output="string" category="JSON" description="Get the median time past of header context.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-nonce" property="nonce" output="string" category="JSON" description="Get the nonce of a block header.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -582,6 +622,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-position" property="position" output="string" category="JSON" description="Get the position of a confirmation.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-prefix" property="prefix" output="string" category="JSON" description="Get the prefix of a decoded bech32 address.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -594,6 +638,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-reward" property="reward" output="string" category="JSON" description="Get the reward of block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-scheme" property="scheme" output="string" category="JSON" description="Get the scheme of a decoded URI.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -603,6 +651,22 @@
   </command>
 
   <command symbol="get-sequence" property="sequence" output="string" category="JSON" description="Get the sequence of an input.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-size" property="size" output="string" category="JSON" description="Get the size of header context state.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-spend" property="spend" output="string" category="JSON" description="Get the spend of transaction details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-state" property="state" output="string" category="JSON" description="Get the state of header context.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-subsidy" property="subsidy" output="string" category="JSON" description="Get the subsidy of block details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
@@ -620,6 +684,10 @@
   </command>
 
   <command symbol="get-version" property="version" output="string" category="JSON" description="Get the version of a block header, transaction, decoded address, checked value or bech32 address.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-weight" property="weight" output="string" category="JSON" description="Get the weight of header context state, block details or transaction details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
