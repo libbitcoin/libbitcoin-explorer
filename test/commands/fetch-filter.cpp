@@ -61,5 +61,17 @@ BC_AUTO_TEST_CASE(fetch_filter__invoke__served_not_found__failure_error)
     BC_REQUIRE(!error.str().empty());
 }
 
+BC_AUTO_TEST_CASE(fetch_filter__invoke__candidate_height__candidate_target)
+{
+    const http_server server{ network::http::status::ok, "\"baadf00d\"" };
+    BX_DECLARE_COMMAND(fetch_filter);
+    command.set_server_connect_timeout_seconds_setting(10);
+    command.set_server_url_argument({ server.url() });
+    command.set_height_option(42);
+    command.set_candidate_option(true);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BC_REQUIRE_EQUAL(server.target(), "/v1/block/candidate/42/filter/0?format=json");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

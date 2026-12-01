@@ -927,11 +927,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block__okay)
         "fetch-block",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -946,11 +947,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_hashes__okay)
         "fetch-block-hashes",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -983,12 +985,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
         "fetch-filter",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
         "--type", "42",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1039,11 +1042,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_header__okay)
         "fetch-header",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1056,11 +1060,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_height__okay)
     const char* argv[]
     {
         "fetch-height",
+        "--candidate",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

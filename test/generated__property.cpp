@@ -667,6 +667,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
@@ -684,6 +688,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_height__round_trips)
@@ -714,6 +722,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_filter__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 
     const uint8_t type_option{ 42 };
     command.set_type_option(type_option);
@@ -761,6 +773,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_header__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_height__round_trips)
@@ -770,6 +786,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_height__round_trips)
     const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)

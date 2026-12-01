@@ -148,12 +148,22 @@ BC_AUTO_TEST_CASE(client__fetch__served_not_found__false_error)
 
 BC_AUTO_TEST_CASE(client__block_path__null_hash__confirmed_path)
 {
-    BC_REQUIRE_EQUAL(block_path(null_hash, 42), "block/confirmed/42");
+    BC_REQUIRE_EQUAL(block_path(null_hash, 42, false), "block/confirmed/42");
+}
+
+BC_AUTO_TEST_CASE(client__block_path__null_hash_candidate__candidate_path)
+{
+    BC_REQUIRE_EQUAL(block_path(null_hash, 42, true), "block/candidate/42");
 }
 
 BC_AUTO_TEST_CASE(client__block_path__hash__hash_path)
 {
-    BC_REQUIRE_EQUAL(block_path(one_hash, 42), "block/hash/" + encode_hash(one_hash));
+    BC_REQUIRE_EQUAL(block_path(one_hash, 42, false), "block/hash/" + encode_hash(one_hash));
+}
+
+BC_AUTO_TEST_CASE(client__block_path__hash_candidate__hash_path)
+{
+    BC_REQUIRE_EQUAL(block_path(one_hash, 42, true), "block/hash/" + encode_hash(one_hash));
 }
 
 BC_AUTO_TEST_SUITE_END()

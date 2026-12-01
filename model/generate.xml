@@ -363,18 +363,21 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-block-hashes" category="ONLINE" output="hash_list" network="true" description="Get the transaction hashes of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-filter" category="ONLINE" output="compact_filter" network="true" description="Get the compact filter of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
@@ -400,6 +403,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-block-height" category="ONLINE" output="uint32_t" network="true" description="Get the block height from the specified hash. Requires a Libbitcoin server connection.">
@@ -410,6 +414,7 @@
 
   <command symbol="fetch-height" formerly="fetch-last-height" output="uint32_t" category="ONLINE" network="true" description="Get the last block height. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="candidate" description="Get the candidate chain height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.">

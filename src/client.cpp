@@ -455,11 +455,13 @@ bool client::subscribe(std::ostream& error, const std::string& path,
 }
 
 std::string block_path(const system::hash_digest& hash,
-    uint32_t height) NOEXCEPT
+    uint32_t height, bool candidate) NOEXCEPT
 {
-    return hash == system::null_hash ?
-        "block/confirmed/" + system::serialize(height) :
-        "block/hash/" + system::encode_hash(hash);
+    if (hash != system::null_hash)
+        return "block/hash/" + system::encode_hash(hash);
+
+    return (candidate ? "block/candidate/" : "block/confirmed/") +
+        system::serialize(height);
 }
 
 } // namespace explorer

@@ -68,9 +68,9 @@ private:
 };
 
 /// The native interface path of a block, by hash unless the hash is null
-/// and otherwise by confirmed height, such as "block/confirmed/42".
+/// and otherwise by chain height, such as "block/candidate/42".
 BCX_API std::string block_path(const system::hash_digest& hash,
-    uint32_t height) NOEXCEPT;
+    uint32_t height, bool candidate) NOEXCEPT;
 
 } // namespace explorer
 } // namespace libbitcoin

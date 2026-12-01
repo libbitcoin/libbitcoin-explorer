@@ -224,19 +224,22 @@ _bx()
             options="--language -l"
             ;;
         fetch-block)
-            options="--hash -s --height -t"
+            options="--hash -s --height -t --candidate -c"
             ;;
         fetch-block-hashes)
-            options="--hash -s --height -t"
+            options="--hash -s --height -t --candidate -c"
             ;;
         fetch-filter)
-            options="--hash -s --height -t --type -f"
+            options="--hash -s --height -t --candidate -c --type -f"
             ;;
         fetch-filter-headers)
             options="--stop_hash -s --stop_height -t"
             ;;
         fetch-header)
-            options="--hash -s --height -t"
+            options="--hash -s --height -t --candidate -c"
+            ;;
+        fetch-height)
+            options="--candidate -c"
             ;;
         fetch-tx)
             options="--witness -w"

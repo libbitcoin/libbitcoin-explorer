@@ -127,6 +127,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            "candidate,c",
+            value<bool>(&option_.candidate)->zero_tokens(),
+            "Get the candidate chain height, defaults to the confirmed chain."
+        )
+        (
             "server-url",
             value<system::config::url>(&argument_.server_url),
             "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
@@ -171,6 +176,23 @@ public:
         argument_.server_url = value;
     }
 
+    /**
+     * Get the value of the candidate option.
+     */
+    virtual bool& get_candidate_option()
+    {
+        return option_.candidate;
+    }
+
+    /**
+     * Set the value of the candidate option.
+     */
+    virtual void set_candidate_option(
+        const bool& value)
+    {
+        option_.candidate = value;
+    }
+
 private:
 
     /**
@@ -196,9 +218,11 @@ private:
     struct option
     {
         option()
+          : candidate()
         {
         }
 
+        bool candidate;
     } option_;
 };
 

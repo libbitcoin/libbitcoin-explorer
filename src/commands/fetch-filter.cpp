@@ -36,8 +36,10 @@ console_result fetch_filter::invoke(std::ostream& output,
     // Bound parameters.
     const hash_digest& hash = get_hash_option();
     const auto height = get_height_option();
+    const auto candidate = get_candidate_option();
     const auto type = get_type_option();
-    const auto path = block_path(hash, height) + "/filter/" + serialize(type);
+    const auto path = block_path(hash, height, candidate) + "/filter/" +
+        serialize(type);
     client server(*this, get_server_url_argument());
 
     json::value response{};
