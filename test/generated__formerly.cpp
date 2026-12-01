@@ -102,11 +102,6 @@ BC_AUTO_TEST_CASE(generated__formerly__fetch_height_was_fetch_last_height__retur
     BC_REQUIRE_EQUAL(formerly("fetch-last-height"), fetch_height::symbol());
 }
 
-BC_AUTO_TEST_CASE(generated__formerly__fetch_public_key_was_get_pubkey__returns_object)
-{
-    BC_REQUIRE_EQUAL(formerly("get-pubkey"), fetch_public_key::symbol());
-}
-
 BC_AUTO_TEST_CASE(generated__formerly__fetch_tx_was_fetch_transaction__returns_object)
 {
     BC_REQUIRE_EQUAL(formerly("fetch-transaction"), fetch_tx::symbol());

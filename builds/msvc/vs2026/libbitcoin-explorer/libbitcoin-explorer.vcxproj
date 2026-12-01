@@ -173,7 +173,6 @@
     <ClCompile Include="..\..\..\..\src\commands\fetch-header.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-height.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-history.cpp" />
-    <ClCompile Include="..\..\..\..\src\commands\fetch-public-key.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-tx-index.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-tx.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-utxo.cpp" />
@@ -320,7 +319,6 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-header.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-height.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-history.hpp" />
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-public-key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-tx-index.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-tx.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-utxo.hpp" />

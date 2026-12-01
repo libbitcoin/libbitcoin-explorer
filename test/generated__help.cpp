@@ -853,20 +853,6 @@ BC_AUTO_TEST_CASE(generated__help__fetch_history__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
-BC_AUTO_TEST_CASE(generated__help__fetch_public_key__okay_output)
-{
-    fetch_public_key command;
-    std::string message;
-    std::stringstream input, output;
-    const char* argv[]{ "fetch-public-key", "--help" };
-    parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
-    BC_REQUIRE(metadata.help());
-    command.write_help(output);
-    BC_REQUIRE(message.empty());
-    BC_REQUIRE(!output.str().empty());
-}
-
 BC_AUTO_TEST_CASE(generated__help__fetch_tx__okay_output)
 {
     fetch_tx command;

@@ -90,7 +90,6 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<fetch_header>());
     func(make_shared<fetch_height>());
     func(make_shared<fetch_history>());
-    func(make_shared<fetch_public_key>());
     func(make_shared<fetch_tx>());
     func(make_shared<fetch_tx_index>());
     func(make_shared<fetch_utxo>());
@@ -301,8 +300,6 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<fetch_height>();
     if (symbol == fetch_history::symbol())
         return make_shared<fetch_history>();
-    if (symbol == fetch_public_key::symbol())
-        return make_shared<fetch_public_key>();
     if (symbol == fetch_tx::symbol())
         return make_shared<fetch_tx>();
     if (symbol == fetch_tx_index::symbol())
@@ -515,8 +512,6 @@ std::string formerly(const string& former)
         return ec_to_public::symbol();
     if (former == fetch_height::formerly())
         return fetch_height::symbol();
-    if (former == fetch_public_key::formerly())
-        return fetch_public_key::symbol();
     if (former == fetch_tx::formerly())
         return fetch_tx::symbol();
     if (former == fetch_tx_index::formerly())

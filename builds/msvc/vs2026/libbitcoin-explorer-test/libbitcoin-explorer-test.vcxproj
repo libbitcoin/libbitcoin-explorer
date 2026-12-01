@@ -154,7 +154,6 @@
     <ClCompile Include="..\..\..\..\test\commands\fetch-header.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\fetch-height.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\fetch-history.cpp" />
-    <ClCompile Include="..\..\..\..\test\commands\fetch-public-key.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\fetch-tx-index.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\fetch-tx.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\fetch-utxo.cpp" />

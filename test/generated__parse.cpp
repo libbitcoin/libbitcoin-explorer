@@ -1083,23 +1083,6 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_history__okay)
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_public_key__okay)
-{
-    fetch_public_key command;
-    std::string message;
-    std::stringstream input;
-    const char* argv[]
-    {
-        "fetch-public-key",
-        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
-    };
-
-    parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
-    BC_REQUIRE(message.empty());
-    BC_REQUIRE(!metadata.help());
-}
-
 BC_AUTO_TEST_CASE(generated__parse__fetch_tx__okay)
 {
     fetch_tx command;
