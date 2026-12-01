@@ -16,11 +16,12 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-
-#include <bitcoin/explorer/commands/fetch-filter-headers.hpp>
+#include <bitcoin/explorer/commands/fetch-filter-header.hpp>
 
 #include <bitcoin/system.hpp>
+#include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/json.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -28,10 +29,23 @@ namespace commands {
 
 using namespace bc::system;
 
-console_result fetch_filter_headers::invoke(std::ostream&, std::ostream& error)
+console_result fetch_filter_header::invoke(std::ostream& output,
+    std::ostream& error)
 {
-    error << BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED << std::endl;
-    return console_result::failure;
+    // Bound parameters.
+    const hash_digest& hash = get_hash_option();
+    const auto height = get_height_option();
+    const auto candidate = get_candidate_option();
+    const auto type = get_type_option();
+    const auto path = block_path(hash, height, candidate) + "/filter/" +
+        serialize(type) + "/header";
+    client server(*this, get_server_url_argument());
+
+    json::value response{};
+    if (!server.fetch(response, error, path))
+        return console_result::failure;
+
+    return write_value(output, response);
 }
 
 } //namespace commands

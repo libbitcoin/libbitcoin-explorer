@@ -996,38 +996,44 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_filter_checkpoint__okay)
+BC_AUTO_TEST_CASE(generated__parse__fetch_filter_hash__okay)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
     std::string message;
     std::stringstream input;
     const char* argv[]
     {
-        "fetch-filter-checkpoint",
-        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "fetch-filter-hash",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--type", "42",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_filter_headers__okay)
+BC_AUTO_TEST_CASE(generated__parse__fetch_filter_header__okay)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
     std::string message;
     std::stringstream input;
     const char* argv[]
     {
-        "fetch-filter-headers",
-        "--stop_hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
-        "--stop_height", "42",
-        "42",
+        "fetch-filter-header",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--type", "42",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

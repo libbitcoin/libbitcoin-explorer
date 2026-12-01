@@ -381,22 +381,20 @@
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
-  <command symbol="fetch-filter-checkpoint" stub="true" category="ONLINE" output="compact_filter_checkpoint" network="true" description="Retrieve compact filter checkpoint from a Libbitcoin server.">
-    <!--<argument name="filter_type" shortcut="r" type="uint16_t" description="The compact filter type." />-->
-    <argument name="hash" type="hash256" stdin="true" description="The Base16 block hash. If not specified the hash is read from STDIN."/>
-    <define name="BX_BIP157_UNSUPPORTED" value="The peer does not indicate support for BIP157." />
-    <!--<define name="BX_INVALID_FILTER_TYPE" value="The provided filter type exceeds encodable limits." />-->
-    <define name="BX_FETCH_FILTER_CHECKPOINT_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+  <command symbol="fetch-filter-hash" category="ONLINE" output="hash256" network="true" description="Get the compact filter hash of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
-  <command symbol="fetch-filter-headers" stub="true" category="ONLINE" output="compact_filter_headers" network="true" description="Retrieve compact filter headers from a Libbitcoin server. The distance between provided height and hash must be strictly less than 2000.">
-    <!--<argument name="filter_type" shortcut="r" type="uint16_t" description="The compact filter type." />-->
-    <argument name="start_height" type="uint32_t" description="The starting block height."/>
-    <option name="stop_hash" shortcut="s" type="hash256" description="The Base16 stop block hash."/>
-    <option name="stop_height" shortcut="t" type="uint32_t" description="The stop block height."/>
-    <define name="BX_BIP157_UNSUPPORTED" value="The peer does not indicate support for BIP157." />
-    <!--<define name="BX_INVALID_FILTER_TYPE" value="The provided filter type exceeds encodable limits." />-->
-    <define name="BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+  <command symbol="fetch-filter-header" category="ONLINE" output="hash256" network="true" description="Get the compact filter header of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
   <command symbol="fetch-header" category="ONLINE" output="header" network="true" description="Get the block header from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">

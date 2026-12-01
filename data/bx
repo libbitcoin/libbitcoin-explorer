@@ -61,8 +61,8 @@ _bx()
         fetch-block-hashes
         fetch-block-height
         fetch-filter
-        fetch-filter-checkpoint
-        fetch-filter-headers
+        fetch-filter-hash
+        fetch-filter-header
         fetch-header
         fetch-height
         fetch-history
@@ -234,8 +234,11 @@ _bx()
         fetch-filter)
             options="--hash -s --height -t --candidate -c --type -f"
             ;;
-        fetch-filter-headers)
-            options="--stop_hash -s --stop_height -t"
+        fetch-filter-hash)
+            options="--hash -s --height -t --candidate -c --type -f"
+            ;;
+        fetch-filter-header)
+            options="--hash -s --height -t --candidate -c --type -f"
             ;;
         fetch-header)
             options="--hash -s --height -t --candidate -c"

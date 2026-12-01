@@ -297,14 +297,14 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_filter__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_filter::symbol(), "fetch-filter");
 }
 
-BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_checkpoint__returns_expected_value)
+BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_hash__returns_expected_value)
 {
-    BC_REQUIRE_EQUAL(fetch_filter_checkpoint::symbol(), "fetch-filter-checkpoint");
+    BC_REQUIRE_EQUAL(fetch_filter_hash::symbol(), "fetch-filter-hash");
 }
 
-BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_headers__returns_expected_value)
+BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_header__returns_expected_value)
 {
-    BC_REQUIRE_EQUAL(fetch_filter_headers::symbol(), "fetch-filter-headers");
+    BC_REQUIRE_EQUAL(fetch_filter_header::symbol(), "fetch-filter-header");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__fetch_header__returns_expected_value)

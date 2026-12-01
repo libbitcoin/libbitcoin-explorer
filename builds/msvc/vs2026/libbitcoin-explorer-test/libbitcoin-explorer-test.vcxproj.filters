@@ -183,10 +183,10 @@
     <ClCompile Include="..\..\..\..\test\commands\fetch-block.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\test\commands\fetch-filter-checkpoint.cpp">
+    <ClCompile Include="..\..\..\..\test\commands\fetch-filter-hash.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\test\commands\fetch-filter-headers.cpp">
+    <ClCompile Include="..\..\..\..\test\commands\fetch-filter-header.cpp">
       <Filter>src\commands</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\test\commands\fetch-filter.cpp">

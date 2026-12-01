@@ -16,8 +16,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef BX_FETCH_FILTER_HEADERS_HPP
-#define BX_FETCH_FILTER_HEADERS_HPP
+#ifndef BX_FETCH_FILTER_HEADER_HPP
+#define BX_FETCH_FILTER_HEADER_HPP
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/command.hpp>
@@ -32,17 +32,9 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
+ * Class to implement the fetch-filter-header command.
  */
-#define BX_BIP157_UNSUPPORTED \
-    "The peer does not indicate support for BIP157."
-#define BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
-
-/**
- * Class to implement the fetch-filter-headers command.
- */
-class BCX_API fetch_filter_headers
+class BCX_API fetch_filter_header
   : public command
 {
 public:
@@ -52,13 +44,13 @@ public:
      */
     static const char* symbol()
     {
-        return "fetch-filter-headers";
+        return "fetch-filter-header";
     }
 
     /**
      * Destructor.
      */
-    virtual ~fetch_filter_headers()
+    virtual ~fetch_filter_header()
     {
     }
 
@@ -67,7 +59,7 @@ public:
      */
     virtual const char* name()
     {
-        return fetch_filter_headers::symbol();
+        return fetch_filter_header::symbol();
     }
 
     /**
@@ -83,7 +75,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Retrieve compact filter headers from a Libbitcoin server. The distance between provided height and hash must be strictly less than 2000.";
+        return "Get the compact filter header of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.";
     }
 
     /**
@@ -94,7 +86,7 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("start_height", 1);
+            .add("server-url", 1);
     }
 
     /**
@@ -127,19 +119,29 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "stop_hash,s",
-            value<system::config::hash256>(&option_.stop_hash),
-            "The Base16 stop block hash."
+            "hash,s",
+            value<system::config::hash256>(&option_.hash),
+            "The Base16 block hash."
         )
         (
-            "stop_height,t",
-            value<uint32_t>(&option_.stop_height),
-            "The stop block height."
+            "height,t",
+            value<uint32_t>(&option_.height),
+            "The block height."
         )
         (
-            "start_height",
-            value<uint32_t>(&argument_.start_height),
-            "The starting block height."
+            "candidate,c",
+            value<bool>(&option_.candidate)->zero_tokens(),
+            "Use the candidate chain for the height, defaults to the confirmed chain."
+        )
+        (
+            "type,f",
+            value<uint8_t>(&option_.type)->default_value(0),
+            "The compact filter type, defaults to 0."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -165,54 +167,88 @@ public:
     /* Properties */
 
     /**
-     * Get the value of the start_height argument.
+     * Get the value of the server-url argument.
      */
-    virtual uint32_t& get_start_height_argument()
+    virtual system::config::url& get_server_url_argument()
     {
-        return argument_.start_height;
+        return argument_.server_url;
     }
 
     /**
-     * Set the value of the start_height argument.
+     * Set the value of the server-url argument.
      */
-    virtual void set_start_height_argument(
-        const uint32_t& value)
+    virtual void set_server_url_argument(
+        const system::config::url& value)
     {
-        argument_.start_height = value;
+        argument_.server_url = value;
     }
 
     /**
-     * Get the value of the stop_hash option.
+     * Get the value of the hash option.
      */
-    virtual system::config::hash256& get_stop_hash_option()
+    virtual system::config::hash256& get_hash_option()
     {
-        return option_.stop_hash;
+        return option_.hash;
     }
 
     /**
-     * Set the value of the stop_hash option.
+     * Set the value of the hash option.
      */
-    virtual void set_stop_hash_option(
+    virtual void set_hash_option(
         const system::config::hash256& value)
     {
-        option_.stop_hash = value;
+        option_.hash = value;
     }
 
     /**
-     * Get the value of the stop_height option.
+     * Get the value of the height option.
      */
-    virtual uint32_t& get_stop_height_option()
+    virtual uint32_t& get_height_option()
     {
-        return option_.stop_height;
+        return option_.height;
     }
 
     /**
-     * Set the value of the stop_height option.
+     * Set the value of the height option.
      */
-    virtual void set_stop_height_option(
+    virtual void set_height_option(
         const uint32_t& value)
     {
-        option_.stop_height = value;
+        option_.height = value;
+    }
+
+    /**
+     * Get the value of the candidate option.
+     */
+    virtual bool& get_candidate_option()
+    {
+        return option_.candidate;
+    }
+
+    /**
+     * Set the value of the candidate option.
+     */
+    virtual void set_candidate_option(
+        const bool& value)
+    {
+        option_.candidate = value;
+    }
+
+    /**
+     * Get the value of the type option.
+     */
+    virtual uint8_t& get_type_option()
+    {
+        return option_.type;
+    }
+
+    /**
+     * Set the value of the type option.
+     */
+    virtual void set_type_option(
+        const uint8_t& value)
+    {
+        option_.type = value;
     }
 
 private:
@@ -225,11 +261,11 @@ private:
     struct argument
     {
         argument()
-          : start_height()
+          : server_url()
         {
         }
 
-        uint32_t start_height;
+        system::config::url server_url;
     } argument_;
 
     /**
@@ -240,13 +276,17 @@ private:
     struct option
     {
         option()
-          : stop_hash(),
-            stop_height()
+          : hash(),
+            height(),
+            candidate(),
+            type()
         {
         }
 
-        system::config::hash256 stop_hash;
-        uint32_t stop_height;
+        system::config::hash256 hash;
+        uint32_t height;
+        bool candidate;
+        uint8_t type;
     } option_;
 };
 

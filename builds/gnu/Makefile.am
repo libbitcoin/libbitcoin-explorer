@@ -115,8 +115,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../src/commands/fetch-block-height.cpp \
     ${srcdir}/../../src/commands/fetch-block.cpp \
-    ${srcdir}/../../src/commands/fetch-filter-checkpoint.cpp \
-    ${srcdir}/../../src/commands/fetch-filter-headers.cpp \
+    ${srcdir}/../../src/commands/fetch-filter-hash.cpp \
+    ${srcdir}/../../src/commands/fetch-filter-header.cpp \
     ${srcdir}/../../src/commands/fetch-filter.cpp \
     ${srcdir}/../../src/commands/fetch-header.cpp \
     ${srcdir}/../../src/commands/fetch-height.cpp \
@@ -294,8 +294,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-hashes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-height.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-checkpoint.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-headers.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-hash.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-height.hpp \
@@ -509,8 +509,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../test/commands/fetch-block-height.cpp \
     ${srcdir}/../../test/commands/fetch-block.cpp \
-    ${srcdir}/../../test/commands/fetch-filter-checkpoint.cpp \
-    ${srcdir}/../../test/commands/fetch-filter-headers.cpp \
+    ${srcdir}/../../test/commands/fetch-filter-hash.cpp \
+    ${srcdir}/../../test/commands/fetch-filter-header.cpp \
     ${srcdir}/../../test/commands/fetch-filter.cpp \
     ${srcdir}/../../test/commands/fetch-header.cpp \
     ${srcdir}/../../test/commands/fetch-height.cpp \

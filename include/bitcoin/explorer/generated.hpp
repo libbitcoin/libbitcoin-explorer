@@ -74,8 +74,8 @@
 #include <bitcoin/explorer/commands/fetch-block-hashes.hpp>
 #include <bitcoin/explorer/commands/fetch-block-height.hpp>
 #include <bitcoin/explorer/commands/fetch-filter.hpp>
-#include <bitcoin/explorer/commands/fetch-filter-checkpoint.hpp>
-#include <bitcoin/explorer/commands/fetch-filter-headers.hpp>
+#include <bitcoin/explorer/commands/fetch-filter-hash.hpp>
+#include <bitcoin/explorer/commands/fetch-filter-header.hpp>
 #include <bitcoin/explorer/commands/fetch-header.hpp>
 #include <bitcoin/explorer/commands/fetch-height.hpp>
 #include <bitcoin/explorer/commands/fetch-history.hpp>

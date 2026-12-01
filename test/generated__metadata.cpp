@@ -460,17 +460,17 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_filter__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
-BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_checkpoint__returns_expected_values)
+BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_hash__returns_expected_values)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }
 
-BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_headers__returns_expected_values)
+BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_header__returns_expected_values)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());

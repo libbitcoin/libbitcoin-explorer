@@ -16,8 +16,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef BX_FETCH_FILTER_CHECKPOINT_HPP
-#define BX_FETCH_FILTER_CHECKPOINT_HPP
+#ifndef BX_FETCH_FILTER_HASH_HPP
+#define BX_FETCH_FILTER_HASH_HPP
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/command.hpp>
@@ -32,17 +32,9 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
+ * Class to implement the fetch-filter-hash command.
  */
-#define BX_BIP157_UNSUPPORTED \
-    "The peer does not indicate support for BIP157."
-#define BX_FETCH_FILTER_CHECKPOINT_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
-
-/**
- * Class to implement the fetch-filter-checkpoint command.
- */
-class BCX_API fetch_filter_checkpoint
+class BCX_API fetch_filter_hash
   : public command
 {
 public:
@@ -52,13 +44,13 @@ public:
      */
     static const char* symbol()
     {
-        return "fetch-filter-checkpoint";
+        return "fetch-filter-hash";
     }
 
     /**
      * Destructor.
      */
-    virtual ~fetch_filter_checkpoint()
+    virtual ~fetch_filter_hash()
     {
     }
 
@@ -67,7 +59,7 @@ public:
      */
     virtual const char* name()
     {
-        return fetch_filter_checkpoint::symbol();
+        return fetch_filter_hash::symbol();
     }
 
     /**
@@ -83,7 +75,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Retrieve compact filter checkpoint from a Libbitcoin server.";
+        return "Get the compact filter hash of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.";
     }
 
     /**
@@ -94,7 +86,7 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("hash", 1);
+            .add("server-url", 1);
     }
 
     /**
@@ -102,10 +94,9 @@ public:
      * @param[in]  input      The input stream for loading the parameters.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void load_fallbacks(std::istream& input,
-        po::variables_map& variables)
+    virtual void load_fallbacks(std::istream&,
+        po::variables_map&)
     {
-        load_input(get_hash_argument(), "hash", variables, input);
     }
 
     /**
@@ -128,9 +119,29 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "hash",
-            value<system::config::hash256>(&argument_.hash),
-            "The Base16 block hash. If not specified the hash is read from STDIN."
+            "hash,s",
+            value<system::config::hash256>(&option_.hash),
+            "The Base16 block hash."
+        )
+        (
+            "height,t",
+            value<uint32_t>(&option_.height),
+            "The block height."
+        )
+        (
+            "candidate,c",
+            value<bool>(&option_.candidate)->zero_tokens(),
+            "Use the candidate chain for the height, defaults to the confirmed chain."
+        )
+        (
+            "type,f",
+            value<uint8_t>(&option_.type)->default_value(0),
+            "The compact filter type, defaults to 0."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -156,20 +167,88 @@ public:
     /* Properties */
 
     /**
-     * Get the value of the hash argument.
+     * Get the value of the server-url argument.
      */
-    virtual system::config::hash256& get_hash_argument()
+    virtual system::config::url& get_server_url_argument()
     {
-        return argument_.hash;
+        return argument_.server_url;
     }
 
     /**
-     * Set the value of the hash argument.
+     * Set the value of the server-url argument.
      */
-    virtual void set_hash_argument(
+    virtual void set_server_url_argument(
+        const system::config::url& value)
+    {
+        argument_.server_url = value;
+    }
+
+    /**
+     * Get the value of the hash option.
+     */
+    virtual system::config::hash256& get_hash_option()
+    {
+        return option_.hash;
+    }
+
+    /**
+     * Set the value of the hash option.
+     */
+    virtual void set_hash_option(
         const system::config::hash256& value)
     {
-        argument_.hash = value;
+        option_.hash = value;
+    }
+
+    /**
+     * Get the value of the height option.
+     */
+    virtual uint32_t& get_height_option()
+    {
+        return option_.height;
+    }
+
+    /**
+     * Set the value of the height option.
+     */
+    virtual void set_height_option(
+        const uint32_t& value)
+    {
+        option_.height = value;
+    }
+
+    /**
+     * Get the value of the candidate option.
+     */
+    virtual bool& get_candidate_option()
+    {
+        return option_.candidate;
+    }
+
+    /**
+     * Set the value of the candidate option.
+     */
+    virtual void set_candidate_option(
+        const bool& value)
+    {
+        option_.candidate = value;
+    }
+
+    /**
+     * Get the value of the type option.
+     */
+    virtual uint8_t& get_type_option()
+    {
+        return option_.type;
+    }
+
+    /**
+     * Set the value of the type option.
+     */
+    virtual void set_type_option(
+        const uint8_t& value)
+    {
+        option_.type = value;
     }
 
 private:
@@ -182,11 +261,11 @@ private:
     struct argument
     {
         argument()
-          : hash()
+          : server_url()
         {
         }
 
-        system::config::hash256 hash;
+        system::config::url server_url;
     } argument_;
 
     /**
@@ -197,9 +276,17 @@ private:
     struct option
     {
         option()
+          : hash(),
+            height(),
+            candidate(),
+            type()
         {
         }
 
+        system::config::hash256 hash;
+        uint32_t height;
+        bool candidate;
+        uint8_t type;
     } option_;
 };
 

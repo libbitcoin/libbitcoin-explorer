@@ -85,8 +85,8 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<fetch_block_hashes>());
     func(make_shared<fetch_block_height>());
     func(make_shared<fetch_filter>());
-    func(make_shared<fetch_filter_checkpoint>());
-    func(make_shared<fetch_filter_headers>());
+    func(make_shared<fetch_filter_hash>());
+    func(make_shared<fetch_filter_header>());
     func(make_shared<fetch_header>());
     func(make_shared<fetch_height>());
     func(make_shared<fetch_history>());
@@ -292,10 +292,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<fetch_block_height>();
     if (symbol == fetch_filter::symbol())
         return make_shared<fetch_filter>();
-    if (symbol == fetch_filter_checkpoint::symbol())
-        return make_shared<fetch_filter_checkpoint>();
-    if (symbol == fetch_filter_headers::symbol())
-        return make_shared<fetch_filter_headers>();
+    if (symbol == fetch_filter_hash::symbol())
+        return make_shared<fetch_filter_hash>();
+    if (symbol == fetch_filter_header::symbol())
+        return make_shared<fetch_filter_header>();
     if (symbol == fetch_header::symbol())
         return make_shared<fetch_header>();
     if (symbol == fetch_height::symbol())

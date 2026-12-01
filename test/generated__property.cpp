@@ -732,30 +732,54 @@ BC_AUTO_TEST_CASE(generated__property__fetch_filter__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
-BC_AUTO_TEST_CASE(generated__property__fetch_filter_checkpoint__round_trips)
+BC_AUTO_TEST_CASE(generated__property__fetch_filter_hash__round_trips)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
 
-    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
-    command.set_hash_argument(hash_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const system::config::hash256 hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_option(hash_option);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_option()), serial(hash_option));
+
+    const uint32_t height_option{ 42 };
+    command.set_height_option(height_option);
+    BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const uint8_t type_option{ 42 };
+    command.set_type_option(type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
-BC_AUTO_TEST_CASE(generated__property__fetch_filter_headers__round_trips)
+BC_AUTO_TEST_CASE(generated__property__fetch_filter_header__round_trips)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
 
-    const uint32_t start_height_argument{ 42 };
-    command.set_start_height_argument(start_height_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_start_height_argument()), serial(start_height_argument));
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
-    const system::config::hash256 stop_hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
-    command.set_stop_hash_option(stop_hash_option);
-    BC_REQUIRE_EQUAL(serial(command.get_stop_hash_option()), serial(stop_hash_option));
+    const system::config::hash256 hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_option(hash_option);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_option()), serial(hash_option));
 
-    const uint32_t stop_height_option{ 42 };
-    command.set_stop_height_option(stop_height_option);
-    BC_REQUIRE_EQUAL(serial(command.get_stop_height_option()), serial(stop_height_option));
+    const uint32_t height_option{ 42 };
+    command.set_height_option(height_option);
+    BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const uint8_t type_option{ 42 };
+    command.set_type_option(type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_header__round_trips)

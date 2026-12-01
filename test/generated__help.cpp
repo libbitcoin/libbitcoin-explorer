@@ -783,12 +783,12 @@ BC_AUTO_TEST_CASE(generated__help__fetch_filter__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
-BC_AUTO_TEST_CASE(generated__help__fetch_filter_checkpoint__okay_output)
+BC_AUTO_TEST_CASE(generated__help__fetch_filter_hash__okay_output)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
     std::string message;
     std::stringstream input, output;
-    const char* argv[]{ "fetch-filter-checkpoint", "--help" };
+    const char* argv[]{ "fetch-filter-hash", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());
@@ -797,12 +797,12 @@ BC_AUTO_TEST_CASE(generated__help__fetch_filter_checkpoint__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
-BC_AUTO_TEST_CASE(generated__help__fetch_filter_headers__okay_output)
+BC_AUTO_TEST_CASE(generated__help__fetch_filter_header__okay_output)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
     std::string message;
     std::stringstream input, output;
-    const char* argv[]{ "fetch-filter-headers", "--help" };
+    const char* argv[]{ "fetch-filter-header", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());
