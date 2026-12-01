@@ -125,7 +125,7 @@ public:
         )
         (
             "server-url",
-            value<std::string>(&argument_.server_url),
+            value<system::config::url>(&argument_.server_url),
             "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
@@ -154,7 +154,7 @@ public:
     /**
      * Get the value of the server-url argument.
      */
-    virtual std::string& get_server_url_argument()
+    virtual system::config::url& get_server_url_argument()
     {
         return argument_.server_url;
     }
@@ -163,7 +163,7 @@ public:
      * Set the value of the server-url argument.
      */
     virtual void set_server_url_argument(
-        const std::string& value)
+        const system::config::url& value)
     {
         argument_.server_url = value;
     }
@@ -199,7 +199,7 @@ private:
         {
         }
 
-        std::string server_url;
+        system::config::url server_url;
     } argument_;
 
     /**

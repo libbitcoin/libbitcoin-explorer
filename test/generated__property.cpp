@@ -1889,7 +1889,7 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_block__round_trips)
 {
     subscribe_block command;
 
-    const std::string server_url_argument{ "string" };
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
@@ -1902,7 +1902,7 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_tx__round_trips)
 {
     subscribe_tx command;
 
-    const std::string server_url_argument{ "string" };
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 

@@ -893,12 +893,12 @@
   </command>
 
   <command symbol="subscribe-block" output="block" category="ONLINE" network="true" description="Watch the network for all blocks. Requires a Libbitcoin server connection.">
-    <argument name="server-url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
   </command>
 
   <command symbol="subscribe-tx" output="transaction" category="ONLINE" network="true" description="Watch the network for all transactions. Requires a Libbitcoin server connection.">
-    <argument name="server-url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
   </command>
 

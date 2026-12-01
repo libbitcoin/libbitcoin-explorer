@@ -2520,7 +2520,7 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_block__okay)
     {
         "subscribe-block",
         "--duration", "42",
-        "string",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
@@ -2538,7 +2538,7 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_tx__okay)
     {
         "subscribe-tx",
         "--duration", "42",
-        "string",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
