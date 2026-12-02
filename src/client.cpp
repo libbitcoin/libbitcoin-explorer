@@ -1,6 +1,5 @@
 #include <bitcoin/explorer/client.hpp>
 
-#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <format>
@@ -124,28 +123,6 @@ static network::code to_context(tls::context& out,
         network::error::tls_use_private_key;
 }
 
-// True if the leaf certificate names the host, exactly or by a wildcard of
-// its leftmost label.
-static bool is_named(const system::x509::certificates& chain,
-    const std::string& host) NOEXCEPT
-{
-    if (chain.empty())
-        return false;
-
-    const auto name = system::ascii_to_lower(host);
-    const auto dot = name.find('.');
-    const auto parent = dot == std::string::npos ? std::string{} :
-        name.substr(dot);
-
-    return std::ranges::any_of(chain.front().dns_names,
-        [&](const std::string& dns_name) NOEXCEPT
-        {
-            const auto lower = system::ascii_to_lower(dns_name);
-            return lower == name || (!parent.empty() &&
-                lower.starts_with("*.") && lower.substr(one) == parent);
-        });
-}
-
 // The basic authorization field value of 'username:password[:methods]'.
 static std::string to_authorization(const std::string& credential) NOEXCEPT
 {
@@ -170,10 +147,9 @@ class fetcher
 public:
     fetcher(io::context& service, const std::string& host, uint16_t port,
         const std::string& target, const std::string& authorization,
-        const tls::context* context, bool named,
-        std::chrono::seconds timeout) NOEXCEPT
+        const tls::context* context, std::chrono::seconds timeout) NOEXCEPT
       : resolver_(service), socket_(service), timer_(service), host_(host),
-        port_(port), timeout_(timeout), context_(context), named_(named)
+        port_(port), timeout_(timeout), context_(context)
     {
         request_t request{ http::verb::get, target, http::version_1_1 };
 
@@ -291,12 +267,6 @@ private:
         if (fail(ec))
             return;
 
-        if (named_ && !is_named(tls_->peer(), host_))
-        {
-            fail(network::error::tls_alert_bad_certificate);
-            return;
-        }
-
         write();
     }
 
@@ -385,7 +355,6 @@ private:
     const uint16_t port_;
     const std::chrono::seconds timeout_;
     const tls::context* const context_;
-    const bool named_;
     std::unique_ptr<tls::stream> tls_{};
     std::string request_{};
     http::flat_buffer buffer_{};
@@ -449,11 +418,6 @@ public:
                 complete(ec, zero);
             });
         });
-    }
-
-    const system::x509::certificates& peer() const NOEXCEPT
-    {
-        return tls_->peer();
     }
 
     template <typename Buffers>
@@ -540,8 +504,7 @@ static bool request(std::string& out, std::string& error,
     io::context service{};
     const auto instance = std::make_shared<fetcher>(service, url.host(),
         url.port(), target, to_authorization(secure.credential),
-        secured ? &context : nullptr, secured && !secure.cert_auth.empty(),
-        std::chrono::seconds(timeout_seconds));
+        secured ? &context : nullptr, std::chrono::seconds(timeout_seconds));
 
     instance->start();
     service.run();
@@ -613,7 +576,6 @@ bool client::subscribe(std::ostream& error, const std::string& path,
     const auto target = version_prefix + path + json_format;
     const auto port = std::to_string(url_.port());
     const auto secured = is_secure(url_);
-    const auto named = secured && !security_.cert_auth.empty();
 
     network::code ec{};
     tls::context context{};
@@ -639,9 +601,6 @@ bool client::subscribe(std::ostream& error, const std::string& path,
 
     if (!ec && secured)
         stream.secure(context, ec);
-
-    if (!ec && named && !is_named(stream.peer(), url_.host()))
-        ec = network::error::tls_alert_bad_certificate;
 
     if (!ec)
     {
