@@ -30,7 +30,7 @@ BC_AUTO_TEST_SUITE(fetch_utxo__invoke)
 BC_AUTO_TEST_CASE(fetch_utxo__invoke__unreachable__failure_error)
 {
     BX_DECLARE_COMMAND(fetch_utxo);
-    command.set_server_url_setting({ "http://127.0.0.1:1" });
+    command.set_server_urls_setting({ { "http://127.0.0.1:1" } });
     command.set_hash_argument({ BX_GENESIS_BLOCK_HASH });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BC_REQUIRE(!error.str().empty());

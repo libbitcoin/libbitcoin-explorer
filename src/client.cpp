@@ -1,7 +1,10 @@
 #include <bitcoin/explorer/client.hpp>
 
 #include <chrono>
+#include <filesystem>
 #include <format>
+#include <fstream>
+#include <iterator>
 #include <memory>
 #include <string>
 #include <bitcoin/network.hpp>
@@ -14,6 +17,7 @@ namespace explorer {
 
 namespace io = network::io;
 namespace http = network::http;
+namespace tls = network::tls;
 namespace ws = network::ws;
 using request_t = http::message<true, http::empty_body>;
 
@@ -21,46 +25,152 @@ constexpr auto user_agent = "libbitcoin-explorer";
 constexpr auto version_prefix = "/v1/";
 constexpr auto json_format = "?format=json";
 
-client::client(const system::config::url& url, uint8_t retries,
-    uint16_t timeout_seconds) NOEXCEPT
-  : url_(url.to_local()), retries_(retries),
-    timeout_seconds_(timeout_seconds)
+static system::config::urls to_local(
+    const system::config::urls& urls) NOEXCEPT
+{
+    system::config::urls out{};
+    out.reserve(urls.size());
+    for (const auto& url: urls)
+        out.push_back(url.to_local());
+
+    return out;
+}
+
+client::client(const system::config::urls& urls, uint8_t retries,
+    uint16_t timeout_seconds, const security& secure) NOEXCEPT
+  : urls_(to_local(urls)), retries_(retries),
+    timeout_seconds_(timeout_seconds), security_(secure)
 {
 }
 
-static system::config::url server_url(const command& command,
+static system::config::urls server_urls(const command& command,
     const system::config::url& argument) NOEXCEPT
 {
-    return is_zero(argument.port()) ?
-        command.get_server_url_setting() : argument;
+    if (is_zero(argument.port()))
+        return command.get_server_urls_setting();
+
+    return { argument };
+}
+
+static client::security server_security(const command& command) NOEXCEPT
+{
+    return
+    {
+        command.get_server_cert_auth_setting(),
+        command.get_server_cert_path_setting(),
+        command.get_server_key_path_setting(),
+        command.get_server_key_pass_setting(),
+        command.get_server_credential_setting()
+    };
 }
 
 client::client(const command& command,
     const system::config::url& argument) NOEXCEPT
-  : client(server_url(command, argument),
+  : client(server_urls(command, argument),
     command.get_server_connect_retries_setting(),
-    command.get_server_connect_timeout_seconds_setting())
+    command.get_server_connect_timeout_seconds_setting(),
+    server_security(command))
 {
 }
 
 BC_PUSH_WARNING(NO_THROW_IN_NOEXCEPT)
 
-// One http GET, each step of which (resolve, connect, write, read) is bounded
-// by the timeout. The context runs on the calling thread.
+// Security.
+// ----------------------------------------------------------------------------
+
+static bool is_secure(const system::config::url& url) NOEXCEPT
+{
+    return url.scheme() == "https" || url.scheme() == "wss";
+}
+
+static bool read_text(std::string& out,
+    const std::filesystem::path& path) NOEXCEPT
+{
+    std::ifstream file{ path, std::ios::binary };
+    if (!file.good())
+        return false;
+
+    out.assign(std::istreambuf_iterator<char>{ file },
+        std::istreambuf_iterator<char>{});
+    return !file.bad();
+}
+
+// Each certificate file of the authority directory is an anchor.
+static network::code to_context(tls::context& out,
+    const client::security& secure, const std::string& host) NOEXCEPT
+{
+    out.set_name(host);
+    if (secure.cert_auth.empty())
+    {
+        out.set_unanchored(true);
+    }
+    else
+    {
+        std::string text{};
+        std::error_code ec{};
+        std::filesystem::directory_iterator it{ secure.cert_auth, ec };
+        for (const std::filesystem::directory_iterator end{};
+            !ec && it != end; it.increment(ec))
+        {
+            std::error_code ignore{};
+            if (it->is_regular_file(ignore) && read_text(text, it->path()))
+                out.add_anchors(text);
+        }
+
+        if (ec)
+            return network::error::tls_set_add_verify;
+    }
+
+    if (secure.cert_path.empty() && secure.key_path.empty())
+        return network::error::success;
+
+    std::string text{};
+    if (!read_text(text, secure.cert_path) || !out.set_chain(text))
+        return network::error::tls_use_certificate;
+
+    const auto key = read_text(text, secure.key_path) &&
+        out.set_key(text, secure.key_pass);
+
+    system::wipe(text.data(), text.size());
+    return key ? network::error::success :
+        network::error::tls_use_private_key;
+}
+
+// The basic authorization field value of 'username:password[:methods]'.
+static std::string to_authorization(const std::string& credential) NOEXCEPT
+{
+    if (credential.empty())
+        return {};
+
+    const auto colon = credential.find(':');
+    const auto username = credential.substr(zero, colon);
+    const auto password = colon == std::string::npos ? std::string{} :
+        credential.substr(add1(colon),
+            credential.find(':', add1(colon)) - add1(colon));
+
+    return "Basic " + system::encode_base64(
+        system::to_chunk(username + ":" + password));
+}
+
+// One http GET, each step of which (resolve, connect, handshake, write, read)
+// is bounded by the timeout. The context runs on the calling thread.
 class fetcher
   : public std::enable_shared_from_this<fetcher>
 {
 public:
     fetcher(io::context& service, const std::string& host, uint16_t port,
-        const std::string& target, std::chrono::seconds timeout) NOEXCEPT
+        const std::string& target, const std::string& authorization,
+        const tls::context* context, std::chrono::seconds timeout) NOEXCEPT
       : resolver_(service), socket_(service), timer_(service), host_(host),
-        port_(port), timeout_(timeout)
+        port_(port), timeout_(timeout), context_(context)
     {
         request_t request{ http::verb::get, target, http::version_1_1 };
 
         request.set(http::field::host, host);
         request.set(http::field::user_agent, user_agent);
         request.set(http::field::connection, "close");
+        if (!authorization.empty())
+            request.set(http::field::authorization, authorization);
 
         http::serializer<true, http::empty_body> serializer{ request };
         while (!serializer.is_done() && !ec_)
@@ -94,6 +204,11 @@ public:
     }
 
 private:
+    io::socket& socket() NOEXCEPT
+    {
+        return tls_ ? tls_->next_layer() : socket_;
+    }
+
     // Expiry cancels the pending step (the timer handler is canceled by the
     // next arm or by completion).
     void arm() NOEXCEPT
@@ -107,7 +222,7 @@ private:
 
                 self->timed_out_ = true;
                 self->resolver_.cancel();
-                self->socket_.close();
+                self->socket().close();
             });
     }
 
@@ -119,7 +234,7 @@ private:
         ec_ = timed_out_ ?
             network::code{ network::error::channel_timeout } : ec;
         timer_.cancel();
-        socket_.close();
+        socket().close();
         return true;
     }
 
@@ -143,13 +258,45 @@ private:
         if (fail(ec))
             return;
 
+        if (is_null(context_))
+        {
+            write();
+            return;
+        }
+
+        tls_ = std::make_unique<tls::stream>(std::move(socket_), *context_,
+            false);
+
         arm();
-        io::async_write(socket_, io::buffer(std::as_const(request_)),
-            [self = shared_from_this()](const network::code& ec,
-                size_t) NOEXCEPT
+        tls_->async_handshake(
+            [self = shared_from_this()](const network::code& ec) NOEXCEPT
             {
-                self->handle_write(ec);
+                self->handle_handshake(ec);
             });
+    }
+
+    void handle_handshake(const network::code& ec) NOEXCEPT
+    {
+        if (fail(ec))
+            return;
+
+        write();
+    }
+
+    void write() NOEXCEPT
+    {
+        arm();
+        const auto buffer = io::buffer(std::as_const(request_));
+        const auto handler = [self = shared_from_this()](
+            const network::code& ec, size_t) NOEXCEPT
+        {
+            self->handle_write(ec);
+        };
+
+        if (tls_)
+            io::async_write(*tls_, buffer, handler);
+        else
+            io::async_write(socket_, buffer, handler);
     }
 
     void handle_write(const network::code& ec) NOEXCEPT
@@ -163,12 +310,17 @@ private:
     void read() NOEXCEPT
     {
         arm();
-        socket_.async_read_some(buffer_.prepare(http::transfer_size),
-            [self = shared_from_this()](const network::code& ec,
-                size_t size) NOEXCEPT
-            {
-                self->handle_read(ec, size);
-            });
+        const auto buffer = buffer_.prepare(http::transfer_size);
+        const auto handler = [self = shared_from_this()](
+            const network::code& ec, size_t size) NOEXCEPT
+        {
+            self->handle_read(ec, size);
+        };
+
+        if (tls_)
+            tls_->async_read_some(buffer, handler);
+        else
+            socket_.async_read_some(buffer, handler);
     }
 
     void handle_read(const network::code& ec, size_t size) NOEXCEPT
@@ -199,7 +351,7 @@ private:
         {
             ec_ = network::error::success;
             timer_.cancel();
-            socket_.close();
+            socket().close();
             return;
         }
 
@@ -215,6 +367,8 @@ private:
     const std::string host_;
     const uint16_t port_;
     const std::chrono::seconds timeout_;
+    const tls::context* const context_;
+    std::unique_ptr<tls::stream> tls_{};
     std::string request_{};
     http::flat_buffer buffer_{};
     http::parser<false, http::string_body> parser_{};
@@ -265,22 +419,45 @@ public:
         });
     }
 
+    void secure(const tls::context& context, network::code& ec) NOEXCEPT
+    {
+        tls_ = std::make_unique<tls::stream>(std::move(socket_), context,
+            false);
+
+        run(ec, [&](const auto& complete) NOEXCEPT
+        {
+            tls_->async_handshake([=](const network::code& ec) NOEXCEPT
+            {
+                complete(ec, zero);
+            });
+        });
+    }
+
     template <typename Buffers>
     size_t read_some(const Buffers& buffers, network::code& ec) NOEXCEPT
     {
         return run(ec, [&](const auto& complete) NOEXCEPT
         {
-            socket_.async_read_some(buffers, complete);
+            if (tls_)
+                tls_->async_read_some(buffers, complete);
+            else
+                socket_.async_read_some(buffers, complete);
         });
     }
 
     template <typename Buffers>
     size_t write_some(const Buffers& buffers, network::code& ec) NOEXCEPT
     {
-        return socket_.write_some(buffers, ec);
+        return tls_ ? tls_->write_some(buffers, ec) :
+            socket_.write_some(buffers, ec);
     }
 
 private:
+    io::socket& socket() NOEXCEPT
+    {
+        return tls_ ? tls_->next_layer() : socket_;
+    }
+
     // The timer closes the socket at the deadline, completing the operation.
     template <typename Start>
     size_t run(network::code& ec, const Start& start) NOEXCEPT
@@ -292,7 +469,7 @@ private:
             if (!ec)
             {
                 timed_out_ = true;
-                socket_.close();
+                socket().close();
             }
         });
 
@@ -316,6 +493,7 @@ private:
     io::resolver resolver_;
     io::socket socket_;
     io::steady_timer timer_;
+    std::unique_ptr<tls::stream> tls_{};
     std::chrono::steady_clock::time_point deadline_{};
     bool timed_out_{};
 };
@@ -323,11 +501,23 @@ private:
 // Returns false and populates error on any failure.
 static bool request(std::string& out, std::string& error,
     const system::config::url& url, uint16_t timeout_seconds,
-    const std::string& target) NOEXCEPT
+    const client::security& secure, const std::string& target) NOEXCEPT
 {
+    tls::context context{};
+    const auto secured = is_secure(url);
+    if (secured)
+    {
+        if (const auto ec = to_context(context, secure, url.host()))
+        {
+            error = ec.message();
+            return false;
+        }
+    }
+
     io::context service{};
     const auto instance = std::make_shared<fetcher>(service, url.host(),
-        url.port(), target, std::chrono::seconds(timeout_seconds));
+        url.port(), target, to_authorization(secure.credential),
+        secured ? &context : nullptr, std::chrono::seconds(timeout_seconds));
 
     instance->start();
     service.run();
@@ -358,12 +548,26 @@ bool client::get(system::json::value& out, std::string& error,
     const auto target = version_prefix + path + json_format +
         (query.empty() ? "" : "&" + query);
 
+    if (urls_.empty())
+    {
+        error = BX_SERVER_NOT_CONFIGURED;
+        return false;
+    }
+
     std::string body{};
-    for (uint8_t attempt{}; attempt <= retries_; ++attempt)
-        if (request(body, error, url_, timeout_seconds_, target))
+    auto found = false;
+    for (const auto& url: urls_)
+    {
+        for (uint8_t attempt{}; !found && attempt <= retries_; ++attempt)
+            found = request(body, error, url, timeout_seconds_, security_,
+                target);
+
+        if (found)
             break;
-        else if (attempt == retries_)
-            return false;
+    }
+
+    if (!found)
+        return false;
 
     system::code ec{};
     out = system::json::parse(body, ec);
@@ -393,29 +597,47 @@ static std::string to_string(const http::flat_buffer& buffer) NOEXCEPT
     return { system::pointer_cast<const char>(data.data()), data.size() };
 }
 
-bool client::subscribe(std::ostream& error, const std::string& path,
-    uint32_t seconds, const notifier& handler) NOEXCEPT
+// Connect, secure and upgrade to the url, then send the subscription target.
+static network::code open(timed_stream& stream,
+    ws::client<timed_stream>& socket, tls::context& context,
+    const system::config::url& url, const client::security& secure,
+    uint16_t timeout_seconds, const http::fields& fields,
+    const std::string& target) NOEXCEPT
 {
-    const auto target = version_prefix + path + json_format;
-    const auto port = std::to_string(url_.port());
-
-    io::context service{};
-    timed_stream stream{ service };
-    ws::client<timed_stream> socket{ stream };
-
     network::code ec{};
+    const auto secured = is_secure(url);
+    if (secured)
+        ec = to_context(context, secure, url.host());
+
     io::endpoints range{};
-    stream.expires_after(std::chrono::seconds(timeout_seconds_));
-    stream.resolve(range, url_.host(), port, ec);
+    stream.expires_after(std::chrono::seconds(timeout_seconds));
+    if (!ec)
+        stream.resolve(range, url.host(), std::to_string(url.port()), ec);
+
     if (!ec)
         stream.connect(range, ec);
 
+    if (!ec && secured)
+        stream.secure(context, ec);
+
     if (!ec)
-        ec = socket.handshake(url_.host(), version_prefix);
+    {
+        ws::response response{};
+        ec = socket.handshake(response, url.host(), version_prefix, fields);
+    }
 
     if (!ec)
         ec = socket.write(target);
 
+    return ec;
+}
+
+// Pass each message to the handler until it declines or the stream ends.
+static bool listen(std::ostream& error, timed_stream& stream,
+    ws::client<timed_stream>& socket, uint32_t seconds,
+    const client::notifier& handler) NOEXCEPT
+{
+    network::code ec{};
     stream.expires_after(std::chrono::seconds(seconds));
     http::flat_buffer buffer{};
     while (!ec)
@@ -430,11 +652,12 @@ bool client::subscribe(std::ostream& error, const std::string& path,
         if (text.empty())
             continue;
 
+        // A message that is not json reports a failure (such as forbidden).
         system::code parse{};
         const auto value = system::json::parse(text, parse);
         if (parse)
         {
-            error << std::format(BX_SERVER_SUBSCRIBE_FAILED, parse.message())
+            error << std::format(BX_SERVER_SUBSCRIBE_FAILED, text)
                 << std::endl;
             return false;
         }
@@ -454,12 +677,48 @@ bool client::subscribe(std::ostream& error, const std::string& path,
     return false;
 }
 
-std::string block_path(const system::hash_digest& hash,
-    uint32_t height) NOEXCEPT
+bool client::subscribe(std::ostream& error, const std::string& path,
+    uint32_t seconds, const notifier& handler) NOEXCEPT
 {
-    return hash == system::null_hash ?
-        "block/confirmed/" + system::serialize(height) :
-        "block/hash/" + system::encode_hash(hash);
+    if (urls_.empty())
+    {
+        error << std::format(BX_SERVER_SUBSCRIBE_FAILED,
+            BX_SERVER_NOT_CONFIGURED) << std::endl;
+        return false;
+    }
+
+    const auto target = version_prefix + path + json_format;
+    const auto authorization = to_authorization(security_.credential);
+    http::fields fields{};
+    if (!authorization.empty())
+        fields.set(http::field::authorization, authorization);
+
+    network::code ec{};
+    for (const auto& url: urls_)
+    {
+        tls::context context{};
+        io::context service{};
+        timed_stream stream{ service };
+        ws::client<timed_stream> socket{ stream };
+        ec = open(stream, socket, context, url, security_, timeout_seconds_,
+            fields, target);
+
+        if (!ec)
+            return listen(error, stream, socket, seconds, handler);
+    }
+
+    error << std::format(BX_SERVER_SUBSCRIBE_FAILED, ec.message()) << std::endl;
+    return false;
+}
+
+std::string block_path(const system::hash_digest& hash,
+    uint32_t height, bool candidate) NOEXCEPT
+{
+    if (hash != system::null_hash)
+        return "block/hash/" + system::encode_hash(hash);
+
+    return (candidate ? "block/candidate/" : "block/confirmed/") +
+        system::serialize(height);
 }
 
 } // namespace explorer

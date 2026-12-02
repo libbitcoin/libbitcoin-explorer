@@ -36,7 +36,10 @@ console_result fetch_block_hashes::invoke(std::ostream& output,
     // Bound parameters.
     const hash_digest& hash = get_hash_option();
     const auto height = get_height_option();
-    const auto path = block_path(hash, height) + "/txs";
+    const auto candidate = get_candidate_option();
+    const auto details = get_details_option();
+    const auto path = block_path(hash, height, candidate) +
+        (details ? "/txs/details" : "/txs");
     client server(*this, get_server_url_argument());
 
     json::value response{};

@@ -31,10 +31,12 @@ using namespace bc::system;
 
 console_result fetch_height::invoke(std::ostream& output, std::ostream& error)
 {
+    const auto path = get_candidate_option() ? "top/candidate/height" :
+        "top/confirmed/height";
     client server(*this, get_server_url_argument());
 
     json::value response{};
-    if (!server.fetch(response, error, "top/confirmed/height"))
+    if (!server.fetch(response, error, path))
         return console_result::failure;
 
     output << json::value_to<uint32_t>(response) << std::endl;

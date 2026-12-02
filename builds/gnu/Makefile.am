@@ -95,6 +95,7 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/ec-to-address.cpp \
     ${srcdir}/../../src/commands/ec-to-ek.cpp \
     ${srcdir}/../../src/commands/ec-to-public.cpp \
+    ${srcdir}/../../src/commands/ec-to-taproot.cpp \
     ${srcdir}/../../src/commands/ec-to-wif.cpp \
     ${srcdir}/../../src/commands/ec-to-witness.cpp \
     ${srcdir}/../../src/commands/ek-address.cpp \
@@ -114,13 +115,22 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-balance.cpp \
     ${srcdir}/../../src/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../src/commands/fetch-block-height.cpp \
+    ${srcdir}/../../src/commands/fetch-block-tx.cpp \
     ${srcdir}/../../src/commands/fetch-block.cpp \
-    ${srcdir}/../../src/commands/fetch-filter-checkpoint.cpp \
-    ${srcdir}/../../src/commands/fetch-filter-headers.cpp \
+    ${srcdir}/../../src/commands/fetch-configuration.cpp \
+    ${srcdir}/../../src/commands/fetch-fees.cpp \
+    ${srcdir}/../../src/commands/fetch-filter-hash.cpp \
+    ${srcdir}/../../src/commands/fetch-filter-header.cpp \
     ${srcdir}/../../src/commands/fetch-filter.cpp \
     ${srcdir}/../../src/commands/fetch-header.cpp \
     ${srcdir}/../../src/commands/fetch-height.cpp \
     ${srcdir}/../../src/commands/fetch-history.cpp \
+    ${srcdir}/../../src/commands/fetch-pool.cpp \
+    ${srcdir}/../../src/commands/fetch-spend.cpp \
+    ${srcdir}/../../src/commands/fetch-spenders.cpp \
+    ${srcdir}/../../src/commands/fetch-template.cpp \
+    ${srcdir}/../../src/commands/fetch-top.cpp \
+    ${srcdir}/../../src/commands/fetch-tops.cpp \
     ${srcdir}/../../src/commands/fetch-tx-index.cpp \
     ${srcdir}/../../src/commands/fetch-tx.cpp \
     ${srcdir}/../../src/commands/fetch-utxo.cpp \
@@ -164,7 +174,11 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/stealth-secret.cpp \
     ${srcdir}/../../src/commands/stealth-shared.cpp \
     ${srcdir}/../../src/commands/subscribe-block.cpp \
+    ${srcdir}/../../src/commands/subscribe-template.cpp \
+    ${srcdir}/../../src/commands/subscribe-top.cpp \
     ${srcdir}/../../src/commands/subscribe-tx.cpp \
+    ${srcdir}/../../src/commands/taproot-control.cpp \
+    ${srcdir}/../../src/commands/taproot-root.cpp \
     ${srcdir}/../../src/commands/tls-cert.cpp \
     ${srcdir}/../../src/commands/tls-new.cpp \
     ${srcdir}/../../src/commands/token-new.cpp \
@@ -272,6 +286,7 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-ek.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-taproot.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-wif.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-witness.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ek-address.hpp \
@@ -291,42 +306,68 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-balance.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-hashes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-height.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-block.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-checkpoint.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-headers.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-configuration.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-fees.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-hash.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-filter.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-height.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-history.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-pool.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-spend.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-spenders.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-template.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-top.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tops.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx-index.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-utxo.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-amount.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-bits.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-chain.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-checksum.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-coinbase.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-confirmed.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-count.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-estimates.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-fee.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-fees.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-hash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-header.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-height.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-histogram.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-index.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-input.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-label.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-locktime.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-merkle-root.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-message.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-mtp.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-nonce.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-output.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-payload.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-point.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-position.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-prefix.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-previous.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-program.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-reward.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-scheme.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-script.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-sequence.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-size.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-spend.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-state.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-subsidy.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-timestamp.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-value.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-version.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/get-weight.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-witness.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hardware.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-new.hpp \
@@ -368,7 +409,11 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-secret.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-shared.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-block.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-template.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-top.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-tx.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/taproot-control.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/taproot-root.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-cert.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-new.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/token-new.hpp \
@@ -485,6 +530,7 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/ec-to-address.cpp \
     ${srcdir}/../../test/commands/ec-to-ek.cpp \
     ${srcdir}/../../test/commands/ec-to-public.cpp \
+    ${srcdir}/../../test/commands/ec-to-taproot.cpp \
     ${srcdir}/../../test/commands/ec-to-wif.cpp \
     ${srcdir}/../../test/commands/ec-to-witness.cpp \
     ${srcdir}/../../test/commands/ek-address.cpp \
@@ -504,13 +550,22 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-balance.cpp \
     ${srcdir}/../../test/commands/fetch-block-hashes.cpp \
     ${srcdir}/../../test/commands/fetch-block-height.cpp \
+    ${srcdir}/../../test/commands/fetch-block-tx.cpp \
     ${srcdir}/../../test/commands/fetch-block.cpp \
-    ${srcdir}/../../test/commands/fetch-filter-checkpoint.cpp \
-    ${srcdir}/../../test/commands/fetch-filter-headers.cpp \
+    ${srcdir}/../../test/commands/fetch-configuration.cpp \
+    ${srcdir}/../../test/commands/fetch-fees.cpp \
+    ${srcdir}/../../test/commands/fetch-filter-hash.cpp \
+    ${srcdir}/../../test/commands/fetch-filter-header.cpp \
     ${srcdir}/../../test/commands/fetch-filter.cpp \
     ${srcdir}/../../test/commands/fetch-header.cpp \
     ${srcdir}/../../test/commands/fetch-height.cpp \
     ${srcdir}/../../test/commands/fetch-history.cpp \
+    ${srcdir}/../../test/commands/fetch-pool.cpp \
+    ${srcdir}/../../test/commands/fetch-spend.cpp \
+    ${srcdir}/../../test/commands/fetch-spenders.cpp \
+    ${srcdir}/../../test/commands/fetch-template.cpp \
+    ${srcdir}/../../test/commands/fetch-top.cpp \
+    ${srcdir}/../../test/commands/fetch-tops.cpp \
     ${srcdir}/../../test/commands/fetch-tx-index.cpp \
     ${srcdir}/../../test/commands/fetch-tx.cpp \
     ${srcdir}/../../test/commands/fetch-utxo.cpp \
@@ -555,7 +610,11 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/stealth-secret.cpp \
     ${srcdir}/../../test/commands/stealth-shared.cpp \
     ${srcdir}/../../test/commands/subscribe-block.cpp \
+    ${srcdir}/../../test/commands/subscribe-template.cpp \
+    ${srcdir}/../../test/commands/subscribe-top.cpp \
     ${srcdir}/../../test/commands/subscribe-tx.cpp \
+    ${srcdir}/../../test/commands/taproot-control.cpp \
+    ${srcdir}/../../test/commands/taproot-root.cpp \
     ${srcdir}/../../test/commands/tls-cert.cpp \
     ${srcdir}/../../test/commands/tls-new.cpp \
     ${srcdir}/../../test/commands/token-new.cpp \

@@ -227,8 +227,8 @@ public:
         )
         (
             "server.url",
-            po::setting(&setting_.server.url)->default_value({ "http://mainnet.libbitcoin.net:8181" }),
-            "The URL of the Libbitcoin server native interface."
+            po::setting(&setting_.server.urls)->default_value(system::config::urls{ { "http://wormer.libbitcoin.net:8180" }, { "http://carmine.libbitcoin.net:8180" } }),
+            "The URL of a Libbitcoin server native interface, tried in order, multiple allowed, defaults to the community servers."
         )
         (
             "server.connect_retries",
@@ -239,6 +239,31 @@ public:
             "server.connect_timeout_seconds",
             po::setting(&setting_.server.connect_timeout_seconds)->default_value(5),
             "The time limit for connection establishment, defaults to 5."
+        )
+        (
+            "server.cert_auth",
+            po::setting(&setting_.server.cert_auth),
+            "The trusted server certificate directory (*.PEM), enables server authentication."
+        )
+        (
+            "server.cert_path",
+            po::setting(&setting_.server.cert_path),
+            "The path to the client certificate file (.PEM), enables client authentication."
+        )
+        (
+            "server.key_path",
+            po::setting(&setting_.server.key_path),
+            "The path to the client private key file (.PEM), for client authentication."
+        )
+        (
+            "server.key_pass",
+            po::secret(&setting_.server.key_pass),
+            "The password to decrypt the client private key file (.PEM), optional."
+        )
+        (
+            "server.credential",
+            po::secret(&setting_.server.credential),
+            "The 'username:password' authorization (not secure)."
         );
     }
 
@@ -457,19 +482,19 @@ public:
     }
 
     /**
-     * Get the value of the server.url setting.
+     * Get the value of the server.url settings.
      */
-    virtual system::config::url get_server_url_setting() const
+    virtual system::config::urls get_server_urls_setting() const
     {
-        return setting_.server.url;
+        return setting_.server.urls;
     }
 
     /**
-     * Set the value of the server.url setting.
+     * Set the value of the server.url settings.
      */
-    virtual void set_server_url_setting(system::config::url value)
+    virtual void set_server_urls_setting(system::config::urls value)
     {
-        setting_.server.url = value;
+        setting_.server.urls = value;
     }
 
     /**
@@ -502,6 +527,86 @@ public:
     virtual void set_server_connect_timeout_seconds_setting(uint16_t value)
     {
         setting_.server.connect_timeout_seconds = value;
+    }
+
+    /**
+     * Get the value of the server.cert_auth setting.
+     */
+    virtual std::filesystem::path get_server_cert_auth_setting() const
+    {
+        return setting_.server.cert_auth;
+    }
+
+    /**
+     * Set the value of the server.cert_auth setting.
+     */
+    virtual void set_server_cert_auth_setting(std::filesystem::path value)
+    {
+        setting_.server.cert_auth = value;
+    }
+
+    /**
+     * Get the value of the server.cert_path setting.
+     */
+    virtual std::filesystem::path get_server_cert_path_setting() const
+    {
+        return setting_.server.cert_path;
+    }
+
+    /**
+     * Set the value of the server.cert_path setting.
+     */
+    virtual void set_server_cert_path_setting(std::filesystem::path value)
+    {
+        setting_.server.cert_path = value;
+    }
+
+    /**
+     * Get the value of the server.key_path setting.
+     */
+    virtual std::filesystem::path get_server_key_path_setting() const
+    {
+        return setting_.server.key_path;
+    }
+
+    /**
+     * Set the value of the server.key_path setting.
+     */
+    virtual void set_server_key_path_setting(std::filesystem::path value)
+    {
+        setting_.server.key_path = value;
+    }
+
+    /**
+     * Get the value of the server.key_pass setting.
+     */
+    virtual std::string get_server_key_pass_setting() const
+    {
+        return setting_.server.key_pass;
+    }
+
+    /**
+     * Set the value of the server.key_pass setting.
+     */
+    virtual void set_server_key_pass_setting(std::string value)
+    {
+        setting_.server.key_pass = value;
+    }
+
+    /**
+     * Get the value of the server.credential setting.
+     */
+    virtual std::string get_server_credential_setting() const
+    {
+        return setting_.server.credential;
+    }
+
+    /**
+     * Set the value of the server.credential setting.
+     */
+    virtual void set_server_credential_setting(std::string value)
+    {
+        setting_.server.credential = value;
     }
 
 protected:
@@ -580,15 +685,25 @@ private:
         struct server
         {
             server()
-              : url(),
+              : urls(),
                 connect_retries(),
-                connect_timeout_seconds()
+                connect_timeout_seconds(),
+                cert_auth(),
+                cert_path(),
+                key_path(),
+                key_pass(),
+                credential()
             {
             }
 
-            system::config::url url;
+            system::config::urls urls;
             explorer::config::byte connect_retries;
             uint16_t connect_timeout_seconds;
+            std::filesystem::path cert_auth;
+            std::filesystem::path cert_path;
+            std::filesystem::path key_path;
+            std::string key_pass;
+            std::string credential;
         } server;
 
         setting()

@@ -16,11 +16,12 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-
-#include <bitcoin/explorer/commands/fetch-filter-checkpoint.hpp>
+#include <bitcoin/explorer/commands/fetch-configuration.hpp>
 
 #include <bitcoin/system.hpp>
+#include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/utility.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -28,11 +29,17 @@ namespace commands {
 
 using namespace bc::system;
 
-console_result fetch_filter_checkpoint::invoke(std::ostream&,
+console_result fetch_configuration::invoke(std::ostream& output,
     std::ostream& error)
 {
-    error << BX_FETCH_FILTER_CHECKPOINT_NOT_IMPLEMENTED << std::endl;
-    return console_result::failure;
+    client server(*this, get_server_url_argument());
+
+    json::value response{};
+    if (!server.fetch(response, error, "configuration"))
+        return console_result::failure;
+
+    write_stream(output, response);
+    return console_result::okay;
 }
 
 } //namespace commands

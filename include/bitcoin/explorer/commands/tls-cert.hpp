@@ -137,7 +137,7 @@ public:
             "The subject common name of the certificate."
         )
         (
-            "host,h",
+            "host,o",
             value<std::vector<std::string>>(&option_.hosts),
             "A DNS host name of the server. Specify once for each name."
         )
@@ -147,7 +147,7 @@ public:
             "An IPv4 or IPv6 address of the server. Specify once for each address."
         )
         (
-            "not_before,n",
+            "not_before,b",
             value<uint64_t>(&option_.not_before),
             "The start of the validity period in Unix seconds, defaults to the current time."
         )

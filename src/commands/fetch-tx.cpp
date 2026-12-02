@@ -35,11 +35,22 @@ console_result fetch_tx::invoke(std::ostream& output, std::ostream& error)
     // Bound parameters.
     const hash_digest& hash = get_hash_argument();
     const auto witness = get_witness_option();
-    const auto path = "tx/" + encode_hash(hash);
+    const auto details = get_details_option();
+    const auto header = get_header_option();
+
+    if (details && header)
+    {
+        error << BX_FETCH_TX_EXCLUSIVE << std::endl;
+        return console_result::failure;
+    }
+
+    const auto path = "tx/" + encode_hash(hash) +
+        (details ? "/details" : header ? "/header" : "");
+    const auto query = details || header || witness ? "" : "witness=false";
     client server(*this, get_server_url_argument());
 
     json::value response{};
-    if (!server.fetch(response, error, path, witness ? "" : "witness=false"))
+    if (!server.fetch(response, error, path, query))
         return console_result::failure;
 
     write_stream(output, response);

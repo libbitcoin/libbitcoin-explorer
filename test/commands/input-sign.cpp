@@ -151,5 +151,167 @@ BC_AUTO_TEST_CASE(input_sign__invoke__undefined_secret_segwit_p2wpkh__okay_outpu
     BX_REQUIRE_OUTPUT(INPUT_SIGN_P2WPKH_ENDORSEMENT "\n");
 }
 
+
+// taproot (bitcoin/bips bip-0341/wallet-test-vectors.json keyPathSpending)
+
+#define INPUT_SIGN_TAPROOT_TX "02000000097de20cbff686da83a54981d2b9bab3586f4ca7e48f57f5b55963115f3b334e9c010000000000000000d7b7cab57b1393ace2d064f4d4a2cb8af6def61273e127517d44759b6dafdd990000000000fffffffff8e1f583384333689228c5d28eac13366be082dc57441760d957275419a418420000000000fffffffff0689180aa63b30cb162a73c6d2a38b7eeda2a83ece74310fda0843ad604853b0100000000feffffffaa5202bdf6d8ccd2ee0f0202afbbb7461d9264a25e5bfd3c5a52ee1239e0ba6c0000000000feffffff956149bdc66faa968eb2be2d2faa29718acbfe3941215893a2a3446d32acd050000000000000000000e664b9773b88c09c32cb70a2a3e4da0ced63b7ba3b22f848531bbb1d5d5f4c94010000000000000000e9aa6b8e6c9de67619e6a3924ae25696bb7b694bb677a632a74ef7eadfd4eabf0000000000ffffffffa778eb6a263dc090464cd125c466b5a99667720b1c110468831d058aa1b82af10100000000ffffffff0200ca9a3b000000001976a91406afd46bcdfd22ef94ac122aa11f241244a37ecc88ac807840cb0000000020ac9a87f5594be208f8532db38cff670c450ed2fea8fcdefcc9a663f78bab962b0065cd1d"
+
+static std::vector<system::config::output> taproot_prevouts()
+{
+    return
+    {
+        { "1 [53a1f6e454df1aa2776a2814a721372d6258050de330b3c6d10ee8f4e0dda343]:420000000" },
+        { "1 [147c9c57132f6e7ecddba9800bb0c4449251c92a1e60371ee77557b6620f3ea3]:462000000" },
+        { "dup hash160 [751e76e8199196d454941c45d1b3a323f1433bd6] equalverify checksig:294000000" },
+        { "1 [e4d810fd50586274face62b8a807eb9719cef49c04177cc6b76a9a4251d5450e]:504000000" },
+        { "1 [91b64d5324723a985170e4dc5a0f84c041804f2cd12660fa5dec09fc21783605]:630000000" },
+        { "zero [7dd65592d0ab2fe0d0257d571abf032cd9db93dc]:378000000" },
+        { "1 [75169f4001aa68f15bbed28b218df1d0a62cbbcf1188c6665110c293c907b831]:672000000" },
+        { "1 [712447206d7a5238acc7ff53fbe94a3b64539ad291c7cdbc490b7577e4b17df5]:546000000" },
+        { "1 [77e30a5522dd9f894c3f8b8bd4c4b2cf82ca7da8a3ea6a239655c39c050ab220]:588000000" }
+    };
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_key_path_input_0__okay_output)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_index_option(0);
+    command.set_sign_type_option({ "single" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "6b973d88838f27366ed61c9ad6367663045cb456e28335c109e30717ae0c6baa" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("ed7c1647cb97379e76892be0cacff57ec4a7102aa24296ca39af7541246d8ff14d38958d4cc1e2e478e4d4a764bbfd835b16d4e314b72937b29833060b87276c03\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_key_path_input_3__okay_output)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_index_option(3);
+    command.set_sign_type_option({ "all" });
+    command.set_root_option({ "c525714a7f49c28aedbbba78c005931a81c234b2f6c99a73e4d06082adc8bf2b" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "d3c7af07da2d54f7a7735d3d0fc4f0a73164db638b2f2f7c43f711f6d4aa7e64" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("ff45f742a876139946a149ab4d9185574b98dc919d2eb6754f8abaa59d18b025637a3aa043b91817739554f4ed2026cf8022dbd83e351ce1fabc272841d2510a01\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_key_path_input_4__okay_output)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_index_option(4);
+    command.set_sign_type_option({ "default" });
+    command.set_root_option({ "ccbd66c6f7e8fdab47b3a486f59d28262be857f30d4773f2d5ea47f7761ce0e2" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "f36bb07a11e469ce941d16b63b11b9b9120a84d9d87cff2c84a8d4affb438f4e" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("b4010dd48a617db09926f729e79c33ae0b4e94b79f04a1ae93ede6315eb3669de185a17d2b0ac9ee09fd4c64b678a0b61a0a86fa888a273c8511be83bfd6810f\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_key_path_input_7__okay_output)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_index_option(7);
+    command.set_sign_type_option({ "none" });
+    command.set_anyone_option(true);
+    command.set_root_option({ "6c2dc106ab816b73f9d07e3cd1ef2c8c1256f519748e0813e4edd2405d277bef" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "c7b0e81f0a9a0b0499e112279d718cca98e79a12e2f137c72ae5b213aad0d103" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("ea0c6ba90763c2d3a296ad82ba45881abb4f426b3f87af162dd24d5109edc1cdd11915095ba47c3a9963dc1e6c432939872bc49212fe34c632cd3ab9fed429c482\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_script_path__verified)
+{
+    const ec_secret secret{ base16_array("0000000000000000000000000000000000000000000000000000000000000002") };
+    ec_compressed point{};
+    BC_REQUIRE(secret_to_public(point, secret));
+    const ec_xonly key = slice<one, ec_compressed_size>(point);
+    const auto leaf = "[" + encode_base16(key) + "] checksig";
+
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_sign_type_option({ "default" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "0000000000000000000000000000000000000000000000000000000000000002" });
+    command.set_contract_argument({ leaf });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+
+    data_chunk signature{};
+    BC_REQUIRE(decode_base16(signature, trim_copy(output.str())));
+    BC_REQUIRE_EQUAL(signature.size(), ec_signature_size);
+
+    const chain::transaction tx{ base16_chunk(INPUT_SIGN_TAPROOT_TX), true };
+    const auto prevouts = taproot_prevouts();
+    for (size_t index{}; index < prevouts.size(); ++index)
+        (*tx.inputs_ptr())[index]->prevout = to_shared<chain::output>(prevouts[index]);
+
+    const auto sig = data_slice{ signature }.to_array<ec_signature_size>();
+    BC_REQUIRE(tx.check_signature(sig, key, chain::script{ leaf }, 0, chain::coverage::hash_default, chain::flags::all_rules));
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_missing_prevouts__failure_error)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_ec_private_key_argument({ "6b973d88838f27366ed61c9ad6367663045cb456e28335c109e30717ae0c6baa" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_INPUT_SIGN_PREVOUTS "\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_short_root__failure_error)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_root_option({ "00" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "6b973d88838f27366ed61c9ad6367663045cb456e28335c109e30717ae0c6baa" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_INPUT_SIGN_INVALID_ROOT "\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_short_auxiliary__failure_error)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_auxiliary_option({ "00" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "6b973d88838f27366ed61c9ad6367663045cb456e28335c109e30717ae0c6baa" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_INPUT_SIGN_INVALID_AUXILIARY "\n");
+}
+
+BC_AUTO_TEST_CASE(input_sign__invoke__taproot_anyone_default__failure_error)
+{
+    BX_DECLARE_COMMAND(input_sign);
+    command.set_taproot_option(true);
+    command.set_anyone_option(true);
+    command.set_sign_type_option({ "default" });
+    command.set_prevouts_option(taproot_prevouts());
+    command.set_ec_private_key_argument({ "6b973d88838f27366ed61c9ad6367663045cb456e28335c109e30717ae0c6baa" });
+    command.set_contract_argument({ "" });
+    command.set_transaction_argument({ INPUT_SIGN_TAPROOT_TX });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_INPUT_SIGN_FAILED "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

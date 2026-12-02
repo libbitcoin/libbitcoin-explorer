@@ -22,7 +22,7 @@
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
-#include <bitcoin/explorer/utility.hpp>
+#include <bitcoin/explorer/json.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -36,16 +36,17 @@ console_result fetch_filter::invoke(std::ostream& output,
     // Bound parameters.
     const hash_digest& hash = get_hash_option();
     const auto height = get_height_option();
+    const auto candidate = get_candidate_option();
     const auto type = get_type_option();
-    const auto path = block_path(hash, height) + "/filter/" + serialize(type);
+    const auto path = block_path(hash, height, candidate) + "/filter/" +
+        serialize(type);
     client server(*this, get_server_url_argument());
 
     json::value response{};
     if (!server.fetch(response, error, path))
         return console_result::failure;
 
-    write_stream(output, response);
-    return console_result::okay;
+    return write_value(output, response);
 }
 
 } //namespace commands

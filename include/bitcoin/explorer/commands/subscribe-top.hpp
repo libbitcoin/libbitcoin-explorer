@@ -16,8 +16,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef BX_FETCH_FILTER_CHECKPOINT_HPP
-#define BX_FETCH_FILTER_CHECKPOINT_HPP
+#ifndef BX_SUBSCRIBE_TOP_HPP
+#define BX_SUBSCRIBE_TOP_HPP
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/command.hpp>
@@ -32,17 +32,9 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
+ * Class to implement the subscribe-top command.
  */
-#define BX_BIP157_UNSUPPORTED \
-    "The peer does not indicate support for BIP157."
-#define BX_FETCH_FILTER_CHECKPOINT_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
-
-/**
- * Class to implement the fetch-filter-checkpoint command.
- */
-class BCX_API fetch_filter_checkpoint
+class BCX_API subscribe_top
   : public command
 {
 public:
@@ -52,13 +44,13 @@ public:
      */
     static const char* symbol()
     {
-        return "fetch-filter-checkpoint";
+        return "subscribe-top";
     }
 
     /**
      * Destructor.
      */
-    virtual ~fetch_filter_checkpoint()
+    virtual ~subscribe_top()
     {
     }
 
@@ -67,7 +59,7 @@ public:
      */
     virtual const char* name()
     {
-        return fetch_filter_checkpoint::symbol();
+        return subscribe_top::symbol();
     }
 
     /**
@@ -83,7 +75,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Retrieve compact filter checkpoint from a Libbitcoin server.";
+        return "Watch the server for changes to the tops of the confirmed and candidate chains. Requires a Libbitcoin server connection.";
     }
 
     /**
@@ -94,7 +86,7 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("hash", 1);
+            .add("server-url", 1);
     }
 
     /**
@@ -102,10 +94,9 @@ public:
      * @param[in]  input      The input stream for loading the parameters.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void load_fallbacks(std::istream& input,
-        po::variables_map& variables)
+    virtual void load_fallbacks(std::istream&,
+        po::variables_map&)
     {
-        load_input(get_hash_argument(), "hash", variables, input);
     }
 
     /**
@@ -128,9 +119,14 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "hash",
-            value<system::config::hash256>(&argument_.hash),
-            "The Base16 block hash. If not specified the hash is read from STDIN."
+            "duration,d",
+            value<uint32_t>(&option_.duration)->default_value(600),
+            "The duration of the subscription in seconds, defaults to 600."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -156,20 +152,37 @@ public:
     /* Properties */
 
     /**
-     * Get the value of the hash argument.
+     * Get the value of the server-url argument.
      */
-    virtual system::config::hash256& get_hash_argument()
+    virtual system::config::url& get_server_url_argument()
     {
-        return argument_.hash;
+        return argument_.server_url;
     }
 
     /**
-     * Set the value of the hash argument.
+     * Set the value of the server-url argument.
      */
-    virtual void set_hash_argument(
-        const system::config::hash256& value)
+    virtual void set_server_url_argument(
+        const system::config::url& value)
     {
-        argument_.hash = value;
+        argument_.server_url = value;
+    }
+
+    /**
+     * Get the value of the duration option.
+     */
+    virtual uint32_t& get_duration_option()
+    {
+        return option_.duration;
+    }
+
+    /**
+     * Set the value of the duration option.
+     */
+    virtual void set_duration_option(
+        const uint32_t& value)
+    {
+        option_.duration = value;
     }
 
 private:
@@ -182,11 +195,11 @@ private:
     struct argument
     {
         argument()
-          : hash()
+          : server_url()
         {
         }
 
-        system::config::hash256 hash;
+        system::config::url server_url;
     } argument_;
 
     /**
@@ -197,9 +210,11 @@ private:
     struct option
     {
         option()
+          : duration()
         {
         }
 
+        uint32_t duration;
     } option_;
 };
 

@@ -16,6 +16,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <filesystem>
+#include <fstream>
 #include <bitcoin/explorer.hpp>
 
 using namespace bc;
@@ -58,6 +60,43 @@ BC_AUTO_TEST_CASE(parser__parse__stdin_fallback__loads_argument)
     std::stringstream text;
     text << command.get_ec_private_key_argument();
     BC_REQUIRE_EQUAL(text.str(), "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__config_relative_paths__rooted_at_config_directory)
+{
+    const std::filesystem::path directory{ "parser__parse__config_relative_paths" };
+    std::filesystem::create_directories(directory);
+    const auto file = directory / "bx.cfg";
+    std::ofstream{ file } << "[server]\ncert_auth = anchors\ncert_path = client.pem\nkey_path = client.key\nkey_pass = password\ncredential = alice:secret\n";
+
+    commands::fetch_height command;
+    std::string message;
+    std::stringstream input;
+    const auto config = file.string();
+    const char* argv[]{ "fetch-height", "--config", config.c_str() };
+    explorer::parser metadata(command);
+    const auto parsed = metadata.parse(message, input, 3, argv);
+    std::filesystem::remove_all(directory);
+
+    BC_REQUIRE_MESSAGE(parsed, message);
+    BC_REQUIRE_EQUAL(command.get_server_cert_auth_setting(), directory / "anchors");
+    BC_REQUIRE_EQUAL(command.get_server_cert_path_setting(), directory / "client.pem");
+    BC_REQUIRE_EQUAL(command.get_server_key_path_setting(), directory / "client.key");
+    BC_REQUIRE_EQUAL(command.get_server_key_pass_setting(), "password");
+    BC_REQUIRE_EQUAL(command.get_server_credential_setting(), "alice:secret");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__no_config__unrooted_empty_paths)
+{
+    commands::fetch_height command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "fetch-height" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 1, argv));
+    BC_REQUIRE(command.get_server_cert_auth_setting().empty());
+    BC_REQUIRE(command.get_server_cert_path_setting().empty());
+    BC_REQUIRE(command.get_server_key_path_setting().empty());
 }
 
 BC_AUTO_TEST_SUITE_END()

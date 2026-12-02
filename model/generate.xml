@@ -42,9 +42,14 @@
   </configuration>
 
   <configuration section="server">
-    <setting name="url" type="url" default="http://mainnet.libbitcoin.net:8181" description="The URL of the Libbitcoin server native interface." />
+    <setting name="url" type="url" multiple="true" default="http://wormer.libbitcoin.net:8180 http://carmine.libbitcoin.net:8180" description="The URL of a Libbitcoin server native interface, tried in order, multiple allowed, defaults to the community servers." />
     <setting name="connect_retries" type="byte" default="0" description="The number of times to retry contacting a server, defaults to 0." />
     <setting name="connect_timeout_seconds" default="5" type="uint16_t" description="The time limit for connection establishment, defaults to 5." />
+    <setting name="cert_auth" type="path" description="The trusted server certificate directory (*.PEM), enables server authentication." />
+    <setting name="cert_path" type="path" description="The path to the client certificate file (.PEM), enables client authentication." />
+    <setting name="key_path" type="path" description="The path to the client private key file (.PEM), for client authentication." />
+    <setting name="key_pass" type="string" secret="true" description="The password to decrypt the client private key file (.PEM), optional." />
+    <setting name="credential" type="string" secret="true" description="The 'username:password' authorization (not secure)." />
   </configuration>
 
   <!-- General resources. -->
@@ -61,6 +66,7 @@
     <string name="BX_CONNECTION_FAILURE" value="Could not connect to server: {}" />
     <string name="BX_SERVER_QUERY_FAILED" value="Server query failed: {}." />
     <string name="BX_SERVER_SUBSCRIBE_FAILED" value="Server subscription failed: {}." />
+    <string name="BX_SERVER_NOT_CONFIGURED" value="no server is configured" />
     <string name="BX_DEPRECATED_COMMAND" value="The '{}' command has been replaced by '{}'."/>
     <string name="BX_INVALID_COMMAND" value="'{}' is not a bx command. Enter 'bx help' for a list of commands." />
     <string name="BX_INVALID_PARAMETER" value="Error: {}" />
@@ -243,6 +249,15 @@
     <define name="BX_EC_TO_PUBLIC_OUT_OF_RANGE" value="Secret exceeds valid range." />
   </command>
 
+  <command symbol="ec-to-taproot" output="witness_address" category="WALLET" description="Create a BIP341 pay-to-taproot address from an EC public key, the internal key, committed to an optional script tree merkle root.">
+    <option name="root" shortcut="r" type="base16" description="The script tree merkle root to commit to, if any." />
+    <argument name="prefix" type="string" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the internal key. If not specified the key is read from STDIN." />
+    <define name="BX_EC_TO_TAPROOT_INVALID_PREFIX" value="The witness address prefix is invalid." />
+    <define name="BX_EC_TO_TAPROOT_INVALID_ROOT" value="The merkle root is not 32 bytes." />
+    <define name="BX_EC_TO_TAPROOT_INVALID_KEY" value="The internal key cannot be tweaked." />
+  </command>
+
   <command symbol="ec-to-wif" output="wif" category="WALLET" description="Convert an EC private key to a WIF private key. The result associates with the compressed public key format by default.">
     <option name="uncompressed" description="Associate the result with the uncompressed public key format." />
     <option name="version" type="byte" configuration="wallet.wif_version" default="128" description="The desired WIF version, defaults to 128." />
@@ -363,43 +378,65 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="details" description="Get the block details instead of the block." />
   </command>
 
   <command symbol="fetch-block-hashes" category="ONLINE" output="hash_list" network="true" description="Get the transaction hashes of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="details" description="Get the transaction details instead of the transaction hashes." />
+  </command>
+
+  <command symbol="fetch-block-tx" category="ONLINE" output="transaction" network="true" description="Get the transaction at the specified position of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="POSITION" required="true" type="uint32_t" description="The position of the transaction within the block, zero for the coinbase."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="witness" description="Include witness as applicable." />
+  </command>
+
+  <command symbol="fetch-configuration" category="ONLINE" output="configuration" network="true" description="Get the configuration of the server. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-fees" category="ONLINE" output="fees" network="true" description="Get the fee estimates and fee histogram of the transaction pool. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
   </command>
 
   <command symbol="fetch-filter" category="ONLINE" output="compact_filter" network="true" description="Get the compact filter of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
-  <command symbol="fetch-filter-checkpoint" stub="true" category="ONLINE" output="compact_filter_checkpoint" network="true" description="Retrieve compact filter checkpoint from a Libbitcoin server.">
-    <!--<argument name="filter_type" shortcut="r" type="uint16_t" description="The compact filter type." />-->
-    <argument name="hash" type="hash256" stdin="true" description="The Base16 block hash. If not specified the hash is read from STDIN."/>
-    <define name="BX_BIP157_UNSUPPORTED" value="The peer does not indicate support for BIP157." />
-    <!--<define name="BX_INVALID_FILTER_TYPE" value="The provided filter type exceeds encodable limits." />-->
-    <define name="BX_FETCH_FILTER_CHECKPOINT_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+  <command symbol="fetch-filter-hash" category="ONLINE" output="hash256" network="true" description="Get the compact filter hash of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
-  <command symbol="fetch-filter-headers" stub="true" category="ONLINE" output="compact_filter_headers" network="true" description="Retrieve compact filter headers from a Libbitcoin server. The distance between provided height and hash must be strictly less than 2000.">
-    <!--<argument name="filter_type" shortcut="r" type="uint16_t" description="The compact filter type." />-->
-    <argument name="start_height" type="uint32_t" description="The starting block height."/>
-    <option name="stop_hash" shortcut="s" type="hash256" description="The Base16 stop block hash."/>
-    <option name="stop_height" shortcut="t" type="uint32_t" description="The stop block height."/>
-    <define name="BX_BIP157_UNSUPPORTED" value="The peer does not indicate support for BIP157." />
-    <!--<define name="BX_INVALID_FILTER_TYPE" value="The provided filter type exceeds encodable limits." />-->
-    <define name="BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+  <command symbol="fetch-filter-header" category="ONLINE" output="hash256" network="true" description="Get the compact filter header of the block from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
+    <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
   <command symbol="fetch-header" category="ONLINE" output="header" network="true" description="Get the block header from the specified hash or height. Height is ignored if both are specified. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="context" shortcut="x" description="Get the header context instead of the header." />
   </command>
 
   <command symbol="fetch-block-height" category="ONLINE" output="uint32_t" network="true" description="Get the block height from the specified hash. Requires a Libbitcoin server connection.">
@@ -410,17 +447,58 @@
 
   <command symbol="fetch-height" formerly="fetch-last-height" output="uint32_t" category="ONLINE" network="true" description="Get the last block height. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="candidate" shortcut="a" description="Get the candidate chain height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.">
     <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the key is read from STDIN."/>
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="confirmed" shortcut="o" description="Get only the confirmed history." />
+    <option name="unconfirmed" description="Get only the unconfirmed history." />
+    <define name="BX_FETCH_HISTORY_EXCLUSIVE" value="The confirmed and unconfirmed options are exclusive." />
+  </command>
+
+  <command symbol="fetch-pool" category="ONLINE" output="hash_list" network="true" description="Get the hashes of the unconfirmed transactions of the transaction pool. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="details" description="Get the transaction details instead of the transaction hashes." />
+  </command>
+
+  <command symbol="fetch-spend" output="point" category="ONLINE" network="true" description="Get the input point that spends the output, from the confirmed chain. Requires a Libbitcoin server connection.">
+    <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
+    <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-spenders" output="point_list" category="ONLINE" network="true" description="Get the input points of all known transactions that spend the output, confirmed or not. Requires a Libbitcoin server connection.">
+    <argument name="INDEX" required="true" type="uint32_t" description="The index of the output within its transaction."/>
+    <argument name="HASH" stdin="true" type="hash256" description="The Base16 hash of the transaction of the output. If not specified the hash is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+  </command>
+
+  <command symbol="fetch-template" category="ONLINE" output="template" network="true" description="Get the block template for the specified height. Requires a Libbitcoin server connection.">
+    <argument name="HEIGHT" required="true" type="uint32_t" description="The height of the block template."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="txs" description="Get the template transactions instead of the template." />
+    <option name="details" description="Get the template transaction details instead of the template." />
+  </command>
+
+  <command symbol="fetch-top" category="ONLINE" output="top" network="true" description="Get the checkpoint and header of the top of the confirmed or candidate chain. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="candidate" shortcut="a" description="Get the top of the candidate chain, defaults to the confirmed chain." />
+  </command>
+
+  <command symbol="fetch-tops" category="ONLINE" output="top_list" network="true" description="Get the checkpoints and headers of the tops of the confirmed and candidate chains. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="branches" description="Include the tops of all branches." />
   </command>
 
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">
     <option name="witness" description="Include witness as applicable." />
+    <option name="details" description="Get the transaction details instead of the transaction." />
+    <option name="header" shortcut="r" description="Get the transaction header instead of the transaction." />
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN." />
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <define name="BX_FETCH_TX_EXCLUSIVE" value="The details and header options are exclusive." />
   </command>
 
   <command symbol="fetch-tx-index" formerly="fetch-transaction-index" output="string" multipleX="true" category="ONLINE" network="true" description="Get the block height and index of a transaction. Requires a Libbitcoin server connection.">
@@ -465,15 +543,51 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-chain" property="chain" output="string" category="JSON" description="Get the chain of a top, confirmed or candidate.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-checksum" property="checksum" output="string" category="JSON" description="Get the checksum of a decoded address or checked value.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
-  <command symbol="get-hash" property="hash" output="string" category="JSON" description="Get the hash of a block header, transaction or point.">
+  <command symbol="get-coinbase" property="coinbase" output="string" category="JSON" description="Get the coinbase flag of transaction details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
-  <command symbol="get-header" property="header" output="string" category="JSON" description="Get the header of a block.">
+  <command symbol="get-confirmed" property="confirmed" output="string" category="JSON" description="Get the confirmation of header context state or transaction details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-count" property="count" output="string" category="JSON" description="Get the transaction count of block details, header context state or fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-estimates" property="estimates" output="string" category="JSON" description="Get the fee estimates of fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-fee" property="fee" output="string" category="JSON" description="Get the fee of transaction details or fees.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-fees" property="fees" output="string" category="JSON" description="Get the fees of block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-hash" property="hash" output="string" category="JSON" description="Get the hash of a block header, transaction, point, top, header context or block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-header" property="header" output="string" category="JSON" description="Get the header of a block or top.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-height" property="height" output="string" category="JSON" description="Get the height of a top, header context, block details or confirmation.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-histogram" property="histogram" output="string" category="JSON" description="Get the fee histogram of fees.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
@@ -502,6 +616,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-mtp" property="mtp" output="string" category="JSON" description="Get the median time past of header context.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-nonce" property="nonce" output="string" category="JSON" description="Get the nonce of a block header.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -519,6 +637,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-position" property="position" output="string" category="JSON" description="Get the position of a confirmation.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-prefix" property="prefix" output="string" category="JSON" description="Get the prefix of a decoded bech32 address.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -531,6 +653,10 @@
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
+  <command symbol="get-reward" property="reward" output="string" category="JSON" description="Get the reward of block details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
   <command symbol="get-scheme" property="scheme" output="string" category="JSON" description="Get the scheme of a decoded URI.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
@@ -540,6 +666,22 @@
   </command>
 
   <command symbol="get-sequence" property="sequence" output="string" category="JSON" description="Get the sequence of an input.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-size" property="size" output="string" category="JSON" description="Get the size of header context state.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-spend" property="spend" output="string" category="JSON" description="Get the spend of transaction details.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-state" property="state" output="string" category="JSON" description="Get the state of header context.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-subsidy" property="subsidy" output="string" category="JSON" description="Get the subsidy of block details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
@@ -557,6 +699,10 @@
   </command>
 
   <command symbol="get-version" property="version" output="string" category="JSON" description="Get the version of a block header, transaction, decoded address, checked value or bech32 address.">
+    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+  </command>
+
+  <command symbol="get-weight" property="weight" output="string" category="JSON" description="Get the weight of header context state, block details or transaction details.">
     <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
@@ -630,12 +776,19 @@
     <option name="anyone" description="Modify signature hashing so that other inputs are ignored." />
     <option name="index" type="uint32_t" description="The ordinal position of the input within the transaction, defaults to 0." />
     <option name="segwit" shortcut="w" description="Sign a version 0 witness input (BIP143). The CONTRACT is then the script code, such as the pay-to-public-key-hash script of a P2WPKH key hash." />
-    <option name="sign_type" type="sighash" description="A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', defaults to 'all'." />
+    <option name="sign_type" type="sighash" description="A token that indicates how the transaction should be hashed for signing. Options are 'default' (taproot only), 'all', 'none', and 'single', defaults to 'all'." />
     <option name="value" type="uint64_t" description="The satoshi value of the previous output, which a version 0 witness endorsement commits to, defaults to 0." />
+    <option name="taproot" shortcut="t" description="Sign a taproot input (BIP341) with a Schnorr signature. The CONTRACT is then the tapscript leaf of a script path spend, or empty for a key path spend with the internal key." />
+    <option name="prevout" shortcut="p" multiple="true" type="output" description="The previous output of each input, in input order, encoded as SCRIPT:SATOSHI, which a taproot signature commits to." />
+    <option name="root" shortcut="r" type="base16" description="The script tree merkle root committed by a taproot key path output, if any." />
+    <option name="auxiliary" shortcut="x" type="base16" description="The 32 bytes of auxiliary randomness of a taproot signature, defaults to zero." />
     <argument name="EC_PRIVATE_KEY" required="true" type="ec_private" description="The Base16 EC private key to sign with."/>
     <argument name="CONTRACT" required="true" type="script" description="The previous output script to use in signing. Multiple tokens must be quoted." />
     <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction. If not specified the transaction is read from STDIN."/>
     <define name="BX_INPUT_SIGN_INDEX_OUT_OF_RANGE" value="The index does not refer to an existing input." />
+    <define name="BX_INPUT_SIGN_PREVOUTS" value="A taproot signature requires the previous output of each input." />
+    <define name="BX_INPUT_SIGN_INVALID_ROOT" value="The merkle root is not 32 bytes." />
+    <define name="BX_INPUT_SIGN_INVALID_AUXILIARY" value="The auxiliary randomness is not 32 bytes." />
     <define name="BX_INPUT_SIGN_FAILED" value="The signing operation failed." />
   </command>
 
@@ -830,20 +983,48 @@
   </command>
 
   <command symbol="subscribe-block" output="block" category="ONLINE" network="true" description="Watch the network for all blocks. Requires a Libbitcoin server connection.">
-    <argument name="server-url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
+  </command>
+
+  <command symbol="subscribe-template" output="uint32_t" category="ONLINE" network="true" description="Watch the server for new block templates, writing the height of each. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
+  </command>
+
+  <command symbol="subscribe-top" output="top_list" category="ONLINE" network="true" description="Watch the server for changes to the tops of the confirmed and candidate chains. Requires a Libbitcoin server connection.">
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
   </command>
 
   <command symbol="subscribe-tx" output="transaction" category="ONLINE" network="true" description="Watch the network for all transactions. Requires a Libbitcoin server connection.">
-    <argument name="server-url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="duration" type="uint32_t" default="600" description="The duration of the subscription in seconds, defaults to 600." />
+  </command>
+
+  <command symbol="taproot-control" output="base16" category="TRANSACTION" description="Create the BIP341 control block of a tapscript leaf for an internal EC public key, for a script path witness.">
+    <option name="path" shortcut="p" multiple="true" type="base16" description="A 32 byte hash of the leaf path, from leaf to root, multiple allowed." />
+    <option name="version" shortcut="v" type="byte" default="192" description="The leaf version, defaults to 192." />
+    <argument name="EC_PUBLIC_KEY" required="true" type="ec_public" description="The Base16 EC public key of the internal key." />
+    <argument name="SCRIPT" stdin="true" type="script" description="The tapscript leaf. Multiple tokens must be quoted. If not specified the script is read from STDIN." />
+    <define name="BX_TAPROOT_CONTROL_INVALID_PATH" value="A path hash is not 32 bytes." />
+    <define name="BX_TAPROOT_CONTROL_INVALID_VERSION" value="The leaf version is not even." />
+    <define name="BX_TAPROOT_CONTROL_INVALID_KEY" value="The internal key cannot be tweaked." />
+  </command>
+
+  <command symbol="taproot-root" output="base16" category="TRANSACTION" description="Calculate the BIP341 script tree merkle root of a tapscript leaf and its path.">
+    <option name="path" shortcut="p" multiple="true" type="base16" description="A 32 byte hash of the leaf path, from leaf to root, multiple allowed." />
+    <option name="version" shortcut="v" type="byte" default="192" description="The leaf version, defaults to 192." />
+    <argument name="SCRIPT" stdin="true" type="script" description="The tapscript leaf. Multiple tokens must be quoted. If not specified the script is read from STDIN." />
+    <define name="BX_TAPROOT_ROOT_INVALID_PATH" value="A path hash is not 32 bytes." />
+    <define name="BX_TAPROOT_ROOT_INVALID_VERSION" value="The leaf version is not even." />
   </command>
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-256 private key, for use with a Libbitcoin server.">
     <option name="name" type="string" description="The subject common name of the certificate." />
-    <option name="host" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
+    <option name="host" shortcut="o" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
     <option name="ip" multiple="true" type="string" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
-    <option name="not_before" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
+    <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
     <option name="days" type="uint32_t" default="365" description="The length of the validity period in days, defaults to 365." />
     <argument name="PRIVATE_KEY" stdin="true" type="string" description="The PEM P-256 private key of the certificate. If not specified the key is read from STDIN." />
     <define name="BX_TLS_CERT_INVALID_KEY" value="The private key is not a valid PEM P-256 private key." />

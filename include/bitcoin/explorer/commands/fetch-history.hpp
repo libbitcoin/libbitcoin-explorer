@@ -32,6 +32,12 @@ namespace explorer {
 namespace commands {
 
 /**
+ * Various localizable strings.
+ */
+#define BX_FETCH_HISTORY_EXCLUSIVE \
+    "The confirmed and unconfirmed options are exclusive."
+
+/**
  * Class to implement the fetch-history command.
  */
 class BCX_API fetch_history
@@ -121,6 +127,16 @@ public:
             "The path to the configuration settings file."
         )
         (
+            "confirmed,o",
+            value<bool>(&option_.confirmed)->zero_tokens(),
+            "Get only the confirmed history."
+        )
+        (
+            "unconfirmed,u",
+            value<bool>(&option_.unconfirmed)->zero_tokens(),
+            "Get only the unconfirmed history."
+        )
+        (
             "hash",
             value<system::config::hash256>(&argument_.hash),
             "The Base16 payments search key. If not specified the key is read from STDIN."
@@ -187,6 +203,40 @@ public:
         argument_.server_url = value;
     }
 
+    /**
+     * Get the value of the confirmed option.
+     */
+    virtual bool& get_confirmed_option()
+    {
+        return option_.confirmed;
+    }
+
+    /**
+     * Set the value of the confirmed option.
+     */
+    virtual void set_confirmed_option(
+        const bool& value)
+    {
+        option_.confirmed = value;
+    }
+
+    /**
+     * Get the value of the unconfirmed option.
+     */
+    virtual bool& get_unconfirmed_option()
+    {
+        return option_.unconfirmed;
+    }
+
+    /**
+     * Set the value of the unconfirmed option.
+     */
+    virtual void set_unconfirmed_option(
+        const bool& value)
+    {
+        option_.unconfirmed = value;
+    }
+
 private:
 
     /**
@@ -214,9 +264,13 @@ private:
     struct option
     {
         option()
+          : confirmed(),
+            unconfirmed()
         {
         }
 
+        bool confirmed;
+        bool unconfirmed;
     } option_;
 };
 

@@ -19,6 +19,7 @@
 #ifndef BX_TEST_FIXTURE_HTTP_SERVER_HPP
 #define BX_TEST_FIXTURE_HTTP_SERVER_HPP
 
+#include <mutex>
 #include <string>
 #include <vector>
 #include <bitcoin/explorer.hpp>
@@ -54,6 +55,12 @@ public:
     /// The url of this server.
     std::string url() const NOEXCEPT;
 
+    /// The target of the most recent request.
+    std::string target() const NOEXCEPT;
+
+    /// The authorization field of the most recent request.
+    std::string authorization() const NOEXCEPT;
+
 private:
     void accept() NOEXCEPT;
     void handle_accept(const bc::network::code& ec) NOEXCEPT;
@@ -70,6 +77,9 @@ private:
     bc::network::threadpool pool_{ 1 };
     bc::network::io::acceptor acceptor_;
     bc::network::io::socket peer_;
+    mutable std::mutex mutex_{};
+    std::string target_{};
+    std::string authorization_{};
 };
 
 #endif

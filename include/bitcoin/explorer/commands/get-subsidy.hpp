@@ -16,13 +16,14 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef BX_FETCH_FILTER_HEADERS_HPP
-#define BX_FETCH_FILTER_HEADERS_HPP
+#ifndef BX_GET_SUBSIDY_HPP
+#define BX_GET_SUBSIDY_HPP
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/command.hpp>
 #include <bitcoin/explorer/define.hpp>
 #include <bitcoin/explorer/config/config.hpp>
+#include <bitcoin/explorer/json.hpp>
 #include <bitcoin/explorer/utility.hpp>
 
 /********* GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY **********/
@@ -32,17 +33,9 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
+ * Class to implement the get-subsidy command.
  */
-#define BX_BIP157_UNSUPPORTED \
-    "The peer does not indicate support for BIP157."
-#define BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
-
-/**
- * Class to implement the fetch-filter-headers command.
- */
-class BCX_API fetch_filter_headers
+class BCX_API get_subsidy
   : public command
 {
 public:
@@ -52,13 +45,13 @@ public:
      */
     static const char* symbol()
     {
-        return "fetch-filter-headers";
+        return "get-subsidy";
     }
 
     /**
      * Destructor.
      */
-    virtual ~fetch_filter_headers()
+    virtual ~get_subsidy()
     {
     }
 
@@ -67,7 +60,7 @@ public:
      */
     virtual const char* name()
     {
-        return fetch_filter_headers::symbol();
+        return get_subsidy::symbol();
     }
 
     /**
@@ -75,7 +68,7 @@ public:
      */
     virtual const char* category()
     {
-        return "ONLINE";
+        return "JSON";
     }
 
     /**
@@ -83,7 +76,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Retrieve compact filter headers from a Libbitcoin server. The distance between provided height and hash must be strictly less than 2000.";
+        return "Get the subsidy of block details.";
     }
 
     /**
@@ -94,7 +87,7 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("start_height", 1);
+            .add("JSON", 1);
     }
 
     /**
@@ -102,9 +95,10 @@ public:
      * @param[in]  input      The input stream for loading the parameters.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void load_fallbacks(std::istream&,
-        po::variables_map&)
+    virtual void load_fallbacks(std::istream& input,
+        po::variables_map& variables)
     {
+        load_input(get_json_argument(), "JSON", variables, input);
     }
 
     /**
@@ -127,19 +121,9 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "stop_hash,s",
-            value<system::config::hash256>(&option_.stop_hash),
-            "The Base16 stop block hash."
-        )
-        (
-            "stop_height,t",
-            value<uint32_t>(&option_.stop_height),
-            "The stop block height."
-        )
-        (
-            "start_height",
-            value<uint32_t>(&argument_.start_height),
-            "The starting block height."
+            "JSON",
+            value<std::string>(&argument_.json),
+            "The JSON object. If not specified the object is read from STDIN."
         );
 
         return options;
@@ -160,59 +144,29 @@ public:
      * @return              The appropriate console return code { -1, 0, 1 }.
      */
     virtual console_result invoke(std::ostream& output,
-        std::ostream& cerr);
+        std::ostream& error)
+    {
+        return write_property(output, error, get_json_argument(),
+            "subsidy");
+    }
 
     /* Properties */
 
     /**
-     * Get the value of the start_height argument.
+     * Get the value of the JSON argument.
      */
-    virtual uint32_t& get_start_height_argument()
+    virtual std::string& get_json_argument()
     {
-        return argument_.start_height;
+        return argument_.json;
     }
 
     /**
-     * Set the value of the start_height argument.
+     * Set the value of the JSON argument.
      */
-    virtual void set_start_height_argument(
-        const uint32_t& value)
+    virtual void set_json_argument(
+        const std::string& value)
     {
-        argument_.start_height = value;
-    }
-
-    /**
-     * Get the value of the stop_hash option.
-     */
-    virtual system::config::hash256& get_stop_hash_option()
-    {
-        return option_.stop_hash;
-    }
-
-    /**
-     * Set the value of the stop_hash option.
-     */
-    virtual void set_stop_hash_option(
-        const system::config::hash256& value)
-    {
-        option_.stop_hash = value;
-    }
-
-    /**
-     * Get the value of the stop_height option.
-     */
-    virtual uint32_t& get_stop_height_option()
-    {
-        return option_.stop_height;
-    }
-
-    /**
-     * Set the value of the stop_height option.
-     */
-    virtual void set_stop_height_option(
-        const uint32_t& value)
-    {
-        option_.stop_height = value;
+        argument_.json = value;
     }
 
 private:
@@ -225,11 +179,11 @@ private:
     struct argument
     {
         argument()
-          : start_height()
+          : json()
         {
         }
 
-        uint32_t start_height;
+        std::string json;
     } argument_;
 
     /**
@@ -240,13 +194,9 @@ private:
     struct option
     {
         option()
-          : stop_hash(),
-            stop_height()
         {
         }
 
-        system::config::hash256 stop_hash;
-        uint32_t stop_height;
     } option_;
 };
 

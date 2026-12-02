@@ -37,6 +37,10 @@ BCX_API system::json::value to_json(
 BCX_API system::json::value checked_to_json(
     const system::data_chunk& checked) NOEXCEPT;
 
+/// Write a JSON value, a string without quotes.
+BCX_API console_result write_value(std::ostream& output,
+    const system::json::value& property);
+
 /// Write the named property of a JSON object, a string without quotes.
 BCX_API console_result write_property(std::ostream& output,
     std::ostream& error, const std::string& json, const std::string& name);

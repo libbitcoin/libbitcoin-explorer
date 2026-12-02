@@ -192,6 +192,11 @@ BC_AUTO_TEST_CASE(generated__symbol__ec_to_public__returns_expected_value)
     BC_REQUIRE_EQUAL(ec_to_public::symbol(), "ec-to-public");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__ec_to_taproot__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(ec_to_taproot::symbol(), "ec-to-taproot");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__ec_to_wif__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(ec_to_wif::symbol(), "ec-to-wif");
@@ -292,19 +297,34 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_block_height__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_block_height::symbol(), "fetch-block-height");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__fetch_block_tx__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_block_tx::symbol(), "fetch-block-tx");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_configuration__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_configuration::symbol(), "fetch-configuration");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_fees__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_fees::symbol(), "fetch-fees");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__fetch_filter__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_filter::symbol(), "fetch-filter");
 }
 
-BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_checkpoint__returns_expected_value)
+BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_hash__returns_expected_value)
 {
-    BC_REQUIRE_EQUAL(fetch_filter_checkpoint::symbol(), "fetch-filter-checkpoint");
+    BC_REQUIRE_EQUAL(fetch_filter_hash::symbol(), "fetch-filter-hash");
 }
 
-BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_headers__returns_expected_value)
+BC_AUTO_TEST_CASE(generated__symbol__fetch_filter_header__returns_expected_value)
 {
-    BC_REQUIRE_EQUAL(fetch_filter_headers::symbol(), "fetch-filter-headers");
+    BC_REQUIRE_EQUAL(fetch_filter_header::symbol(), "fetch-filter-header");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__fetch_header__returns_expected_value)
@@ -320,6 +340,36 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_height__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__fetch_history__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_history::symbol(), "fetch-history");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_pool__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_pool::symbol(), "fetch-pool");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_spend__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_spend::symbol(), "fetch-spend");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_spenders__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_spenders::symbol(), "fetch-spenders");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_template__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_template::symbol(), "fetch-template");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_top__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_top::symbol(), "fetch-top");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__fetch_tops__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(fetch_tops::symbol(), "fetch-tops");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__fetch_tx__returns_expected_value)
@@ -352,9 +402,44 @@ BC_AUTO_TEST_CASE(generated__symbol__get_bits__returns_expected_value)
     BC_REQUIRE_EQUAL(get_bits::symbol(), "get-bits");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__get_chain__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_chain::symbol(), "get-chain");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__get_checksum__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_checksum::symbol(), "get-checksum");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_coinbase__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_coinbase::symbol(), "get-coinbase");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_confirmed__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_confirmed::symbol(), "get-confirmed");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_count__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_count::symbol(), "get-count");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_estimates__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_estimates::symbol(), "get-estimates");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_fee__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_fee::symbol(), "get-fee");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_fees__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_fees::symbol(), "get-fees");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__get_hash__returns_expected_value)
@@ -365,6 +450,16 @@ BC_AUTO_TEST_CASE(generated__symbol__get_hash__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__get_header__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_header::symbol(), "get-header");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_height__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_height::symbol(), "get-height");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_histogram__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_histogram::symbol(), "get-histogram");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__get_index__returns_expected_value)
@@ -397,6 +492,11 @@ BC_AUTO_TEST_CASE(generated__symbol__get_message__returns_expected_value)
     BC_REQUIRE_EQUAL(get_message::symbol(), "get-message");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__get_mtp__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_mtp::symbol(), "get-mtp");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__get_nonce__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_nonce::symbol(), "get-nonce");
@@ -417,6 +517,11 @@ BC_AUTO_TEST_CASE(generated__symbol__get_point__returns_expected_value)
     BC_REQUIRE_EQUAL(get_point::symbol(), "get-point");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__get_position__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_position::symbol(), "get-position");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__get_prefix__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_prefix::symbol(), "get-prefix");
@@ -432,6 +537,11 @@ BC_AUTO_TEST_CASE(generated__symbol__get_program__returns_expected_value)
     BC_REQUIRE_EQUAL(get_program::symbol(), "get-program");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__get_reward__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_reward::symbol(), "get-reward");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__get_scheme__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_scheme::symbol(), "get-scheme");
@@ -445,6 +555,26 @@ BC_AUTO_TEST_CASE(generated__symbol__get_script__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__get_sequence__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_sequence::symbol(), "get-sequence");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_size__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_size::symbol(), "get-size");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_spend__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_spend::symbol(), "get-spend");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_state__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_state::symbol(), "get-state");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_subsidy__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_subsidy::symbol(), "get-subsidy");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__get_timestamp__returns_expected_value)
@@ -465,6 +595,11 @@ BC_AUTO_TEST_CASE(generated__symbol__get_value__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__get_version__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(get_version::symbol(), "get-version");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__get_weight__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(get_weight::symbol(), "get-weight");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__get_witness__returns_expected_value)
@@ -672,9 +807,29 @@ BC_AUTO_TEST_CASE(generated__symbol__subscribe_block__returns_expected_value)
     BC_REQUIRE_EQUAL(subscribe_block::symbol(), "subscribe-block");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__subscribe_template__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(subscribe_template::symbol(), "subscribe-template");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__subscribe_top__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(subscribe_top::symbol(), "subscribe-top");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__subscribe_tx__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(subscribe_tx::symbol(), "subscribe-tx");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__taproot_control__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(taproot_control::symbol(), "taproot-control");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__taproot_root__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(taproot_root::symbol(), "taproot-root");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__tls_cert__returns_expected_value)

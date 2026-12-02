@@ -192,6 +192,11 @@ BC_AUTO_TEST_CASE(generated__find__ec_to_public__returns_object)
     BC_REQUIRE(find("ec-to-public") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__ec_to_taproot__returns_object)
+{
+    BC_REQUIRE(find("ec-to-taproot") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__ec_to_wif__returns_object)
 {
     BC_REQUIRE(find("ec-to-wif") != nullptr);
@@ -292,19 +297,34 @@ BC_AUTO_TEST_CASE(generated__find__fetch_block_height__returns_object)
     BC_REQUIRE(find("fetch-block-height") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__fetch_block_tx__returns_object)
+{
+    BC_REQUIRE(find("fetch-block-tx") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_configuration__returns_object)
+{
+    BC_REQUIRE(find("fetch-configuration") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_fees__returns_object)
+{
+    BC_REQUIRE(find("fetch-fees") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__fetch_filter__returns_object)
 {
     BC_REQUIRE(find("fetch-filter") != nullptr);
 }
 
-BC_AUTO_TEST_CASE(generated__find__fetch_filter_checkpoint__returns_object)
+BC_AUTO_TEST_CASE(generated__find__fetch_filter_hash__returns_object)
 {
-    BC_REQUIRE(find("fetch-filter-checkpoint") != nullptr);
+    BC_REQUIRE(find("fetch-filter-hash") != nullptr);
 }
 
-BC_AUTO_TEST_CASE(generated__find__fetch_filter_headers__returns_object)
+BC_AUTO_TEST_CASE(generated__find__fetch_filter_header__returns_object)
 {
-    BC_REQUIRE(find("fetch-filter-headers") != nullptr);
+    BC_REQUIRE(find("fetch-filter-header") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__fetch_header__returns_object)
@@ -320,6 +340,36 @@ BC_AUTO_TEST_CASE(generated__find__fetch_height__returns_object)
 BC_AUTO_TEST_CASE(generated__find__fetch_history__returns_object)
 {
     BC_REQUIRE(find("fetch-history") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_pool__returns_object)
+{
+    BC_REQUIRE(find("fetch-pool") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_spend__returns_object)
+{
+    BC_REQUIRE(find("fetch-spend") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_spenders__returns_object)
+{
+    BC_REQUIRE(find("fetch-spenders") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_template__returns_object)
+{
+    BC_REQUIRE(find("fetch-template") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_top__returns_object)
+{
+    BC_REQUIRE(find("fetch-top") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__fetch_tops__returns_object)
+{
+    BC_REQUIRE(find("fetch-tops") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__fetch_tx__returns_object)
@@ -352,9 +402,44 @@ BC_AUTO_TEST_CASE(generated__find__get_bits__returns_object)
     BC_REQUIRE(find("get-bits") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__get_chain__returns_object)
+{
+    BC_REQUIRE(find("get-chain") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__get_checksum__returns_object)
 {
     BC_REQUIRE(find("get-checksum") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_coinbase__returns_object)
+{
+    BC_REQUIRE(find("get-coinbase") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_confirmed__returns_object)
+{
+    BC_REQUIRE(find("get-confirmed") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_count__returns_object)
+{
+    BC_REQUIRE(find("get-count") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_estimates__returns_object)
+{
+    BC_REQUIRE(find("get-estimates") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_fee__returns_object)
+{
+    BC_REQUIRE(find("get-fee") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_fees__returns_object)
+{
+    BC_REQUIRE(find("get-fees") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__get_hash__returns_object)
@@ -365,6 +450,16 @@ BC_AUTO_TEST_CASE(generated__find__get_hash__returns_object)
 BC_AUTO_TEST_CASE(generated__find__get_header__returns_object)
 {
     BC_REQUIRE(find("get-header") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_height__returns_object)
+{
+    BC_REQUIRE(find("get-height") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_histogram__returns_object)
+{
+    BC_REQUIRE(find("get-histogram") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__get_index__returns_object)
@@ -397,6 +492,11 @@ BC_AUTO_TEST_CASE(generated__find__get_message__returns_object)
     BC_REQUIRE(find("get-message") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__get_mtp__returns_object)
+{
+    BC_REQUIRE(find("get-mtp") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__get_nonce__returns_object)
 {
     BC_REQUIRE(find("get-nonce") != nullptr);
@@ -417,6 +517,11 @@ BC_AUTO_TEST_CASE(generated__find__get_point__returns_object)
     BC_REQUIRE(find("get-point") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__get_position__returns_object)
+{
+    BC_REQUIRE(find("get-position") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__get_prefix__returns_object)
 {
     BC_REQUIRE(find("get-prefix") != nullptr);
@@ -432,6 +537,11 @@ BC_AUTO_TEST_CASE(generated__find__get_program__returns_object)
     BC_REQUIRE(find("get-program") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__get_reward__returns_object)
+{
+    BC_REQUIRE(find("get-reward") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__get_scheme__returns_object)
 {
     BC_REQUIRE(find("get-scheme") != nullptr);
@@ -445,6 +555,26 @@ BC_AUTO_TEST_CASE(generated__find__get_script__returns_object)
 BC_AUTO_TEST_CASE(generated__find__get_sequence__returns_object)
 {
     BC_REQUIRE(find("get-sequence") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_size__returns_object)
+{
+    BC_REQUIRE(find("get-size") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_spend__returns_object)
+{
+    BC_REQUIRE(find("get-spend") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_state__returns_object)
+{
+    BC_REQUIRE(find("get-state") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_subsidy__returns_object)
+{
+    BC_REQUIRE(find("get-subsidy") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__get_timestamp__returns_object)
@@ -465,6 +595,11 @@ BC_AUTO_TEST_CASE(generated__find__get_value__returns_object)
 BC_AUTO_TEST_CASE(generated__find__get_version__returns_object)
 {
     BC_REQUIRE(find("get-version") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__get_weight__returns_object)
+{
+    BC_REQUIRE(find("get-weight") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__get_witness__returns_object)
@@ -672,9 +807,29 @@ BC_AUTO_TEST_CASE(generated__find__subscribe_block__returns_object)
     BC_REQUIRE(find("subscribe-block") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__subscribe_template__returns_object)
+{
+    BC_REQUIRE(find("subscribe-template") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__subscribe_top__returns_object)
+{
+    BC_REQUIRE(find("subscribe-top") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__subscribe_tx__returns_object)
 {
     BC_REQUIRE(find("subscribe-tx") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__taproot_control__returns_object)
+{
+    BC_REQUIRE(find("taproot-control") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__taproot_root__returns_object)
+{
+    BC_REQUIRE(find("taproot-root") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__tls_cert__returns_object)

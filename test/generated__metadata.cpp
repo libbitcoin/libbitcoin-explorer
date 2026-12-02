@@ -292,6 +292,14 @@ BC_AUTO_TEST_CASE(generated__metadata__ec_to_public__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__ec_to_taproot__returns_expected_values)
+{
+    ec_to_taproot command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__ec_to_wif__returns_expected_values)
 {
     ec_to_wif command;
@@ -452,6 +460,30 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_block_height__returns_expected_valu
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__fetch_block_tx__returns_expected_values)
+{
+    fetch_block_tx command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_configuration__returns_expected_values)
+{
+    fetch_configuration command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_fees__returns_expected_values)
+{
+    fetch_fees command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__fetch_filter__returns_expected_values)
 {
     fetch_filter command;
@@ -460,17 +492,17 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_filter__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
-BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_checkpoint__returns_expected_values)
+BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_hash__returns_expected_values)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }
 
-BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_headers__returns_expected_values)
+BC_AUTO_TEST_CASE(generated__metadata__fetch_filter_header__returns_expected_values)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -495,6 +527,54 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_height__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__fetch_history__returns_expected_values)
 {
     fetch_history command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_pool__returns_expected_values)
+{
+    fetch_pool command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_spend__returns_expected_values)
+{
+    fetch_spend command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_spenders__returns_expected_values)
+{
+    fetch_spenders command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_template__returns_expected_values)
+{
+    fetch_template command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_top__returns_expected_values)
+{
+    fetch_top command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__fetch_tops__returns_expected_values)
+{
+    fetch_tops command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -548,9 +628,65 @@ BC_AUTO_TEST_CASE(generated__metadata__get_bits__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__get_chain__returns_expected_values)
+{
+    get_chain command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__get_checksum__returns_expected_values)
 {
     get_checksum command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_coinbase__returns_expected_values)
+{
+    get_coinbase command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_confirmed__returns_expected_values)
+{
+    get_confirmed command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_count__returns_expected_values)
+{
+    get_count command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_estimates__returns_expected_values)
+{
+    get_estimates command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_fee__returns_expected_values)
+{
+    get_fee command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_fees__returns_expected_values)
+{
+    get_fees command;
     BC_REQUIRE_EQUAL(command.category(), "JSON");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -567,6 +703,22 @@ BC_AUTO_TEST_CASE(generated__metadata__get_hash__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__get_header__returns_expected_values)
 {
     get_header command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_height__returns_expected_values)
+{
+    get_height command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_histogram__returns_expected_values)
+{
+    get_histogram command;
     BC_REQUIRE_EQUAL(command.category(), "JSON");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -620,6 +772,14 @@ BC_AUTO_TEST_CASE(generated__metadata__get_message__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__get_mtp__returns_expected_values)
+{
+    get_mtp command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__get_nonce__returns_expected_values)
 {
     get_nonce command;
@@ -652,6 +812,14 @@ BC_AUTO_TEST_CASE(generated__metadata__get_point__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__get_position__returns_expected_values)
+{
+    get_position command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__get_prefix__returns_expected_values)
 {
     get_prefix command;
@@ -676,6 +844,14 @@ BC_AUTO_TEST_CASE(generated__metadata__get_program__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__get_reward__returns_expected_values)
+{
+    get_reward command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__get_scheme__returns_expected_values)
 {
     get_scheme command;
@@ -695,6 +871,38 @@ BC_AUTO_TEST_CASE(generated__metadata__get_script__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__get_sequence__returns_expected_values)
 {
     get_sequence command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_size__returns_expected_values)
+{
+    get_size command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_spend__returns_expected_values)
+{
+    get_spend command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_state__returns_expected_values)
+{
+    get_state command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_subsidy__returns_expected_values)
+{
+    get_subsidy command;
     BC_REQUIRE_EQUAL(command.category(), "JSON");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -727,6 +935,14 @@ BC_AUTO_TEST_CASE(generated__metadata__get_value__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__get_version__returns_expected_values)
 {
     get_version command;
+    BC_REQUIRE_EQUAL(command.category(), "JSON");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__get_weight__returns_expected_values)
+{
+    get_weight command;
     BC_REQUIRE_EQUAL(command.category(), "JSON");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
@@ -1060,10 +1276,42 @@ BC_AUTO_TEST_CASE(generated__metadata__subscribe_block__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__subscribe_template__returns_expected_values)
+{
+    subscribe_template command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__subscribe_top__returns_expected_values)
+{
+    subscribe_top command;
+    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__subscribe_tx__returns_expected_values)
 {
     subscribe_tx command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__taproot_control__returns_expected_values)
+{
+    taproot_control command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__taproot_root__returns_expected_values)
+{
+    taproot_root command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }

@@ -80,7 +80,16 @@ function global.true()
 endfunction
 
 function global.vectored_type(type, is_vector)
-    return my.is_vector ?? "std::vector<$(my.type)>" ? my.type
+    if (!my.is_vector)
+        return my.type
+    elsif (my.type = "system::config::url")
+        return "system::config::urls"
+    elsif (my.type = "system::config::authority")
+        return "system::config::authorities"
+    elsif (my.type = "system::config::endpoint")
+        return "system::config::endpoints"
+    endif
+    return "std::vector<$(my.type)>"
 endfunction
 
 function global.value_semantic(is_file, is_option, type, required, unlimited, variable, fallback)
@@ -101,7 +110,22 @@ function global.value_semantic(is_file, is_option, type, required, unlimited, va
     return my.expression
 endfunction
 
-function global.setting_semantic(type, required, unlimited, variable, fallback)
+# The vector literal of a space-separated list of default values.
+function global.vector_default(type, fallback)
+    define my.items = ""
+    define my.rest = my.fallback
+    define my.head = ""
+    define my.tail = ""
+    while regexp.match("^([^ ]+) +(.+)$", my.rest, my.head, my.tail)
+        my.items += brace(quote(my.head, is_quoted_type(my.type)), is_braced_type(my.type))
+        my.items += ", "
+        my.rest = my.tail
+    endwhile
+    my.items += brace(quote(my.rest, is_quoted_type(my.type)), is_braced_type(my.type))
+    return "$(vectored_type(my.type, 1)){ $(my.items) }"
+endfunction
+
+function global.setting_semantic(type, required, unlimited, secret, variable, fallback)
     define my.defaulted = !is_empty(my.fallback)
     define my.norm_type = normalize_type(0, 0, my.type)
     define my.quote_default = my.defaulted & is_quoted_type(my.norm_type)
@@ -109,7 +133,10 @@ function global.setting_semantic(type, required, unlimited, variable, fallback)
     define my.binding = pluralize("&$(my.variable)", my.unlimited)
     define my.quoted_value = quote(if_else_empty(my.defaulted, my.fallback), my.quote_default)
     define my.default_value = brace(my.quoted_value, my.brace_default)
-    define my.expression = "po::setting($(my.binding))"
+    if (my.unlimited & my.defaulted)
+        my.default_value = vector_default(my.norm_type, my.fallback)
+    endif
+    define my.expression = "po::$(my.secret ?? "secret" ? "setting")($(my.binding))"
     my.expression += if_else_empty(my.required, "->required()")
     my.expression += if_else_empty(my.defaulted, "->default_value($(my.default_value))")
     return my.expression

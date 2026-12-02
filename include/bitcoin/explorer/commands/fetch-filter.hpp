@@ -129,6 +129,11 @@ public:
             "The block height."
         )
         (
+            "candidate,a",
+            value<bool>(&option_.candidate)->zero_tokens(),
+            "Use the candidate chain for the height, defaults to the confirmed chain."
+        )
+        (
             "type,f",
             value<uint8_t>(&option_.type)->default_value(0),
             "The compact filter type, defaults to 0."
@@ -213,6 +218,23 @@ public:
     }
 
     /**
+     * Get the value of the candidate option.
+     */
+    virtual bool& get_candidate_option()
+    {
+        return option_.candidate;
+    }
+
+    /**
+     * Set the value of the candidate option.
+     */
+    virtual void set_candidate_option(
+        const bool& value)
+    {
+        option_.candidate = value;
+    }
+
+    /**
      * Get the value of the type option.
      */
     virtual uint8_t& get_type_option()
@@ -256,12 +278,14 @@ private:
         option()
           : hash(),
             height(),
+            candidate(),
             type()
         {
         }
 
         system::config::hash256 hash;
         uint32_t height;
+        bool candidate;
         uint8_t type;
     } option_;
 };

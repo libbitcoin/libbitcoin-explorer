@@ -129,6 +129,16 @@ public:
             "The block height."
         )
         (
+            "candidate,a",
+            value<bool>(&option_.candidate)->zero_tokens(),
+            "Use the candidate chain for the height, defaults to the confirmed chain."
+        )
+        (
+            "details,d",
+            value<bool>(&option_.details)->zero_tokens(),
+            "Get the block details instead of the block."
+        )
+        (
             "server-url",
             value<system::config::url>(&argument_.server_url),
             "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
@@ -207,6 +217,40 @@ public:
         option_.height = value;
     }
 
+    /**
+     * Get the value of the candidate option.
+     */
+    virtual bool& get_candidate_option()
+    {
+        return option_.candidate;
+    }
+
+    /**
+     * Set the value of the candidate option.
+     */
+    virtual void set_candidate_option(
+        const bool& value)
+    {
+        option_.candidate = value;
+    }
+
+    /**
+     * Get the value of the details option.
+     */
+    virtual bool& get_details_option()
+    {
+        return option_.details;
+    }
+
+    /**
+     * Set the value of the details option.
+     */
+    virtual void set_details_option(
+        const bool& value)
+    {
+        option_.details = value;
+    }
+
 private:
 
     /**
@@ -233,12 +277,16 @@ private:
     {
         option()
           : hash(),
-            height()
+            height(),
+            candidate(),
+            details()
         {
         }
 
         system::config::hash256 hash;
         uint32_t height;
+        bool candidate;
+        bool details;
     } option_;
 };
 

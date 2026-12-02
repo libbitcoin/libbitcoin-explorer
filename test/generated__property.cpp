@@ -399,6 +399,23 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_public__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_uncompressed_option()), serial(uncompressed_option));
 }
 
+BC_AUTO_TEST_CASE(generated__property__ec_to_taproot__round_trips)
+{
+    ec_to_taproot command;
+
+    const std::string prefix_argument{ "string" };
+    command.set_prefix_argument(prefix_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
+
+    const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_ec_public_key_argument(ec_public_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
+
+    const system::config::base16 root_option{ "baadf00d" };
+    command.set_root_option(root_option);
+    BC_REQUIRE_EQUAL(serial(command.get_root_option()), serial(root_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__ec_to_wif__round_trips)
 {
     ec_to_wif command;
@@ -667,6 +684,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
@@ -684,6 +709,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block_hashes__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_block_height__round_trips)
@@ -693,6 +726,53 @@ BC_AUTO_TEST_CASE(generated__property__fetch_block_height__round_trips)
     const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
     command.set_hash_argument(hash_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_block_tx__round_trips)
+{
+    fetch_block_tx command;
+
+    const uint32_t position_argument{ 42 };
+    command.set_position_argument(position_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_position_argument()), serial(position_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const system::config::hash256 hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_option(hash_option);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_option()), serial(hash_option));
+
+    const uint32_t height_option{ 42 };
+    command.set_height_option(height_option);
+    BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool witness_option{ true };
+    command.set_witness_option(witness_option);
+    BC_REQUIRE_EQUAL(serial(command.get_witness_option()), serial(witness_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_configuration__round_trips)
+{
+    fetch_configuration command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_fees__round_trips)
+{
+    fetch_fees command;
 
     const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
@@ -715,35 +795,63 @@ BC_AUTO_TEST_CASE(generated__property__fetch_filter__round_trips)
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
 
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
     const uint8_t type_option{ 42 };
     command.set_type_option(type_option);
     BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
-BC_AUTO_TEST_CASE(generated__property__fetch_filter_checkpoint__round_trips)
+BC_AUTO_TEST_CASE(generated__property__fetch_filter_hash__round_trips)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
 
-    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
-    command.set_hash_argument(hash_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const system::config::hash256 hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_option(hash_option);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_option()), serial(hash_option));
+
+    const uint32_t height_option{ 42 };
+    command.set_height_option(height_option);
+    BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const uint8_t type_option{ 42 };
+    command.set_type_option(type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
-BC_AUTO_TEST_CASE(generated__property__fetch_filter_headers__round_trips)
+BC_AUTO_TEST_CASE(generated__property__fetch_filter_header__round_trips)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
 
-    const uint32_t start_height_argument{ 42 };
-    command.set_start_height_argument(start_height_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_start_height_argument()), serial(start_height_argument));
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
-    const system::config::hash256 stop_hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
-    command.set_stop_hash_option(stop_hash_option);
-    BC_REQUIRE_EQUAL(serial(command.get_stop_hash_option()), serial(stop_hash_option));
+    const system::config::hash256 hash_option{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_option(hash_option);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_option()), serial(hash_option));
 
-    const uint32_t stop_height_option{ 42 };
-    command.set_stop_height_option(stop_height_option);
-    BC_REQUIRE_EQUAL(serial(command.get_stop_height_option()), serial(stop_height_option));
+    const uint32_t height_option{ 42 };
+    command.set_height_option(height_option);
+    BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const uint8_t type_option{ 42 };
+    command.set_type_option(type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_header__round_trips)
@@ -761,6 +869,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_header__round_trips)
     const uint32_t height_option{ 42 };
     command.set_height_option(height_option);
     BC_REQUIRE_EQUAL(serial(command.get_height_option()), serial(height_option));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+
+    const bool context_option{ true };
+    command.set_context_option(context_option);
+    BC_REQUIRE_EQUAL(serial(command.get_context_option()), serial(context_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_height__round_trips)
@@ -770,6 +886,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_height__round_trips)
     const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)
@@ -783,6 +903,108 @@ BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)
     const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool confirmed_option{ true };
+    command.set_confirmed_option(confirmed_option);
+    BC_REQUIRE_EQUAL(serial(command.get_confirmed_option()), serial(confirmed_option));
+
+    const bool unconfirmed_option{ true };
+    command.set_unconfirmed_option(unconfirmed_option);
+    BC_REQUIRE_EQUAL(serial(command.get_unconfirmed_option()), serial(unconfirmed_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_pool__round_trips)
+{
+    fetch_pool command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_spend__round_trips)
+{
+    fetch_spend command;
+
+    const uint32_t index_argument{ 42 };
+    command.set_index_argument(index_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
+
+    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_argument(hash_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_spenders__round_trips)
+{
+    fetch_spenders command;
+
+    const uint32_t index_argument{ 42 };
+    command.set_index_argument(index_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
+
+    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
+    command.set_hash_argument(hash_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_template__round_trips)
+{
+    fetch_template command;
+
+    const uint32_t height_argument{ 42 };
+    command.set_height_argument(height_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_height_argument()), serial(height_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool txs_option{ true };
+    command.set_txs_option(txs_option);
+    BC_REQUIRE_EQUAL(serial(command.get_txs_option()), serial(txs_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_top__round_trips)
+{
+    fetch_top command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool candidate_option{ true };
+    command.set_candidate_option(candidate_option);
+    BC_REQUIRE_EQUAL(serial(command.get_candidate_option()), serial(candidate_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__fetch_tops__round_trips)
+{
+    fetch_tops command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const bool branches_option{ true };
+    command.set_branches_option(branches_option);
+    BC_REQUIRE_EQUAL(serial(command.get_branches_option()), serial(branches_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_tx__round_trips)
@@ -800,6 +1022,14 @@ BC_AUTO_TEST_CASE(generated__property__fetch_tx__round_trips)
     const bool witness_option{ true };
     command.set_witness_option(witness_option);
     BC_REQUIRE_EQUAL(serial(command.get_witness_option()), serial(witness_option));
+
+    const bool details_option{ true };
+    command.set_details_option(details_option);
+    BC_REQUIRE_EQUAL(serial(command.get_details_option()), serial(details_option));
+
+    const bool header_option{ true };
+    command.set_header_option(header_option);
+    BC_REQUIRE_EQUAL(serial(command.get_header_option()), serial(header_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__fetch_tx_index__round_trips)
@@ -863,9 +1093,72 @@ BC_AUTO_TEST_CASE(generated__property__get_bits__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_chain__round_trips)
+{
+    get_chain command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_checksum__round_trips)
 {
     get_checksum command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_coinbase__round_trips)
+{
+    get_coinbase command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_confirmed__round_trips)
+{
+    get_confirmed command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_count__round_trips)
+{
+    get_count command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_estimates__round_trips)
+{
+    get_estimates command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_fee__round_trips)
+{
+    get_fee command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_fees__round_trips)
+{
+    get_fees command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -884,6 +1177,24 @@ BC_AUTO_TEST_CASE(generated__property__get_hash__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_header__round_trips)
 {
     get_header command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_height__round_trips)
+{
+    get_height command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_histogram__round_trips)
+{
+    get_histogram command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -948,6 +1259,15 @@ BC_AUTO_TEST_CASE(generated__property__get_message__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_mtp__round_trips)
+{
+    get_mtp command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_nonce__round_trips)
 {
     get_nonce command;
@@ -988,6 +1308,15 @@ BC_AUTO_TEST_CASE(generated__property__get_point__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_position__round_trips)
+{
+    get_position command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_prefix__round_trips)
 {
     get_prefix command;
@@ -1015,6 +1344,15 @@ BC_AUTO_TEST_CASE(generated__property__get_program__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__get_reward__round_trips)
+{
+    get_reward command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
 BC_AUTO_TEST_CASE(generated__property__get_scheme__round_trips)
 {
     get_scheme command;
@@ -1036,6 +1374,42 @@ BC_AUTO_TEST_CASE(generated__property__get_script__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_sequence__round_trips)
 {
     get_sequence command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_size__round_trips)
+{
+    get_size command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_spend__round_trips)
+{
+    get_spend command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_state__round_trips)
+{
+    get_state command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_subsidy__round_trips)
+{
+    get_subsidy command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -1076,6 +1450,15 @@ BC_AUTO_TEST_CASE(generated__property__get_value__round_trips)
 BC_AUTO_TEST_CASE(generated__property__get_version__round_trips)
 {
     get_version command;
+
+    const std::string json_argument{ "string" };
+    command.set_json_argument(json_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__get_weight__round_trips)
+{
+    get_weight command;
 
     const std::string json_argument{ "string" };
     command.set_json_argument(json_argument);
@@ -1253,6 +1636,22 @@ BC_AUTO_TEST_CASE(generated__property__input_sign__round_trips)
     const uint64_t value_option{ 42 };
     command.set_value_option(value_option);
     BC_REQUIRE_EQUAL(serial(command.get_value_option()), serial(value_option));
+
+    const bool taproot_option{ true };
+    command.set_taproot_option(taproot_option);
+    BC_REQUIRE_EQUAL(serial(command.get_taproot_option()), serial(taproot_option));
+
+    const std::vector<system::config::output> prevouts_option{ { "[baadf00d]:42" } };
+    command.set_prevouts_option(prevouts_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prevouts_option()), serial(prevouts_option));
+
+    const system::config::base16 root_option{ "baadf00d" };
+    command.set_root_option(root_option);
+    BC_REQUIRE_EQUAL(serial(command.get_root_option()), serial(root_option));
+
+    const system::config::base16 auxiliary_option{ "baadf00d" };
+    command.set_auxiliary_option(auxiliary_option);
+    BC_REQUIRE_EQUAL(serial(command.get_auxiliary_option()), serial(auxiliary_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__input_validate__round_trips)
@@ -1676,7 +2075,33 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_block__round_trips)
 {
     subscribe_block command;
 
-    const std::string server_url_argument{ "string" };
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const uint32_t duration_option{ 42 };
+    command.set_duration_option(duration_option);
+    BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__subscribe_template__round_trips)
+{
+    subscribe_template command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
+    const uint32_t duration_option{ 42 };
+    command.set_duration_option(duration_option);
+    BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__subscribe_top__round_trips)
+{
+    subscribe_top command;
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
@@ -1689,13 +2114,51 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_tx__round_trips)
 {
     subscribe_tx command;
 
-    const std::string server_url_argument{ "string" };
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
     command.set_server_url_argument(server_url_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
     const uint32_t duration_option{ 42 };
     command.set_duration_option(duration_option);
     BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__taproot_control__round_trips)
+{
+    taproot_control command;
+
+    const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_ec_public_key_argument(ec_public_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
+
+    const system::config::script script_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_script_argument(script_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_script_argument()), serial(script_argument));
+
+    const std::vector<system::config::base16> paths_option{ { "baadf00d" } };
+    command.set_paths_option(paths_option);
+    BC_REQUIRE_EQUAL(serial(command.get_paths_option()), serial(paths_option));
+
+    const explorer::config::byte version_option{ 42 };
+    command.set_version_option(version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__taproot_root__round_trips)
+{
+    taproot_root command;
+
+    const system::config::script script_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_script_argument(script_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_script_argument()), serial(script_argument));
+
+    const std::vector<system::config::base16> paths_option{ { "baadf00d" } };
+    command.set_paths_option(paths_option);
+    BC_REQUIRE_EQUAL(serial(command.get_paths_option()), serial(paths_option));
+
+    const explorer::config::byte version_option{ 42 };
+    command.set_version_option(version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)

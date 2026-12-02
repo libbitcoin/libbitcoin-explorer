@@ -16,19 +16,32 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#include "command.hpp"
+#include <bitcoin/explorer/commands/fetch-fees.hpp>
 
-BX_USING_NAMESPACES()
+#include <bitcoin/system.hpp>
+#include <bitcoin/explorer/client.hpp>
+#include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/utility.hpp>
 
-BC_AUTO_TEST_SUITE(stub)
-BC_AUTO_TEST_SUITE(fetch_filter_headers__invoke)
+namespace libbitcoin {
+namespace explorer {
+namespace commands {
 
-BC_AUTO_TEST_CASE(fetch_filter_headers__invoke__always__failure_error)
+using namespace bc::system;
+
+console_result fetch_fees::invoke(std::ostream& output,
+    std::ostream& error)
 {
-    BX_DECLARE_COMMAND(commands::fetch_filter_headers);
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_FETCH_FILTER_HEADERS_NOT_IMPLEMENTED "\n");
+    client server(*this, get_server_url_argument());
+
+    json::value response{};
+    if (!server.fetch(response, error, "fees"))
+        return console_result::failure;
+
+    write_stream(output, response);
+    return console_result::okay;
 }
 
-BC_AUTO_TEST_SUITE_END()
-BC_AUTO_TEST_SUITE_END()
+} //namespace commands
+} //namespace explorer
+} //namespace libbitcoin

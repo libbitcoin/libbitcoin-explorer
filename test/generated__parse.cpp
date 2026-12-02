@@ -603,6 +603,25 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_public__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__ec_to_taproot__okay)
+{
+    ec_to_taproot command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "ec-to-taproot",
+        "--root", "baadf00d",
+        "string",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__ec_to_wif__okay)
 {
     ec_to_wif command;
@@ -927,11 +946,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block__okay)
         "fetch-block",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
+        "--details",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -946,11 +967,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_hashes__okay)
         "fetch-block-hashes",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
+        "--details",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -973,6 +996,62 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_height__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__fetch_block_tx__okay)
+{
+    fetch_block_tx command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-block-tx",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--witness",
+        "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_configuration__okay)
+{
+    fetch_configuration command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-configuration",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_fees__okay)
+{
+    fetch_fees command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-fees",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
 {
     fetch_filter command;
@@ -983,48 +1062,55 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
         "fetch-filter",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
         "--type", "42",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_filter_checkpoint__okay)
+BC_AUTO_TEST_CASE(generated__parse__fetch_filter_hash__okay)
 {
-    fetch_filter_checkpoint command;
+    fetch_filter_hash command;
     std::string message;
     std::stringstream input;
     const char* argv[]
     {
-        "fetch-filter-checkpoint",
-        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "fetch-filter-hash",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--type", "42",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_filter_headers__okay)
+BC_AUTO_TEST_CASE(generated__parse__fetch_filter_header__okay)
 {
-    fetch_filter_headers command;
+    fetch_filter_header command;
     std::string message;
     std::stringstream input;
     const char* argv[]
     {
-        "fetch-filter-headers",
-        "--stop_hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
-        "--stop_height", "42",
-        "42",
+        "fetch-filter-header",
+        "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "--height", "42",
+        "--candidate",
+        "--type", "42",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1039,11 +1125,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_header__okay)
         "fetch-header",
         "--hash", "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "--height", "42",
+        "--candidate",
+        "--context",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1056,11 +1144,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_height__okay)
     const char* argv[]
     {
         "fetch-height",
+        "--candidate",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1073,7 +1162,121 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_history__okay)
     const char* argv[]
     {
         "fetch-history",
+        "--confirmed",
+        "--unconfirmed",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_pool__okay)
+{
+    fetch_pool command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-pool",
+        "--details",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_spend__okay)
+{
+    fetch_spend command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-spend",
+        "42",
+        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_spenders__okay)
+{
+    fetch_spenders command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-spenders",
+        "42",
+        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_template__okay)
+{
+    fetch_template command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-template",
+        "--txs",
+        "--details",
+        "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_top__okay)
+{
+    fetch_top command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-top",
+        "--candidate",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__fetch_tops__okay)
+{
+    fetch_tops command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "fetch-tops",
+        "--branches",
         "http://127.0.0.1:1",
     };
 
@@ -1092,12 +1295,14 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_tx__okay)
     {
         "fetch-tx",
         "--witness",
+        "--details",
+        "--header",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1191,6 +1396,23 @@ BC_AUTO_TEST_CASE(generated__parse__get_bits__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__get_chain__okay)
+{
+    get_chain command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-chain",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__get_checksum__okay)
 {
     get_checksum command;
@@ -1199,6 +1421,108 @@ BC_AUTO_TEST_CASE(generated__parse__get_checksum__okay)
     const char* argv[]
     {
         "get-checksum",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_coinbase__okay)
+{
+    get_coinbase command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-coinbase",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_confirmed__okay)
+{
+    get_confirmed command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-confirmed",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_count__okay)
+{
+    get_count command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-count",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_estimates__okay)
+{
+    get_estimates command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-estimates",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_fee__okay)
+{
+    get_fee command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-fee",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_fees__okay)
+{
+    get_fees command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-fees",
         "string",
     };
 
@@ -1233,6 +1557,40 @@ BC_AUTO_TEST_CASE(generated__parse__get_header__okay)
     const char* argv[]
     {
         "get-header",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_height__okay)
+{
+    get_height command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-height",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_histogram__okay)
+{
+    get_histogram command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-histogram",
         "string",
     };
 
@@ -1345,6 +1703,23 @@ BC_AUTO_TEST_CASE(generated__parse__get_message__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__get_mtp__okay)
+{
+    get_mtp command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-mtp",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__get_nonce__okay)
 {
     get_nonce command;
@@ -1414,6 +1789,23 @@ BC_AUTO_TEST_CASE(generated__parse__get_point__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__get_position__okay)
+{
+    get_position command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-position",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__get_prefix__okay)
 {
     get_prefix command;
@@ -1465,6 +1857,23 @@ BC_AUTO_TEST_CASE(generated__parse__get_program__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__get_reward__okay)
+{
+    get_reward command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-reward",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__get_scheme__okay)
 {
     get_scheme command;
@@ -1507,6 +1916,74 @@ BC_AUTO_TEST_CASE(generated__parse__get_sequence__okay)
     const char* argv[]
     {
         "get-sequence",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_size__okay)
+{
+    get_size command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-size",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_spend__okay)
+{
+    get_spend command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-spend",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_state__okay)
+{
+    get_state command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-state",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_subsidy__okay)
+{
+    get_subsidy command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-subsidy",
         "string",
     };
 
@@ -1576,6 +2053,23 @@ BC_AUTO_TEST_CASE(generated__parse__get_version__okay)
     const char* argv[]
     {
         "get-version",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__get_weight__okay)
+{
+    get_weight command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "get-weight",
         "string",
     };
 
@@ -1766,13 +2260,17 @@ BC_AUTO_TEST_CASE(generated__parse__input_sign__okay)
         "--segwit",
         "--sign_type", "all",
         "--value", "42",
+        "--taproot",
+        "--prevout", "[baadf00d]:42",
+        "--root", "baadf00d",
+        "--auxiliary", "baadf00d",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 12, argv));
+    BC_REQUIRE(metadata.parse(message, input, 19, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2334,7 +2832,43 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_block__okay)
     {
         "subscribe-block",
         "--duration", "42",
-        "string",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__subscribe_template__okay)
+{
+    subscribe_template command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "subscribe-template",
+        "--duration", "42",
+        "http://127.0.0.1:1",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__subscribe_top__okay)
+{
+    subscribe_top command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "subscribe-top",
+        "--duration", "42",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
@@ -2352,11 +2886,50 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_tx__okay)
     {
         "subscribe-tx",
         "--duration", "42",
-        "string",
+        "http://127.0.0.1:1",
     };
 
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__taproot_control__okay)
+{
+    taproot_control command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "taproot-control",
+        "--path", "baadf00d",
+        "--version", "42",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+        "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__taproot_root__okay)
+{
+    taproot_root command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "taproot-root",
+        "--path", "baadf00d",
+        "--version", "42",
+        "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

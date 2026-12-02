@@ -36,6 +36,15 @@ BC_AUTO_TEST_SUITE(get__invoke)
 #define GET_WRAPPER "{\"wrapper\":{\"checksum\":2743498322,\"payload\":\"b472a266d0bd89c13706a4132ccfb16f7c3b9fcb\",\"version\":0}}"
 #define GET_BECH32 "{\"bech32\":{\"prefix\":\"tb\",\"program\":\"751e\",\"version\":16}}"
 #define GET_URI "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"amount\":42,\"label\":\"l\",\"message\":\"m\",\"scheme\":\"bitcoin\"}}"
+#define GET_TOP "{\"hash\":\"" GET_PREVIOUS "\",\"height\":42,\"header\":{\"version\":1},\"chain\":\"candidate\"}"
+#define GET_CONFIRMATION "{\"height\":42,\"position\":3}"
+#define GET_TX_DETAILS "{\"segregated\":true,\"coinbase\":false,\"weight\":561,\"value\":100000000,\"spend\":99990000,\"fee\":10000,\"confirmed\":" GET_CONFIRMATION "}"
+#define GET_BLOCK_DETAILS "{\"hash\":\"" GET_PREVIOUS "\",\"height\":42,\"count\":2,\"weight\":1124,\"value\":625010000,\"fees\":10000,\"subsidy\":625000000,\"reward\":625010000}"
+#define GET_STATE "{\"size\":285,\"weight\":1140,\"count\":1,\"validated\":true,\"confirmed\":true}"
+#define GET_CONTEXT "{\"hash\":\"" GET_PREVIOUS "\",\"height\":42,\"mtp\":1231006505,\"state\":" GET_STATE ",\"forks\":{\"bip16\":false}}"
+#define GET_ESTIMATES "{\"economical\":{\"1\":5}}"
+#define GET_HISTOGRAM "[[5,1000]]"
+#define GET_FEES "{\"count\":7,\"virtual\":1000,\"fee\":12345,\"histogram\":" GET_HISTOGRAM ",\"estimates\":" GET_ESTIMATES "}"
 
 static chain::transaction segwit_tx()
 {
@@ -396,6 +405,214 @@ BC_AUTO_TEST_CASE(get_version__invoke__surrounding_whitespace__okay_output)
     command.set_json_argument(" {\"version\":7}\n");
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("7\n");
+}
+
+BC_AUTO_TEST_CASE(get_chain__invoke__top__okay_output)
+{
+    BX_DECLARE_COMMAND(get_chain);
+    command.set_json_argument(GET_TOP);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("candidate" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_coinbase__invoke__tx_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_coinbase);
+    command.set_json_argument(GET_TX_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("false" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_confirmed__invoke__tx_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_confirmed);
+    command.set_json_argument(GET_TX_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(GET_CONFIRMATION "\n");
+}
+
+BC_AUTO_TEST_CASE(get_confirmed__invoke__state__okay_output)
+{
+    BX_DECLARE_COMMAND(get_confirmed);
+    command.set_json_argument(GET_STATE);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("true" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_count__invoke__block_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_count);
+    command.set_json_argument(GET_BLOCK_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("2" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_count__invoke__fees__okay_output)
+{
+    BX_DECLARE_COMMAND(get_count);
+    command.set_json_argument(GET_FEES);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("7" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_estimates__invoke__fees__okay_output)
+{
+    BX_DECLARE_COMMAND(get_estimates);
+    command.set_json_argument(GET_FEES);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(GET_ESTIMATES "\n");
+}
+
+BC_AUTO_TEST_CASE(get_fee__invoke__tx_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_fee);
+    command.set_json_argument(GET_TX_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("10000" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_fee__invoke__fees__okay_output)
+{
+    BX_DECLARE_COMMAND(get_fee);
+    command.set_json_argument(GET_FEES);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("12345" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_fees__invoke__block_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_fees);
+    command.set_json_argument(GET_BLOCK_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("10000" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_hash__invoke__top__okay_output)
+{
+    BX_DECLARE_COMMAND(get_hash);
+    command.set_json_argument(GET_TOP);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(GET_PREVIOUS "\n");
+}
+
+BC_AUTO_TEST_CASE(get_header__invoke__top__okay_output)
+{
+    BX_DECLARE_COMMAND(get_header);
+    command.set_json_argument(GET_TOP);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"version\":1}" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_height__invoke__top__okay_output)
+{
+    BX_DECLARE_COMMAND(get_height);
+    command.set_json_argument(GET_TOP);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("42" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_height__invoke__context__okay_output)
+{
+    BX_DECLARE_COMMAND(get_height);
+    command.set_json_argument(GET_CONTEXT);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("42" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_height__invoke__confirmation__okay_output)
+{
+    BX_DECLARE_COMMAND(get_height);
+    command.set_json_argument(GET_CONFIRMATION);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("42" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_histogram__invoke__fees__okay_output)
+{
+    BX_DECLARE_COMMAND(get_histogram);
+    command.set_json_argument(GET_FEES);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(GET_HISTOGRAM "\n");
+}
+
+BC_AUTO_TEST_CASE(get_mtp__invoke__context__okay_output)
+{
+    BX_DECLARE_COMMAND(get_mtp);
+    command.set_json_argument(GET_CONTEXT);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("1231006505" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_position__invoke__confirmation__okay_output)
+{
+    BX_DECLARE_COMMAND(get_position);
+    command.set_json_argument(GET_CONFIRMATION);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("3" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_reward__invoke__block_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_reward);
+    command.set_json_argument(GET_BLOCK_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("625010000" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_size__invoke__state__okay_output)
+{
+    BX_DECLARE_COMMAND(get_size);
+    command.set_json_argument(GET_STATE);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("285" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_spend__invoke__tx_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_spend);
+    command.set_json_argument(GET_TX_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("99990000" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_subsidy__invoke__block_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_subsidy);
+    command.set_json_argument(GET_BLOCK_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("625000000" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_weight__invoke__tx_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_weight);
+    command.set_json_argument(GET_TX_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("561" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_weight__invoke__block_details__okay_output)
+{
+    BX_DECLARE_COMMAND(get_weight);
+    command.set_json_argument(GET_BLOCK_DETAILS);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("1124" "\n");
+}
+
+BC_AUTO_TEST_CASE(get_state__invoke__context__okay_output)
+{
+    BX_DECLARE_COMMAND(get_state);
+    command.set_json_argument(GET_CONTEXT);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(GET_STATE "\n");
+}
+
+BC_AUTO_TEST_CASE(get_size__invoke__context__failure_error)
+{
+    BX_DECLARE_COMMAND(get_size);
+    command.set_json_argument(GET_CONTEXT);
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_JSON_MISSING "\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

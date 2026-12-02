@@ -89,7 +89,7 @@ static bool read_property(value& out, std::ostream& error,
     return true;
 }
 
-static console_result write_value(std::ostream& output, const value& property)
+console_result write_value(std::ostream& output, const value& property)
 {
     if (const auto text = property.if_string())
         output << *text << std::endl;
