@@ -227,7 +227,7 @@ public:
         )
         (
             "server.url",
-            po::setting(&setting_.server.urls)->default_value(std::vector<system::config::url>{ { "http://wormer.libbitcoin.net:8180" }, { "http://carmine.libbitcoin.net:8180" } }),
+            po::setting(&setting_.server.urls)->default_value(system::config::urls{ { "http://wormer.libbitcoin.net:8180" }, { "http://carmine.libbitcoin.net:8180" } }),
             "The URL of a Libbitcoin server native interface, tried in order, multiple allowed, defaults to the community servers."
         )
         (
@@ -484,7 +484,7 @@ public:
     /**
      * Get the value of the server.url settings.
      */
-    virtual std::vector<system::config::url> get_server_urls_setting() const
+    virtual system::config::urls get_server_urls_setting() const
     {
         return setting_.server.urls;
     }
@@ -492,7 +492,7 @@ public:
     /**
      * Set the value of the server.url settings.
      */
-    virtual void set_server_urls_setting(std::vector<system::config::url> value)
+    virtual void set_server_urls_setting(system::config::urls value)
     {
         setting_.server.urls = value;
     }
@@ -696,7 +696,7 @@ private:
             {
             }
 
-            std::vector<system::config::url> urls;
+            system::config::urls urls;
             explorer::config::byte connect_retries;
             uint16_t connect_timeout_seconds;
             std::filesystem::path cert_auth;

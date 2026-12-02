@@ -258,7 +258,7 @@ BC_AUTO_TEST_CASE(client__subscribe__secure_missing_anchors__false_error)
 BC_AUTO_TEST_CASE(client__get__second_url__true_expected)
 {
     const http_server server{ network::http::status::ok, "42" };
-    client instance{ std::vector<system::config::url>{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
+    client instance{ system::config::urls{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
     json::value out{};
     std::string error{};
     BC_REQUIRE(instance.get(out, error, "top/confirmed/height"));
@@ -267,7 +267,7 @@ BC_AUTO_TEST_CASE(client__get__second_url__true_expected)
 
 BC_AUTO_TEST_CASE(client__get__no_url__false_not_configured)
 {
-    client instance{ std::vector<system::config::url>{}, 0, 10 };
+    client instance{ system::config::urls{}, 0, 10 };
     json::value out{};
     std::string error{};
     BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
@@ -277,7 +277,7 @@ BC_AUTO_TEST_CASE(client__get__no_url__false_not_configured)
 BC_AUTO_TEST_CASE(client__subscribe__second_url__true_expected)
 {
     const http_server server{ http_server::websocket, { "42" }, true };
-    client instance{ std::vector<system::config::url>{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
+    client instance{ system::config::urls{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
     std::stringstream error{};
     uint32_t value{};
     BC_REQUIRE(instance.subscribe(error, "top/subscribe", 10, [&](const json::value& message) NOEXCEPT { value = json::value_to<uint32_t>(message); return true; }));
@@ -286,7 +286,7 @@ BC_AUTO_TEST_CASE(client__subscribe__second_url__true_expected)
 
 BC_AUTO_TEST_CASE(client__subscribe__no_url__false_not_configured)
 {
-    client instance{ std::vector<system::config::url>{}, 0, 10 };
+    client instance{ system::config::urls{}, 0, 10 };
     std::stringstream error{};
     BC_REQUIRE(!instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));
     BC_REQUIRE_EQUAL(error.str(), "Server subscription failed: " BX_SERVER_NOT_CONFIGURED ".\n");

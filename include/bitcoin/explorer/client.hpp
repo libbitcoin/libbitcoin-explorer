@@ -53,7 +53,7 @@ public:
     };
 
     /// Construct a client for the given service urls, tried in order.
-    client(const std::vector<system::config::url>& urls, uint8_t retries,
+    client(const system::config::urls& urls, uint8_t retries,
         uint16_t timeout_seconds, const security& secure={}) NOEXCEPT;
 
     /// Construct a client for the command's servers, from the url argument
@@ -81,7 +81,7 @@ public:
         uint32_t seconds, const notifier& handler) NOEXCEPT;
 
 private:
-    const std::vector<system::config::url> urls_;
+    const system::config::urls urls_;
     const uint8_t retries_;
     const uint16_t timeout_seconds_;
     const security security_;

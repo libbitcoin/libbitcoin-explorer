@@ -80,7 +80,16 @@ function global.true()
 endfunction
 
 function global.vectored_type(type, is_vector)
-    return my.is_vector ?? "std::vector<$(my.type)>" ? my.type
+    if (!my.is_vector)
+        return my.type
+    elsif (my.type = "system::config::url")
+        return "system::config::urls"
+    elsif (my.type = "system::config::authority")
+        return "system::config::authorities"
+    elsif (my.type = "system::config::endpoint")
+        return "system::config::endpoints"
+    endif
+    return "std::vector<$(my.type)>"
 endfunction
 
 function global.value_semantic(is_file, is_option, type, required, unlimited, variable, fallback)
@@ -113,7 +122,7 @@ function global.vector_default(type, fallback)
         my.rest = my.tail
     endwhile
     my.items += brace(quote(my.rest, is_quoted_type(my.type)), is_braced_type(my.type))
-    return "std::vector<$(my.type)>{ $(my.items) }"
+    return "$(vectored_type(my.type, 1)){ $(my.items) }"
 endfunction
 
 function global.setting_semantic(type, required, unlimited, secret, variable, fallback)

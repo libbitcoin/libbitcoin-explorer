@@ -25,10 +25,10 @@ constexpr auto user_agent = "libbitcoin-explorer";
 constexpr auto version_prefix = "/v1/";
 constexpr auto json_format = "?format=json";
 
-static std::vector<system::config::url> to_local(
-    const std::vector<system::config::url>& urls) NOEXCEPT
+static system::config::urls to_local(
+    const system::config::urls& urls) NOEXCEPT
 {
-    std::vector<system::config::url> out{};
+    system::config::urls out{};
     out.reserve(urls.size());
     for (const auto& url: urls)
         out.push_back(url.to_local());
@@ -36,14 +36,14 @@ static std::vector<system::config::url> to_local(
     return out;
 }
 
-client::client(const std::vector<system::config::url>& urls, uint8_t retries,
+client::client(const system::config::urls& urls, uint8_t retries,
     uint16_t timeout_seconds, const security& secure) NOEXCEPT
   : urls_(to_local(urls)), retries_(retries),
     timeout_seconds_(timeout_seconds), security_(secure)
 {
 }
 
-static std::vector<system::config::url> server_urls(const command& command,
+static system::config::urls server_urls(const command& command,
     const system::config::url& argument) NOEXCEPT
 {
     if (is_zero(argument.port()))
