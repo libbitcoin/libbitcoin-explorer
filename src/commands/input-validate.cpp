@@ -37,7 +37,7 @@ console_result input_validate::invoke(std::ostream& output,
     const tx_type& tx = get_transaction_argument();
     const auto& public_key = get_ec_public_key_argument();
     const auto& contract = get_contract_argument();
-    const endorsement& endorse = get_endorsement_argument();
+    const data_chunk& endorse = get_endorsement_argument();
 
     if (index >= tx.inputs())
     {
@@ -45,7 +45,7 @@ console_result input_validate::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    if (endorse.empty())
+    if (endorse.empty() || endorse.size() > max_endorsement_size)
     {
         output << BX_INPUT_VALIDATE_INDEX_INVALID_ENDORSEMENT << std::endl;
         return console_result::invalid;
@@ -53,7 +53,7 @@ console_result input_validate::invoke(std::ostream& output,
 
     data_chunk point;
     ec_signature signature;
-    const data_slice der{ endorse.begin(), std::prev(endorse.end()) };
+    const data_slice der{ endorse.cbegin(), std::prev(endorse.cend()) };
     const auto sighash = endorse.back();
     const auto version = segwit ? chain::script_version::segwit :
         chain::script_version::unversioned;

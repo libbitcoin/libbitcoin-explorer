@@ -785,15 +785,6 @@ BC_AUTO_TEST_CASE(generated__property__fetch_history__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 }
 
-BC_AUTO_TEST_CASE(generated__property__fetch_public_key__round_trips)
-{
-    fetch_public_key command;
-
-    const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
-    command.set_hash_argument(hash_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
-}
-
 BC_AUTO_TEST_CASE(generated__property__fetch_tx__round_trips)
 {
     fetch_tx command;
@@ -1276,7 +1267,7 @@ BC_AUTO_TEST_CASE(generated__property__input_validate__round_trips)
     command.set_contract_argument(contract_argument);
     BC_REQUIRE_EQUAL(serial(command.get_contract_argument()), serial(contract_argument));
 
-    const explorer::config::endorsement endorsement_argument{ "3044022039a36013301597daef41fbe593a02cc513d0b55527ec2df1050e2e8ff49c85c202201035fe810e283bcf394485c6a9dfd117ad9f684cdd83d36453718f5d0491b9dd01" };
+    const system::config::base16 endorsement_argument{ "baadf00d" };
     command.set_endorsement_argument(endorsement_argument);
     BC_REQUIRE_EQUAL(serial(command.get_endorsement_argument()), serial(endorsement_argument));
 

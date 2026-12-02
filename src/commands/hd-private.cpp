@@ -35,9 +35,9 @@ console_result hd_private::invoke(std::ostream& output, std::ostream& error)
     const auto index = get_index_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
-    const auto& key = get_hd_key_argument();
+    const wallet::hd_key& key = get_hd_key_argument();
 
-    if (key.version() != secret_version)
+    if (from_big_endian<uint32_t>(key) != secret_version)
     {
         error << BX_HD_PRIVATE_VERSION_MISMATCH << std::endl;
         return console_result::failure;

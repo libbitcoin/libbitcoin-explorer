@@ -121,7 +121,6 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-header.cpp \
     ${srcdir}/../../src/commands/fetch-height.cpp \
     ${srcdir}/../../src/commands/fetch-history.cpp \
-    ${srcdir}/../../src/commands/fetch-public-key.cpp \
     ${srcdir}/../../src/commands/fetch-tx-index.cpp \
     ${srcdir}/../../src/commands/fetch-tx.cpp \
     ${srcdir}/../../src/commands/fetch-utxo.cpp \
@@ -190,7 +189,6 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/config/bytes.cpp \
     ${srcdir}/../../src/config/ec_private.cpp \
     ${srcdir}/../../src/config/electrum.cpp \
-    ${srcdir}/../../src/config/endorsement.cpp \
     ${srcdir}/../../src/config/group.cpp \
     ${srcdir}/../../src/config/hd_key.cpp \
     ${srcdir}/../../src/config/language.cpp \
@@ -300,7 +298,6 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-header.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-height.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-history.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/commands/fetch-public-key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx-index.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-tx.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/fetch-utxo.hpp \
@@ -399,9 +396,9 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/btc.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/byte.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/bytes.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/config/config.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/ec_private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/electrum.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/endorsement.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/group.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/hd_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/language.hpp \
@@ -514,7 +511,6 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-header.cpp \
     ${srcdir}/../../test/commands/fetch-height.cpp \
     ${srcdir}/../../test/commands/fetch-history.cpp \
-    ${srcdir}/../../test/commands/fetch-public-key.cpp \
     ${srcdir}/../../test/commands/fetch-tx-index.cpp \
     ${srcdir}/../../test/commands/fetch-tx.cpp \
     ${srcdir}/../../test/commands/fetch-utxo.cpp \

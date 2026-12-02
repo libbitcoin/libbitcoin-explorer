@@ -60,6 +60,28 @@ BC_AUTO_TEST_CASE(input_validate__invoke__single_input_single_output__okay_outpu
     BX_REQUIRE_OUTPUT(BX_INPUT_VALIDATE_INDEX_VALID_ENDORSEMENT "\n");
 }
 
+BC_AUTO_TEST_CASE(input_validate__invoke__empty_endorsement__invalid_output)
+{
+    BX_DECLARE_COMMAND(input_validate);
+    command.set_ec_public_key_argument({ INPUT_VALIDATE_PUBLIC_KEY_A });
+    command.set_endorsement_argument({ "" });
+    command.set_contract_argument({ INPUT_VALIDATE_PREVOUT_SCRIPT_A });
+    command.set_transaction_argument({ INPUT_VALIDATE_TX_A });
+    BX_REQUIRE_INVALID(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(BX_INPUT_VALIDATE_INDEX_INVALID_ENDORSEMENT "\n");
+}
+
+BC_AUTO_TEST_CASE(input_validate__invoke__oversized_endorsement__invalid_output)
+{
+    BX_DECLARE_COMMAND(input_validate);
+    command.set_ec_public_key_argument({ INPUT_VALIDATE_PUBLIC_KEY_A });
+    command.set_endorsement_argument({ INPUT_VALIDATE_ENDORSEMENT_A "000000" });
+    command.set_contract_argument({ INPUT_VALIDATE_PREVOUT_SCRIPT_A });
+    command.set_transaction_argument({ INPUT_VALIDATE_TX_A });
+    BX_REQUIRE_INVALID(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(BX_INPUT_VALIDATE_INDEX_INVALID_ENDORSEMENT "\n");
+}
+
 BC_AUTO_TEST_CASE(input_validate__invoke__invalid_index__failure_error)
 {
     BX_DECLARE_COMMAND(input_validate);

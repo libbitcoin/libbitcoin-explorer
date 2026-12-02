@@ -29,8 +29,8 @@ static data_chunk scanlines(const data_chunk& png)
 {
     constexpr size_t field = sizeof(uint32_t);
     const std::string type{ "IDAT" };
-    const auto it = std::search(png.begin(), png.end(), type.begin(),
-        type.end());
+    const auto it = std::search(png.cbegin(), png.cend(), type.cbegin(),
+        type.cend());
 
     const data_chunk length(std::prev(it, field), it);
     const auto begin = std::next(it, field);
@@ -200,6 +200,39 @@ BC_AUTO_TEST_CASE(qrcode__invoke__whitespace__trimmed)
     command.set_text_argument(" 12u8rC4Pxih4m59eApanRDodXcPxWiaKgg\n");
     BX_REQUIRE_OKAY(command.invoke(trimmed, trimmed_error));
     BC_REQUIRE_EQUAL(encode_base16(to_chunk(trimmed.str())), encode_base16(to_chunk(output.str())));
+}
+
+BC_AUTO_TEST_CASE(qrcode__invoke__witness_address__upper_case_encoding)
+{
+    BX_DECLARE_COMMAND(qrcode);
+    command.set_margin_option(0);
+    command.set_pixels_option(1);
+    command.set_text_argument("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4");
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+
+    std::stringstream upper;
+    std::stringstream upper_error;
+    command.set_text_argument("BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4");
+    BX_REQUIRE_OKAY(command.invoke(upper, upper_error));
+    BC_REQUIRE_EQUAL(encode_base16(to_chunk(upper.str())), encode_base16(to_chunk(output.str())));
+}
+
+BC_AUTO_TEST_CASE(qrcode__invoke__witness_address__smaller_than_text)
+{
+    BX_DECLARE_COMMAND(qrcode);
+    command.set_margin_option(0);
+    command.set_pixels_option(1);
+    command.set_text_argument("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4");
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    system::read::bytes::istream witness_reader(output);
+    const auto witness = scanlines(witness_reader.read_bytes()).size();
+
+    std::stringstream text;
+    std::stringstream text_error;
+    command.set_text_argument("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5");
+    BX_REQUIRE_OKAY(command.invoke(text, text_error));
+    system::read::bytes::istream text_reader(text);
+    BC_REQUIRE_LT(witness, scanlines(text_reader.read_bytes()).size());
 }
 
 BC_AUTO_TEST_SUITE_END()

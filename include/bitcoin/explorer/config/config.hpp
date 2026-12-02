@@ -16,24 +16,22 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#ifndef BX_CONFIG_CONFIG_HPP
+#define BX_CONFIG_CONFIG_HPP
 
-#include <bitcoin/explorer/commands/fetch-public-key.hpp>
+#include <bitcoin/explorer/config/address.hpp>
+#include <bitcoin/explorer/config/algorithm.hpp>
+#include <bitcoin/explorer/config/btc.hpp>
+#include <bitcoin/explorer/config/byte.hpp>
+#include <bitcoin/explorer/config/bytes.hpp>
+#include <bitcoin/explorer/config/ec_private.hpp>
+#include <bitcoin/explorer/config/electrum.hpp>
+#include <bitcoin/explorer/config/group.hpp>
+#include <bitcoin/explorer/config/hd_key.hpp>
+#include <bitcoin/explorer/config/language.hpp>
+#include <bitcoin/explorer/config/share.hpp>
+#include <bitcoin/explorer/config/sighash.hpp>
+#include <bitcoin/explorer/config/signature.hpp>
+#include <bitcoin/explorer/config/wrapper.hpp>
 
-#include <bitcoin/system.hpp>
-#include <bitcoin/explorer/define.hpp>
-
-namespace libbitcoin {
-namespace explorer {
-namespace commands {
-
-using namespace bc::system;
-
-console_result fetch_public_key::invoke(std::ostream&, std::ostream& error)
-{
-    error << BX_FETCH_PUBLIC_KEY_NOT_IMPLEMENTED << std::endl;
-    return console_result::failure;
-}
-
-} //namespace commands
-} //namespace explorer
-} //namespace libbitcoin
+#endif

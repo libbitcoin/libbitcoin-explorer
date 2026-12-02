@@ -95,5 +95,22 @@ BC_AUTO_TEST_CASE(uri_encode__invoke__composite__okay_output)
     BX_REQUIRE_OUTPUT("bitcoin:1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E?amount=100.0012&label=%26%3D%5Cn%23&message=hello%20bitcoin&r=http://example.com?purchase%3Dshoes%26user%3Dbob\n");
 }
 
+BC_AUTO_TEST_CASE(uri_encode__invoke__witness_address_amount__okay_output)
+{
+    BX_DECLARE_COMMAND(uri_encode);
+    command.set_address_argument({ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" });
+    command.set_amount_option({ "0.0012" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("bitcoin:bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4?amount=0.0012\n");
+}
+
+BC_AUTO_TEST_CASE(uri_encode__invoke__taproot_address__okay_output)
+{
+    BX_DECLARE_COMMAND(uri_encode);
+    command.set_address_argument({ "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("bitcoin:bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

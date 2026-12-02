@@ -42,9 +42,9 @@ console_result ec_multiply_secrets::invoke(std::ostream& output,
 
     ec_secret product(secrets.front());
 
-    const auto end = secrets.end();
+    const auto end = secrets.cend();
 
-    for (auto secret = std::next(secrets.begin()); secret != end; ++secret)
+    for (auto secret = std::next(secrets.cbegin()); secret != end; ++secret)
     {
         // Elliptic curve function (INTEGER * INTEGER) % curve-order.
         if (!system::ec_multiply(product, *secret))

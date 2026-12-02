@@ -39,9 +39,6 @@ public:
     hd_key(const std::string& token);
     hd_key(const type& value);
 
-    // TODO: remove.
-    uint32_t version() const;
-
     operator const type&() const;
 
     friend BCX_API std::istream& operator>>(std::istream& input,

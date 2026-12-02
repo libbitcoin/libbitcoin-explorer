@@ -173,7 +173,6 @@
     <ClCompile Include="..\..\..\..\src\commands\fetch-header.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-height.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-history.cpp" />
-    <ClCompile Include="..\..\..\..\src\commands\fetch-public-key.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-tx-index.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-tx.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-utxo.cpp" />
@@ -242,7 +241,6 @@
     <ClCompile Include="..\..\..\..\src\config\bytes.cpp" />
     <ClCompile Include="..\..\..\..\src\config\ec_private.cpp" />
     <ClCompile Include="..\..\..\..\src\config\electrum.cpp" />
-    <ClCompile Include="..\..\..\..\src\config\endorsement.cpp" />
     <ClCompile Include="..\..\..\..\src\config\group.cpp" />
     <ClCompile Include="..\..\..\..\src\config\hd_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\language.cpp" />
@@ -320,7 +318,6 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-header.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-height.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-history.hpp" />
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-public-key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-tx-index.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-tx.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\fetch-utxo.hpp" />
@@ -414,9 +411,9 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\btc.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\byte.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\bytes.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\config.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\ec_private.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\electrum.hpp" />
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\endorsement.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\group.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\hd_key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\language.hpp" />

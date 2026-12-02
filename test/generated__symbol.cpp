@@ -322,11 +322,6 @@ BC_AUTO_TEST_CASE(generated__symbol__fetch_history__returns_expected_value)
     BC_REQUIRE_EQUAL(fetch_history::symbol(), "fetch-history");
 }
 
-BC_AUTO_TEST_CASE(generated__symbol__fetch_public_key__returns_expected_value)
-{
-    BC_REQUIRE_EQUAL(fetch_public_key::symbol(), "fetch-public-key");
-}
-
 BC_AUTO_TEST_CASE(generated__symbol__fetch_tx__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(fetch_tx::symbol(), "fetch-tx");

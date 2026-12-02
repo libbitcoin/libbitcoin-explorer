@@ -46,7 +46,7 @@ console_result slip39_split::invoke(std::ostream& output, std::ostream& error)
         return console_result::failure;
     }
 
-    const slip39::groups groups(configured.begin(), configured.end());
+    const slip39::groups groups(configured.cbegin(), configured.cend());
     if (!slip39::is_valid_grouping(threshold, groups))
     {
         error << BX_SLIP39_SPLIT_INVALID_GROUPS << std::endl;

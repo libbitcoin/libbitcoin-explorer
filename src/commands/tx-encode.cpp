@@ -40,8 +40,8 @@ console_result tx_encode::invoke(std::ostream& output, std::ostream& error)
     const chain::transaction tx
     {
         tx_version,
-        chain::inputs{ inputs.begin(), inputs.end() },
-        chain::outputs{ outputs.begin(), outputs.end() },
+        chain::inputs{ inputs.cbegin(), inputs.cend() },
+        chain::outputs{ outputs.cbegin(), outputs.cend() },
         locktime
     };
 
@@ -54,7 +54,7 @@ console_result tx_encode::invoke(std::ostream& output, std::ostream& error)
     const auto& ins = *tx.inputs_ptr();
 
     // Locktime is ineffective if all sequences are maximal.
-    if (!is_zero(locktime) && std::all_of(ins.begin(), ins.end(),
+    if (!is_zero(locktime) && std::all_of(ins.cbegin(), ins.cend(),
         [](const auto& in) NOEXCEPT
         {
             return in->is_final();

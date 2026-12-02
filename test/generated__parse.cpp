@@ -1083,23 +1083,6 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_history__okay)
     BC_REQUIRE(!metadata.help());
 }
 
-BC_AUTO_TEST_CASE(generated__parse__fetch_public_key__okay)
-{
-    fetch_public_key command;
-    std::string message;
-    std::stringstream input;
-    const char* argv[]
-    {
-        "fetch-public-key",
-        "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
-    };
-
-    parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
-    BC_REQUIRE(message.empty());
-    BC_REQUIRE(!metadata.help());
-}
-
 BC_AUTO_TEST_CASE(generated__parse__fetch_tx__okay)
 {
     fetch_tx command;
@@ -1807,7 +1790,7 @@ BC_AUTO_TEST_CASE(generated__parse__input_validate__okay)
         "--value", "42",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
-        "3044022039a36013301597daef41fbe593a02cc513d0b55527ec2df1050e2e8ff49c85c202201035fe810e283bcf394485c6a9dfd117ad9f684cdd83d36453718f5d0491b9dd01",
+        "baadf00d",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
     };
 

@@ -42,12 +42,6 @@ hd_key::hd_key(const type& value)
 {
 }
 
-// TODO: remove.
-uint32_t hd_key::version() const
-{
-    return system::unsafe_from_big_endian<uint32_t>(value_.data());
-}
-
 hd_key::operator const type&() const
 {
     return value_;

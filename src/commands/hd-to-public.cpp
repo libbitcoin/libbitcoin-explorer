@@ -33,9 +33,9 @@ console_result hd_to_public::invoke(std::ostream& output, std::ostream& error)
     // Bound parameters.
     const auto secret_version = get_secret_version_option();
     const auto version = get_version_option();
-    const auto& key = get_hd_key_argument();
+    const wallet::hd_key& key = get_hd_key_argument();
 
-    if (key.version() != secret_version)
+    if (from_big_endian<uint32_t>(key) != secret_version)
     {
         error << BX_HD_TO_PUBLIC_VERSION_MISMATCH << std::endl;
         return console_result::failure;

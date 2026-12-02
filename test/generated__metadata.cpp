@@ -500,14 +500,6 @@ BC_AUTO_TEST_CASE(generated__metadata__fetch_history__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
-BC_AUTO_TEST_CASE(generated__metadata__fetch_public_key__returns_expected_values)
-{
-    fetch_public_key command;
-    BC_REQUIRE_EQUAL(command.category(), "ONLINE");
-    BC_REQUIRE(!command.requires_raw_input());
-    BC_REQUIRE(!command.requires_raw_output());
-}
-
 BC_AUTO_TEST_CASE(generated__metadata__fetch_tx__returns_expected_values)
 {
     fetch_tx command;

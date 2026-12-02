@@ -417,11 +417,6 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
   </command>
 
-  <command symbol="fetch-public-key" formerly="get-pubkey" output="ec_public" category="ONLINE" stub="true" network="true" description="Get the EC public key of the address, if it exists on the blockchain. Requires a Libbitcoin server connection.">
-    <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key of the public key. If not specified the key is read from STDIN."/>
-    <define name="BX_FETCH_PUBLIC_KEY_NOT_IMPLEMENTED" value="This command is not yet implemented." />
-  </command>
-
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">
     <option name="witness" description="Include witness as applicable." />
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN." />
@@ -658,7 +653,7 @@
     <option name="value" type="uint64_t" description="The satoshi value of the previous output, which a version 0 witness endorsement commits to, defaults to 0." />
     <argument name="EC_PUBLIC_KEY" required="true" type="ec_public" description="The Base16 EC public key to verify against."/>
     <argument name="CONTRACT" required="true" type="script" description="The previous output script used in signing. Multiple tokens must be quoted." />
-    <argument name="ENDORSEMENT" required="true" type="endorsement" description="The endorsement to validate."/>
+    <argument name="ENDORSEMENT" required="true" type="base16" description="The Base16 endorsement to validate."/>
     <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction. If not specified the transaction is read from STDIN."/>
     <define name="BX_INPUT_VALIDATE_INDEX_OUT_OF_RANGE" value="The index does not refer to an existing input." />
     <define name="BX_INPUT_VALIDATE_INDEX_VALID_ENDORSEMENT" value="The endorsement is valid." />
@@ -726,7 +721,7 @@
     <option name="margin" type="uint16_t" default="2" description="The pixel width of the QRCODE margin, defaults to 2." />
     <option name="pixels" type="uint16_t" default="8" description="The pixel width of the QRCODE modules, defaults to 8." />
     <option name="version" type="uint8_t" description="The version of the QRCODE, defaults to 0 which is the minimum size." />
-    <argument name="TEXT" stdin="true" type="string" description="The text to encode, trimmed of surrounding whitespace. If not specified the text is read from STDIN."/>
+    <argument name="TEXT" stdin="true" type="string" description="The text to encode, trimmed of surrounding whitespace. A witness address is encoded in upper case. If not specified the text is read from STDIN."/>
     <define name="BX_QRCODE_MINIMUM_SIZE" value="The pixel size of modules must be greater than 0. " />
     <define name="BX_QRCODE_MAXIMUM_SIZE" value="The image is too large for PNG encoding." />
     <define name="BX_QRCODE_MAXIMUM_VERSION" value="The version exceeds the maximum value of 40." />
@@ -869,6 +864,7 @@
     <argument name="PASSPHRASE" required="true" description="The passphrase for encrypting the token." />
     <argument name="SALT" stdin="true" type="base16" description="The Base16 entropy for the new token. Must be at least 32 bits in length. Only the first 32 bits are used unless lot and sequence are zero or unspecified and the salt is at least 64 bits, in which case 64 bits are used and lot and sequence are not used. If not specified the salt is read from STDIN." />
     <!-- We could implement custom types for lot and sequence and eliminate these checks. -->
+    <define name="BX_TOKEN_NEW_INVALID" value="The token could not be created." />
     <define name="BX_TOKEN_NEW_MAXIMUM_LOT" value="The lot exceeds the maximum value of 1048575." />
     <define name="BX_TOKEN_NEW_MAXIMUM_SEQUENCE" value="The sequence exceeds the maximum value of 4095." />
     <define name="BX_TOKEN_NEW_SHORT_SALT" value="The salt is less than 32 bits long." />

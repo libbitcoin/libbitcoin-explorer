@@ -26,8 +26,6 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// TODO: use wallet::payment_address as primitive.
-
 class BCX_API address
 {
 public:

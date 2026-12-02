@@ -51,8 +51,11 @@ console_result qrcode::invoke(std::ostream& output, std::ostream& error)
     // Because the parser cannot support uint8_t types.
     const auto version = static_cast<uint8_t>(qrcode_version);
 
-    // TODO: use encode_mode::alpha_numeric for witness addresses.
-    if (!qr_code::encode(output, value, version, scale_factor, margin_size))
+    // Upper case witness addresses encode as alphanumeric.
+    const auto case_sensitive = !witness_address(value);
+    if (!qr_code::encode(output, value, version, scale_factor, margin_size,
+        qr_code::recovery_level::low, qr_code::encode_mode::eight_bit,
+        case_sensitive))
     {
         error << BX_QRCODE_MAXIMUM_SIZE << std::endl;
         return console_result::failure;

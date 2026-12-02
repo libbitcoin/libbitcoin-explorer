@@ -35,7 +35,7 @@ console_result slip39_combine::invoke(std::ostream& output,
     const auto& passphrase = get_passphrase_option();
     const auto& shares = get_shares_argument();
 
-    const slip39::list list(shares.begin(), shares.end());
+    const slip39::list list(shares.cbegin(), shares.cend());
     const auto secret = slip39::to_secret(list, passphrase);
     if (secret.empty())
     {
