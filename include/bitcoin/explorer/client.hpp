@@ -22,6 +22,7 @@
 #include <filesystem>
 #include <functional>
 #include <string>
+#include <vector>
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
 
@@ -51,16 +52,17 @@ public:
         std::string credential;
     };
 
-    /// Construct a client for the given service url.
-    client(const system::config::url& url, uint8_t retries,
+    /// Construct a client for the given service urls, tried in order.
+    client(const std::vector<system::config::url>& urls, uint8_t retries,
         uint16_t timeout_seconds, const security& secure={}) NOEXCEPT;
 
-    /// Construct a client for the command's server, from the url argument
-    /// when it specifies a port and otherwise from the url setting.
+    /// Construct a client for the command's servers, from the url argument
+    /// when it specifies a port and otherwise from the url settings.
     client(const command& command,
         const system::config::url& argument) NOEXCEPT;
 
-    /// Get the json response for a native interface path, such as
+    /// Get the json response for a native interface path, from the first
+    /// server that answers (retried as configured), such as
     /// "block/confirmed/42". The version prefix and format are supplied here,
     /// and query is appended to the format parameter, such as "witness=false".
     /// Returns false and sets error on transport, status or decode failure.
@@ -71,14 +73,15 @@ public:
     bool fetch(system::json::value& out, std::ostream& error,
         const std::string& path, const std::string& query="") NOEXCEPT;
 
-    /// Subscribe to a native interface path, such as "block/subscribe",
-    /// passing each json notification to the handler until it returns
-    /// false or the duration elapses, writing any failure to error.
+    /// Subscribe to a native interface path, such as "block/subscribe", on
+    /// the first server that accepts it, passing each json notification to
+    /// the handler until it returns false or the duration elapses, writing
+    /// any failure to error.
     bool subscribe(std::ostream& error, const std::string& path,
         uint32_t seconds, const notifier& handler) NOEXCEPT;
 
 private:
-    const system::config::url url_;
+    const std::vector<system::config::url> urls_;
     const uint8_t retries_;
     const uint16_t timeout_seconds_;
     const security security_;

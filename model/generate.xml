@@ -42,7 +42,7 @@
   </configuration>
 
   <configuration section="server">
-    <setting name="url" type="url" default="http://mainnet.libbitcoin.net:8181" description="The URL of the Libbitcoin server native interface." />
+    <setting name="url" type="url" multiple="true" default="http://wormer.libbitcoin.net:8180 http://carmine.libbitcoin.net:8180" description="The URL of a Libbitcoin server native interface, tried in order, multiple allowed, defaults to the community servers." />
     <setting name="connect_retries" type="byte" default="0" description="The number of times to retry contacting a server, defaults to 0." />
     <setting name="connect_timeout_seconds" default="5" type="uint16_t" description="The time limit for connection establishment, defaults to 5." />
     <setting name="cert_auth" type="path" description="The trusted server certificate directory (*.PEM), enables server authentication." />
@@ -66,6 +66,7 @@
     <string name="BX_CONNECTION_FAILURE" value="Could not connect to server: {}" />
     <string name="BX_SERVER_QUERY_FAILED" value="Server query failed: {}." />
     <string name="BX_SERVER_SUBSCRIBE_FAILED" value="Server subscription failed: {}." />
+    <string name="BX_SERVER_NOT_CONFIGURED" value="no server is configured" />
     <string name="BX_DEPRECATED_COMMAND" value="The '{}' command has been replaced by '{}'."/>
     <string name="BX_INVALID_COMMAND" value="'{}' is not a bx command. Enter 'bx help' for a list of commands." />
     <string name="BX_INVALID_PARAMETER" value="Error: {}" />

@@ -227,8 +227,8 @@ public:
         )
         (
             "server.url",
-            po::setting(&setting_.server.url)->default_value({ "http://mainnet.libbitcoin.net:8181" }),
-            "The URL of the Libbitcoin server native interface."
+            po::setting(&setting_.server.urls)->default_value(std::vector<system::config::url>{ { "http://wormer.libbitcoin.net:8180" }, { "http://carmine.libbitcoin.net:8180" } }),
+            "The URL of a Libbitcoin server native interface, tried in order, multiple allowed, defaults to the community servers."
         )
         (
             "server.connect_retries",
@@ -482,19 +482,19 @@ public:
     }
 
     /**
-     * Get the value of the server.url setting.
+     * Get the value of the server.url settings.
      */
-    virtual system::config::url get_server_url_setting() const
+    virtual std::vector<system::config::url> get_server_urls_setting() const
     {
-        return setting_.server.url;
+        return setting_.server.urls;
     }
 
     /**
-     * Set the value of the server.url setting.
+     * Set the value of the server.url settings.
      */
-    virtual void set_server_url_setting(system::config::url value)
+    virtual void set_server_urls_setting(std::vector<system::config::url> value)
     {
-        setting_.server.url = value;
+        setting_.server.urls = value;
     }
 
     /**
@@ -685,7 +685,7 @@ private:
         struct server
         {
             server()
-              : url(),
+              : urls(),
                 connect_retries(),
                 connect_timeout_seconds(),
                 cert_auth(),
@@ -696,7 +696,7 @@ private:
             {
             }
 
-            system::config::url url;
+            std::vector<system::config::url> urls;
             explorer::config::byte connect_retries;
             uint16_t connect_timeout_seconds;
             std::filesystem::path cert_auth;

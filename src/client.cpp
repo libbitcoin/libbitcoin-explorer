@@ -25,18 +25,31 @@ constexpr auto user_agent = "libbitcoin-explorer";
 constexpr auto version_prefix = "/v1/";
 constexpr auto json_format = "?format=json";
 
-client::client(const system::config::url& url, uint8_t retries,
+static std::vector<system::config::url> to_local(
+    const std::vector<system::config::url>& urls) NOEXCEPT
+{
+    std::vector<system::config::url> out{};
+    out.reserve(urls.size());
+    for (const auto& url: urls)
+        out.push_back(url.to_local());
+
+    return out;
+}
+
+client::client(const std::vector<system::config::url>& urls, uint8_t retries,
     uint16_t timeout_seconds, const security& secure) NOEXCEPT
-  : url_(url.to_local()), retries_(retries),
+  : urls_(to_local(urls)), retries_(retries),
     timeout_seconds_(timeout_seconds), security_(secure)
 {
 }
 
-static system::config::url server_url(const command& command,
+static std::vector<system::config::url> server_urls(const command& command,
     const system::config::url& argument) NOEXCEPT
 {
-    return is_zero(argument.port()) ?
-        command.get_server_url_setting() : argument;
+    if (is_zero(argument.port()))
+        return command.get_server_urls_setting();
+
+    return { argument };
 }
 
 static client::security server_security(const command& command) NOEXCEPT
@@ -53,7 +66,7 @@ static client::security server_security(const command& command) NOEXCEPT
 
 client::client(const command& command,
     const system::config::url& argument) NOEXCEPT
-  : client(server_url(command, argument),
+  : client(server_urls(command, argument),
     command.get_server_connect_retries_setting(),
     command.get_server_connect_timeout_seconds_setting(),
     server_security(command))
@@ -535,12 +548,26 @@ bool client::get(system::json::value& out, std::string& error,
     const auto target = version_prefix + path + json_format +
         (query.empty() ? "" : "&" + query);
 
+    if (urls_.empty())
+    {
+        error = BX_SERVER_NOT_CONFIGURED;
+        return false;
+    }
+
     std::string body{};
-    for (uint8_t attempt{}; attempt <= retries_; ++attempt)
-        if (request(body, error, url_, timeout_seconds_, security_, target))
+    auto found = false;
+    for (const auto& url: urls_)
+    {
+        for (uint8_t attempt{}; !found && attempt <= retries_; ++attempt)
+            found = request(body, error, url, timeout_seconds_, security_,
+                target);
+
+        if (found)
             break;
-        else if (attempt == retries_)
-            return false;
+    }
+
+    if (!found)
+        return false;
 
     system::code ec{};
     out = system::json::parse(body, ec);
@@ -570,31 +597,22 @@ static std::string to_string(const http::flat_buffer& buffer) NOEXCEPT
     return { system::pointer_cast<const char>(data.data()), data.size() };
 }
 
-bool client::subscribe(std::ostream& error, const std::string& path,
-    uint32_t seconds, const notifier& handler) NOEXCEPT
+// Connect, secure and upgrade to the url, then send the subscription target.
+static network::code open(timed_stream& stream,
+    ws::client<timed_stream>& socket, tls::context& context,
+    const system::config::url& url, const client::security& secure,
+    uint16_t timeout_seconds, const http::fields& fields,
+    const std::string& target) NOEXCEPT
 {
-    const auto target = version_prefix + path + json_format;
-    const auto port = std::to_string(url_.port());
-    const auto secured = is_secure(url_);
-
     network::code ec{};
-    tls::context context{};
+    const auto secured = is_secure(url);
     if (secured)
-        ec = to_context(context, security_, url_.host());
-
-    http::fields fields{};
-    const auto authorization = to_authorization(security_.credential);
-    if (!authorization.empty())
-        fields.set(http::field::authorization, authorization);
-
-    io::context service{};
-    timed_stream stream{ service };
-    ws::client<timed_stream> socket{ stream };
+        ec = to_context(context, secure, url.host());
 
     io::endpoints range{};
-    stream.expires_after(std::chrono::seconds(timeout_seconds_));
+    stream.expires_after(std::chrono::seconds(timeout_seconds));
     if (!ec)
-        stream.resolve(range, url_.host(), port, ec);
+        stream.resolve(range, url.host(), std::to_string(url.port()), ec);
 
     if (!ec)
         stream.connect(range, ec);
@@ -605,12 +623,21 @@ bool client::subscribe(std::ostream& error, const std::string& path,
     if (!ec)
     {
         ws::response response{};
-        ec = socket.handshake(response, url_.host(), version_prefix, fields);
+        ec = socket.handshake(response, url.host(), version_prefix, fields);
     }
 
     if (!ec)
         ec = socket.write(target);
 
+    return ec;
+}
+
+// Pass each message to the handler until it declines or the stream ends.
+static bool listen(std::ostream& error, timed_stream& stream,
+    ws::client<timed_stream>& socket, uint32_t seconds,
+    const client::notifier& handler) NOEXCEPT
+{
+    network::code ec{};
     stream.expires_after(std::chrono::seconds(seconds));
     http::flat_buffer buffer{};
     while (!ec)
@@ -625,9 +652,9 @@ bool client::subscribe(std::ostream& error, const std::string& path,
         if (text.empty())
             continue;
 
+        // A message that is not json reports a failure (such as forbidden).
         system::code parse{};
         const auto value = system::json::parse(text, parse);
-        // A message that is not json reports a failure (such as forbidden).
         if (parse)
         {
             error << std::format(BX_SERVER_SUBSCRIBE_FAILED, text)
@@ -645,6 +672,40 @@ bool client::subscribe(std::ostream& error, const std::string& path,
     if (ec == network::error::channel_timeout ||
         ec == network::error::websocket_closed)
         return true;
+
+    error << std::format(BX_SERVER_SUBSCRIBE_FAILED, ec.message()) << std::endl;
+    return false;
+}
+
+bool client::subscribe(std::ostream& error, const std::string& path,
+    uint32_t seconds, const notifier& handler) NOEXCEPT
+{
+    if (urls_.empty())
+    {
+        error << std::format(BX_SERVER_SUBSCRIBE_FAILED,
+            BX_SERVER_NOT_CONFIGURED) << std::endl;
+        return false;
+    }
+
+    const auto target = version_prefix + path + json_format;
+    const auto authorization = to_authorization(security_.credential);
+    http::fields fields{};
+    if (!authorization.empty())
+        fields.set(http::field::authorization, authorization);
+
+    network::code ec{};
+    for (const auto& url: urls_)
+    {
+        tls::context context{};
+        io::context service{};
+        timed_stream stream{ service };
+        ws::client<timed_stream> socket{ stream };
+        ec = open(stream, socket, context, url, security_, timeout_seconds_,
+            fields, target);
+
+        if (!ec)
+            return listen(error, stream, socket, seconds, handler);
+    }
 
     error << std::format(BX_SERVER_SUBSCRIBE_FAILED, ec.message()) << std::endl;
     return false;

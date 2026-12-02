@@ -28,7 +28,7 @@ BC_AUTO_TEST_SUITE(fetch_configuration__invoke)
 BC_AUTO_TEST_CASE(fetch_configuration__invoke__unreachable__failure_error)
 {
     BX_DECLARE_COMMAND(fetch_configuration);
-    command.set_server_url_setting({ "http://127.0.0.1:1" });
+    command.set_server_urls_setting({ { "http://127.0.0.1:1" } });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BC_REQUIRE(!error.str().empty());
 }

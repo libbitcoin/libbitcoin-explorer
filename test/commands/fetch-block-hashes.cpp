@@ -27,7 +27,7 @@ BC_AUTO_TEST_SUITE(fetch_block_hashes__invoke)
 BC_AUTO_TEST_CASE(fetch_block_hashes__invoke__unreachable__failure_error)
 {
     BX_DECLARE_COMMAND(fetch_block_hashes);
-    command.set_server_url_setting({ "http://127.0.0.1:1" });
+    command.set_server_urls_setting({ { "http://127.0.0.1:1" } });
     command.set_height_option(42);
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BC_REQUIRE(!error.str().empty());

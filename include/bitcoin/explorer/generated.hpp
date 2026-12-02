@@ -233,6 +233,8 @@ namespace explorer {
     "Usage: {} {} {}"
 #define BX_PRINTER_VALUE_TEXT \
     "VALUE"
+#define BX_SERVER_NOT_CONFIGURED \
+    "no server is configured"
 #define BX_SERVER_QUERY_FAILED \
     "Server query failed: {}."
 #define BX_SERVER_SUBSCRIBE_FAILED \

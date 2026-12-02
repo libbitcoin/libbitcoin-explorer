@@ -72,7 +72,7 @@ BC_AUTO_TEST_CASE(client__get__served_invalid_json__false_error)
 
 BC_AUTO_TEST_CASE(client__get__unreachable__false_error)
 {
-    client instance{ { "http://127.0.0.1:65002" }, 0, 10 };
+    client instance{ { { "http://127.0.0.1:65002" } }, 0, 10 };
     json::value out{};
     std::string error{};
     BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
@@ -104,7 +104,7 @@ BC_AUTO_TEST_CASE(client__construct__command_argument_with_port__argument_server
     const http_server server{ network::http::status::ok, "42" };
     commands::fetch_height command;
     command.set_server_connect_timeout_seconds_setting(10);
-    command.set_server_url_setting({ "http://127.0.0.1:65002" });
+    command.set_server_urls_setting({ { "http://127.0.0.1:65002" } });
     client instance{ command, { server.url() } };
     json::value out{};
     std::string error{};
@@ -117,7 +117,7 @@ BC_AUTO_TEST_CASE(client__construct__command_argument_without_port__setting_serv
     const http_server server{ network::http::status::ok, "42" };
     commands::fetch_height command;
     command.set_server_connect_timeout_seconds_setting(10);
-    command.set_server_url_setting({ server.url() });
+    command.set_server_urls_setting({ { server.url() } });
     client instance{ command, {} };
     json::value out{};
     std::string error{};
@@ -215,7 +215,7 @@ BC_AUTO_TEST_CASE(client__get__secure_missing_anchors__false_error)
 {
     client::security secure{};
     secure.cert_auth = "client__get__secure_missing_anchors";
-    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    client instance{ { { "https://localhost:65002" } }, 0, 10, secure };
     json::value out{};
     std::string error{};
     BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
@@ -227,7 +227,7 @@ BC_AUTO_TEST_CASE(client__get__secure_missing_certificate__false_error)
     client::security secure{};
     secure.cert_path = "client__get__secure_missing_certificate.pem";
     secure.key_path = "client__get__secure_missing_certificate.key";
-    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    client instance{ { { "https://localhost:65002" } }, 0, 10, secure };
     json::value out{};
     std::string error{};
     BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
@@ -238,7 +238,7 @@ BC_AUTO_TEST_CASE(client__get__secure_key_without_certificate__false_error)
 {
     client::security secure{};
     secure.key_path = "client__get__secure_key_without_certificate.key";
-    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    client instance{ { { "https://localhost:65002" } }, 0, 10, secure };
     json::value out{};
     std::string error{};
     BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
@@ -249,10 +249,47 @@ BC_AUTO_TEST_CASE(client__subscribe__secure_missing_anchors__false_error)
 {
     client::security secure{};
     secure.cert_auth = "client__subscribe__secure_missing_anchors";
-    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    client instance{ { { "https://localhost:65002" } }, 0, 10, secure };
     std::stringstream error{};
     BC_REQUIRE(!instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));
     BC_REQUIRE(!error.str().empty());
+}
+
+BC_AUTO_TEST_CASE(client__get__second_url__true_expected)
+{
+    const http_server server{ network::http::status::ok, "42" };
+    client instance{ std::vector<system::config::url>{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(json::value_to<uint32_t>(out), 42u);
+}
+
+BC_AUTO_TEST_CASE(client__get__no_url__false_not_configured)
+{
+    client instance{ std::vector<system::config::url>{}, 0, 10 };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(error, BX_SERVER_NOT_CONFIGURED);
+}
+
+BC_AUTO_TEST_CASE(client__subscribe__second_url__true_expected)
+{
+    const http_server server{ http_server::websocket, { "42" }, true };
+    client instance{ std::vector<system::config::url>{ { "http://127.0.0.1:65002" }, { server.url() } }, 0, 10 };
+    std::stringstream error{};
+    uint32_t value{};
+    BC_REQUIRE(instance.subscribe(error, "top/subscribe", 10, [&](const json::value& message) NOEXCEPT { value = json::value_to<uint32_t>(message); return true; }));
+    BC_REQUIRE_EQUAL(value, 42u);
+}
+
+BC_AUTO_TEST_CASE(client__subscribe__no_url__false_not_configured)
+{
+    client instance{ std::vector<system::config::url>{}, 0, 10 };
+    std::stringstream error{};
+    BC_REQUIRE(!instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));
+    BC_REQUIRE_EQUAL(error.str(), "Server subscription failed: " BX_SERVER_NOT_CONFIGURED ".\n");
 }
 
 BC_AUTO_TEST_SUITE_END()
