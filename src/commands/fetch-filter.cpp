@@ -22,7 +22,7 @@
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
-#include <bitcoin/explorer/utility.hpp>
+#include <bitcoin/explorer/json.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -46,8 +46,7 @@ console_result fetch_filter::invoke(std::ostream& output,
     if (!server.fetch(response, error, path))
         return console_result::failure;
 
-    write_stream(output, response);
-    return console_result::okay;
+    return write_value(output, response);
 }
 
 } //namespace commands

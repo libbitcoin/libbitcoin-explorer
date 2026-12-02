@@ -47,7 +47,7 @@ BC_AUTO_TEST_CASE(fetch_filter__invoke__served__okay_output)
     command.set_server_url_argument({ server.url() });
     command.set_height_option(42);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("\"baadf00d\"\n");
+    BX_REQUIRE_OUTPUT("baadf00d\n");
 }
 
 BC_AUTO_TEST_CASE(fetch_filter__invoke__served_not_found__failure_error)
