@@ -192,6 +192,11 @@ BC_AUTO_TEST_CASE(generated__find__ec_to_public__returns_object)
     BC_REQUIRE(find("ec-to-public") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__ec_to_taproot__returns_object)
+{
+    BC_REQUIRE(find("ec-to-taproot") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__ec_to_wif__returns_object)
 {
     BC_REQUIRE(find("ec-to-wif") != nullptr);
@@ -815,6 +820,16 @@ BC_AUTO_TEST_CASE(generated__find__subscribe_top__returns_object)
 BC_AUTO_TEST_CASE(generated__find__subscribe_tx__returns_object)
 {
     BC_REQUIRE(find("subscribe-tx") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__taproot_control__returns_object)
+{
+    BC_REQUIRE(find("taproot-control") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__taproot_root__returns_object)
+{
+    BC_REQUIRE(find("taproot-root") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__tls_cert__returns_object)

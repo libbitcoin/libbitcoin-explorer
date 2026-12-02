@@ -192,6 +192,11 @@ BC_AUTO_TEST_CASE(generated__symbol__ec_to_public__returns_expected_value)
     BC_REQUIRE_EQUAL(ec_to_public::symbol(), "ec-to-public");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__ec_to_taproot__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(ec_to_taproot::symbol(), "ec-to-taproot");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__ec_to_wif__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(ec_to_wif::symbol(), "ec-to-wif");
@@ -815,6 +820,16 @@ BC_AUTO_TEST_CASE(generated__symbol__subscribe_top__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__subscribe_tx__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(subscribe_tx::symbol(), "subscribe-tx");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__taproot_control__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(taproot_control::symbol(), "taproot-control");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__taproot_root__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(taproot_root::symbol(), "taproot-root");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__tls_cert__returns_expected_value)

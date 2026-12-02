@@ -95,6 +95,7 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/ec-to-address.cpp \
     ${srcdir}/../../src/commands/ec-to-ek.cpp \
     ${srcdir}/../../src/commands/ec-to-public.cpp \
+    ${srcdir}/../../src/commands/ec-to-taproot.cpp \
     ${srcdir}/../../src/commands/ec-to-wif.cpp \
     ${srcdir}/../../src/commands/ec-to-witness.cpp \
     ${srcdir}/../../src/commands/ek-address.cpp \
@@ -176,6 +177,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/subscribe-template.cpp \
     ${srcdir}/../../src/commands/subscribe-top.cpp \
     ${srcdir}/../../src/commands/subscribe-tx.cpp \
+    ${srcdir}/../../src/commands/taproot-control.cpp \
+    ${srcdir}/../../src/commands/taproot-root.cpp \
     ${srcdir}/../../src/commands/tls-cert.cpp \
     ${srcdir}/../../src/commands/tls-new.cpp \
     ${srcdir}/../../src/commands/token-new.cpp \
@@ -283,6 +286,7 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-ek.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-taproot.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-wif.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-to-witness.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ek-address.hpp \
@@ -408,6 +412,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-template.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-top.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/subscribe-tx.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/taproot-control.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/taproot-root.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-cert.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/tls-new.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/token-new.hpp \
@@ -524,6 +530,7 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/ec-to-address.cpp \
     ${srcdir}/../../test/commands/ec-to-ek.cpp \
     ${srcdir}/../../test/commands/ec-to-public.cpp \
+    ${srcdir}/../../test/commands/ec-to-taproot.cpp \
     ${srcdir}/../../test/commands/ec-to-wif.cpp \
     ${srcdir}/../../test/commands/ec-to-witness.cpp \
     ${srcdir}/../../test/commands/ek-address.cpp \
@@ -606,6 +613,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/subscribe-template.cpp \
     ${srcdir}/../../test/commands/subscribe-top.cpp \
     ${srcdir}/../../test/commands/subscribe-tx.cpp \
+    ${srcdir}/../../test/commands/taproot-control.cpp \
+    ${srcdir}/../../test/commands/taproot-root.cpp \
     ${srcdir}/../../test/commands/tls-cert.cpp \
     ${srcdir}/../../test/commands/tls-new.cpp \
     ${srcdir}/../../test/commands/token-new.cpp \

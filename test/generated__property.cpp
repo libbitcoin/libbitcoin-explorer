@@ -399,6 +399,23 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_public__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_uncompressed_option()), serial(uncompressed_option));
 }
 
+BC_AUTO_TEST_CASE(generated__property__ec_to_taproot__round_trips)
+{
+    ec_to_taproot command;
+
+    const std::string prefix_argument{ "string" };
+    command.set_prefix_argument(prefix_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
+
+    const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_ec_public_key_argument(ec_public_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
+
+    const system::config::base16 root_option{ "baadf00d" };
+    command.set_root_option(root_option);
+    BC_REQUIRE_EQUAL(serial(command.get_root_option()), serial(root_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__ec_to_wif__round_trips)
 {
     ec_to_wif command;
@@ -1619,6 +1636,22 @@ BC_AUTO_TEST_CASE(generated__property__input_sign__round_trips)
     const uint64_t value_option{ 42 };
     command.set_value_option(value_option);
     BC_REQUIRE_EQUAL(serial(command.get_value_option()), serial(value_option));
+
+    const bool taproot_option{ true };
+    command.set_taproot_option(taproot_option);
+    BC_REQUIRE_EQUAL(serial(command.get_taproot_option()), serial(taproot_option));
+
+    const std::vector<system::config::output> prevouts_option{ { "[baadf00d]:42" } };
+    command.set_prevouts_option(prevouts_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prevouts_option()), serial(prevouts_option));
+
+    const system::config::base16 root_option{ "baadf00d" };
+    command.set_root_option(root_option);
+    BC_REQUIRE_EQUAL(serial(command.get_root_option()), serial(root_option));
+
+    const system::config::base16 auxiliary_option{ "baadf00d" };
+    command.set_auxiliary_option(auxiliary_option);
+    BC_REQUIRE_EQUAL(serial(command.get_auxiliary_option()), serial(auxiliary_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__input_validate__round_trips)
@@ -2088,6 +2121,44 @@ BC_AUTO_TEST_CASE(generated__property__subscribe_tx__round_trips)
     const uint32_t duration_option{ 42 };
     command.set_duration_option(duration_option);
     BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__taproot_control__round_trips)
+{
+    taproot_control command;
+
+    const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_ec_public_key_argument(ec_public_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
+
+    const system::config::script script_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_script_argument(script_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_script_argument()), serial(script_argument));
+
+    const std::vector<system::config::base16> paths_option{ { "baadf00d" } };
+    command.set_paths_option(paths_option);
+    BC_REQUIRE_EQUAL(serial(command.get_paths_option()), serial(paths_option));
+
+    const explorer::config::byte version_option{ 42 };
+    command.set_version_option(version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__taproot_root__round_trips)
+{
+    taproot_root command;
+
+    const system::config::script script_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_script_argument(script_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_script_argument()), serial(script_argument));
+
+    const std::vector<system::config::base16> paths_option{ { "baadf00d" } };
+    command.set_paths_option(paths_option);
+    BC_REQUIRE_EQUAL(serial(command.get_paths_option()), serial(paths_option));
+
+    const explorer::config::byte version_option{ 42 };
+    command.set_version_option(version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)

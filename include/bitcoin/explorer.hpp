@@ -58,6 +58,7 @@
 #include <bitcoin/explorer/commands/ec-to-address.hpp>
 #include <bitcoin/explorer/commands/ec-to-ek.hpp>
 #include <bitcoin/explorer/commands/ec-to-public.hpp>
+#include <bitcoin/explorer/commands/ec-to-taproot.hpp>
 #include <bitcoin/explorer/commands/ec-to-wif.hpp>
 #include <bitcoin/explorer/commands/ec-to-witness.hpp>
 #include <bitcoin/explorer/commands/ek-address.hpp>
@@ -183,6 +184,8 @@
 #include <bitcoin/explorer/commands/subscribe-template.hpp>
 #include <bitcoin/explorer/commands/subscribe-top.hpp>
 #include <bitcoin/explorer/commands/subscribe-tx.hpp>
+#include <bitcoin/explorer/commands/taproot-control.hpp>
+#include <bitcoin/explorer/commands/taproot-root.hpp>
 #include <bitcoin/explorer/commands/tls-cert.hpp>
 #include <bitcoin/explorer/commands/tls-new.hpp>
 #include <bitcoin/explorer/commands/token-new.hpp>

@@ -147,6 +147,7 @@
     <ClCompile Include="..\..\..\..\src\commands\ec-to-address.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-to-ek.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-to-public.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\ec-to-taproot.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-to-wif.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-to-witness.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ek-address.cpp" />
@@ -228,6 +229,8 @@
     <ClCompile Include="..\..\..\..\src\commands\subscribe-template.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\subscribe-top.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\subscribe-tx.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\taproot-control.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\taproot-root.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\tls-cert.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\tls-new.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\token-new.cpp" />
@@ -303,6 +306,7 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-address.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-ek.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-public.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-taproot.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-wif.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-to-witness.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ek-address.hpp" />
@@ -428,6 +432,8 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-template.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-top.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\subscribe-tx.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\taproot-control.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\taproot-root.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\tls-cert.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\tls-new.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\token-new.hpp" />

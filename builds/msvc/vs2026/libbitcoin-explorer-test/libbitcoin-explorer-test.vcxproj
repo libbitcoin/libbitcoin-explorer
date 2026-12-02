@@ -128,6 +128,7 @@
     <ClCompile Include="..\..\..\..\test\commands\ec-to-address.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-to-ek.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-to-public.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\ec-to-taproot.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-to-wif.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-to-witness.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ek-address.cpp" />
@@ -210,6 +211,8 @@
     <ClCompile Include="..\..\..\..\test\commands\subscribe-template.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\subscribe-top.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\subscribe-tx.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\taproot-control.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\taproot-root.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\tls-cert.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\tls-new.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\token-new.cpp" />

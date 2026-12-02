@@ -64,6 +64,7 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<ec_to_address>());
     func(make_shared<ec_to_ek>());
     func(make_shared<ec_to_public>());
+    func(make_shared<ec_to_taproot>());
     func(make_shared<ec_to_wif>());
     func(make_shared<ec_to_witness>());
     func(make_shared<ek_address>());
@@ -189,6 +190,8 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<subscribe_template>());
     func(make_shared<subscribe_top>());
     func(make_shared<subscribe_tx>());
+    func(make_shared<taproot_control>());
+    func(make_shared<taproot_root>());
     func(make_shared<tls_cert>());
     func(make_shared<tls_new>());
     func(make_shared<token_new>());
@@ -276,6 +279,8 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<ec_to_ek>();
     if (symbol == ec_to_public::symbol())
         return make_shared<ec_to_public>();
+    if (symbol == ec_to_taproot::symbol())
+        return make_shared<ec_to_taproot>();
     if (symbol == ec_to_wif::symbol())
         return make_shared<ec_to_wif>();
     if (symbol == ec_to_witness::symbol())
@@ -526,6 +531,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<subscribe_top>();
     if (symbol == subscribe_tx::symbol())
         return make_shared<subscribe_tx>();
+    if (symbol == taproot_control::symbol())
+        return make_shared<taproot_control>();
+    if (symbol == taproot_root::symbol())
+        return make_shared<taproot_root>();
     if (symbol == tls_cert::symbol())
         return make_shared<tls_cert>();
     if (symbol == tls_new::symbol())

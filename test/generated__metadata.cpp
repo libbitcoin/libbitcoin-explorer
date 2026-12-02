@@ -292,6 +292,14 @@ BC_AUTO_TEST_CASE(generated__metadata__ec_to_public__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__ec_to_taproot__returns_expected_values)
+{
+    ec_to_taproot command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__ec_to_wif__returns_expected_values)
 {
     ec_to_wif command;
@@ -1288,6 +1296,22 @@ BC_AUTO_TEST_CASE(generated__metadata__subscribe_tx__returns_expected_values)
 {
     subscribe_tx command;
     BC_REQUIRE_EQUAL(command.category(), "ONLINE");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__taproot_control__returns_expected_values)
+{
+    taproot_control command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__taproot_root__returns_expected_values)
+{
+    taproot_root command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }

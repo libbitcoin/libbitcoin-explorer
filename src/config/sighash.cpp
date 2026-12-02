@@ -25,6 +25,7 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
+constexpr auto sighash_default = "default";
 constexpr auto sighash_all = "all";
 constexpr auto sighash_none = "none";
 constexpr auto sighash_single = "single";
@@ -54,7 +55,9 @@ std::istream& operator>>(std::istream& input, sighash& argument)
     std::string text;
     input >> text;
 
-    if (text == sighash_all)
+    if (text == sighash_default)
+        argument.value_ = sighash::type::hash_default;
+    else if (text == sighash_all)
         argument.value_ = sighash::type::hash_all;
     else if (text == sighash_none)
         argument.value_ = sighash::type::hash_none;
@@ -72,6 +75,9 @@ std::ostream& operator<<(std::ostream& output, const sighash& argument)
 
     switch (argument.value_)
     {
+        case sighash::type::hash_default:
+            text = sighash_default;
+            break;
         case sighash::type::hash_all:
             text = sighash_all;
             break;

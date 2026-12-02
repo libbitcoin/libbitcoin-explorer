@@ -489,6 +489,20 @@ BC_AUTO_TEST_CASE(generated__help__ec_to_public__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__ec_to_taproot__okay_output)
+{
+    ec_to_taproot command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "ec-to-taproot", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__ec_to_wif__okay_output)
 {
     ec_to_wif command;
@@ -2231,6 +2245,34 @@ BC_AUTO_TEST_CASE(generated__help__subscribe_tx__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "subscribe-tx", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__taproot_control__okay_output)
+{
+    taproot_control command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "taproot-control", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__taproot_root__okay_output)
+{
+    taproot_root command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "taproot-root", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());

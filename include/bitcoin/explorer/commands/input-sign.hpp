@@ -36,6 +36,12 @@ namespace commands {
  */
 #define BX_INPUT_SIGN_INDEX_OUT_OF_RANGE \
     "The index does not refer to an existing input."
+#define BX_INPUT_SIGN_PREVOUTS \
+    "A taproot signature requires the previous output of each input."
+#define BX_INPUT_SIGN_INVALID_ROOT \
+    "The merkle root is not 32 bytes."
+#define BX_INPUT_SIGN_INVALID_AUXILIARY \
+    "The auxiliary randomness is not 32 bytes."
 #define BX_INPUT_SIGN_FAILED \
     "The signing operation failed."
 
@@ -155,12 +161,32 @@ public:
         (
             "sign_type,s",
             value<explorer::config::sighash>(&option_.sign_type),
-            "A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', defaults to 'all'."
+            "A token that indicates how the transaction should be hashed for signing. Options are 'default' (taproot only), 'all', 'none', and 'single', defaults to 'all'."
         )
         (
             "value,v",
             value<uint64_t>(&option_.value),
             "The satoshi value of the previous output, which a version 0 witness endorsement commits to, defaults to 0."
+        )
+        (
+            "taproot,t",
+            value<bool>(&option_.taproot)->zero_tokens(),
+            "Sign a taproot input (BIP341) with a Schnorr signature. The CONTRACT is then the tapscript leaf of a script path spend, or empty for a key path spend with the internal key."
+        )
+        (
+            "prevout,p",
+            value<std::vector<system::config::output>>(&option_.prevouts),
+            "The previous output of each input, in input order, encoded as SCRIPT:SATOSHI, which a taproot signature commits to."
+        )
+        (
+            "root,r",
+            value<system::config::base16>(&option_.root),
+            "The script tree merkle root committed by a taproot key path output, if any."
+        )
+        (
+            "auxiliary,x",
+            value<system::config::base16>(&option_.auxiliary),
+            "The 32 bytes of auxiliary randomness of a taproot signature, defaults to zero."
         )
         (
             "EC_PRIVATE_KEY",
@@ -336,6 +362,74 @@ public:
         option_.value = value;
     }
 
+    /**
+     * Get the value of the taproot option.
+     */
+    virtual bool& get_taproot_option()
+    {
+        return option_.taproot;
+    }
+
+    /**
+     * Set the value of the taproot option.
+     */
+    virtual void set_taproot_option(
+        const bool& value)
+    {
+        option_.taproot = value;
+    }
+
+    /**
+     * Get the value of the prevout options.
+     */
+    virtual std::vector<system::config::output>& get_prevouts_option()
+    {
+        return option_.prevouts;
+    }
+
+    /**
+     * Set the value of the prevout options.
+     */
+    virtual void set_prevouts_option(
+        const std::vector<system::config::output>& value)
+    {
+        option_.prevouts = value;
+    }
+
+    /**
+     * Get the value of the root option.
+     */
+    virtual system::config::base16& get_root_option()
+    {
+        return option_.root;
+    }
+
+    /**
+     * Set the value of the root option.
+     */
+    virtual void set_root_option(
+        const system::config::base16& value)
+    {
+        option_.root = value;
+    }
+
+    /**
+     * Get the value of the auxiliary option.
+     */
+    virtual system::config::base16& get_auxiliary_option()
+    {
+        return option_.auxiliary;
+    }
+
+    /**
+     * Set the value of the auxiliary option.
+     */
+    virtual void set_auxiliary_option(
+        const system::config::base16& value)
+    {
+        option_.auxiliary = value;
+    }
+
 private:
 
     /**
@@ -369,7 +463,11 @@ private:
             index(),
             segwit(),
             sign_type(),
-            value()
+            value(),
+            taproot(),
+            prevouts(),
+            root(),
+            auxiliary()
         {
         }
 
@@ -378,6 +476,10 @@ private:
         bool segwit;
         explorer::config::sighash sign_type;
         uint64_t value;
+        bool taproot;
+        std::vector<system::config::output> prevouts;
+        system::config::base16 root;
+        system::config::base16 auxiliary;
     } option_;
 };
 

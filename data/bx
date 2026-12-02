@@ -40,6 +40,7 @@ _bx()
         ec-to-address
         ec-to-ek
         ec-to-public
+        ec-to-taproot
         ec-to-wif
         ec-to-witness
         ek-address
@@ -165,6 +166,8 @@ _bx()
         subscribe-template
         subscribe-top
         subscribe-tx
+        taproot-control
+        taproot-root
         tls-cert
         tls-new
         token-new
@@ -220,6 +223,9 @@ _bx()
             ;;
         ec-to-public)
             options="--uncompressed -u"
+            ;;
+        ec-to-taproot)
+            options="--root -r"
             ;;
         ec-to-wif)
             options="--uncompressed -u --version -v"
@@ -315,7 +321,7 @@ _bx()
             options="--index -i --witness -w"
             ;;
         input-sign)
-            options="--anyone -a --index -i --segwit -w --sign_type -s --value -v"
+            options="--anyone -a --index -i --segwit -w --sign_type -s --value -v --taproot -t --prevout -p --root -r --auxiliary -x"
             ;;
         input-validate)
             options="--index -i --segwit -w --value -v"
@@ -361,6 +367,12 @@ _bx()
             ;;
         subscribe-tx)
             options="--duration -d"
+            ;;
+        taproot-control)
+            options="--path -p --version -v"
+            ;;
+        taproot-root)
+            options="--path -p --version -v"
             ;;
         tls-cert)
             options="--name -n --host -o --ip -i --not_before -b --days -d"
