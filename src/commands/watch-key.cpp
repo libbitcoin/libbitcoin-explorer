@@ -20,7 +20,9 @@
 #include <bitcoin/explorer/commands/watch-key.hpp>
 
 #include <bitcoin/system.hpp>
+#include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/utility.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -28,10 +30,36 @@ namespace commands {
 
 using namespace bc::system;
 
-console_result watch_key::invoke(std::ostream&, std::ostream& error)
+console_result watch_key::invoke(std::ostream& output, std::ostream& error)
 {
-    error << BX_WATCH_KEY_NOT_IMPLEMENTED << std::endl;
-    return console_result::failure;
+    // Bound parameters.
+    const auto duration = get_duration_option();
+    const hash_digest& hash = get_hash_argument();
+    client server(*this, get_server_url_argument());
+
+    auto failed = false;
+    const auto notify = [&](const json::value& value)
+    {
+        const auto text = value.if_string();
+        if (is_null(text))
+            return true;
+
+        json::value response{};
+        if (!server.fetch(response, error, "tx/" + std::string(*text)))
+        {
+            failed = true;
+            return false;
+        }
+
+        write_stream(output, response);
+        return true;
+    };
+
+    const auto path = "address/" + encode_hash(hash) + "/subscribe";
+    if (!server.subscribe(error, path, duration, notify) || failed)
+        return console_result::failure;
+
+    return console_result::okay;
 }
 
 } //namespace commands

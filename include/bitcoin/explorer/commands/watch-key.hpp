@@ -32,14 +32,6 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
- */
-#define BX_WATCH_KEY_WAITING \
-    "Watching key: {}..."
-#define BX_WATCH_KEY_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
-
-/**
  * Class to implement the watch-key command.
  */
 class BCX_API watch_key
@@ -102,7 +94,8 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("hash", 1);
+            .add("hash", 1)
+            .add("server-url", 1);
     }
 
     /**
@@ -143,7 +136,12 @@ public:
         (
             "hash",
             value<system::config::hash256>(&argument_.hash),
-            "The Base16 payments search key. If not specified the address is read from STDIN."
+            "The Base16 payments search key. If not specified the key is read from STDIN."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -186,6 +184,23 @@ public:
     }
 
     /**
+     * Get the value of the server-url argument.
+     */
+    virtual system::config::url& get_server_url_argument()
+    {
+        return argument_.server_url;
+    }
+
+    /**
+     * Set the value of the server-url argument.
+     */
+    virtual void set_server_url_argument(
+        const system::config::url& value)
+    {
+        argument_.server_url = value;
+    }
+
+    /**
      * Get the value of the duration option.
      */
     virtual uint32_t& get_duration_option()
@@ -212,11 +227,13 @@ private:
     struct argument
     {
         argument()
-          : hash()
+          : hash(),
+            server_url()
         {
         }
 
         system::config::hash256 hash;
+        system::config::url server_url;
     } argument_;
 
     /**

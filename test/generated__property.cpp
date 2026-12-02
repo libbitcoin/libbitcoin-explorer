@@ -2309,6 +2309,10 @@ BC_AUTO_TEST_CASE(generated__property__watch_key__round_trips)
     command.set_hash_argument(hash_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
 
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
+
     const uint32_t duration_option{ 42 };
     command.set_duration_option(duration_option);
     BC_REQUIRE_EQUAL(serial(command.get_duration_option()), serial(duration_option));

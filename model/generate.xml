@@ -1088,11 +1088,10 @@
     <define name="BX_VERSION_HEADER" value="Version Information..." />
   </command>
 
-  <command symbol="watch-key" stub="true" formerly="monitor" output="transaction" category="ONLINE" network="true" description="Watch the network for transactions in which a payment key participates. Requires a Libbitcoin server connection.">
+  <command symbol="watch-key" formerly="monitor" output="transaction" category="ONLINE" network="true" description="Watch the network for transactions in which a payment key participates. Requires a Libbitcoin server connection.">
     <option name="duration" type="uint32_t" default="600" description="The duration of the watch in seconds, defaults to 600." />
-    <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the address is read from STDIN."/>
-    <define name="BX_WATCH_KEY_WAITING" value="Watching key: {}..." />
-    <define name="BX_WATCH_KEY_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+    <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the key is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
   </command>
 
   <command symbol="watch-tx" formerly="watchtx" output="transaction" category="ONLINE" network="true" description="Watch the network for a transaction by hash. Requires a Libbitcoin server connection.">
