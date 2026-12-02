@@ -127,7 +127,7 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "candidate,c",
+            "candidate,a",
             value<bool>(&option_.candidate)->zero_tokens(),
             "Get the candidate chain height, defaults to the confirmed chain."
         )

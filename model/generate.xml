@@ -368,7 +368,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="details" description="Get the block details instead of the block." />
   </command>
 
@@ -376,7 +376,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="details" description="Get the transaction details instead of the transaction hashes." />
   </command>
 
@@ -385,7 +385,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="witness" description="Include witness as applicable." />
   </command>
 
@@ -401,7 +401,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
@@ -409,7 +409,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
@@ -417,7 +417,7 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
     <option name="type" shortcut="f" type="uint8_t" default="0" description="The compact filter type, defaults to 0." />
   </command>
 
@@ -425,8 +425,8 @@
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <option name="hash" shortcut="s" type="hash256" description="The Base16 block hash."/>
     <option name="height" shortcut="t" type="uint32_t" description="The block height."/>
-    <option name="candidate" description="Use the candidate chain for the height, defaults to the confirmed chain." />
-    <option name="context" description="Get the header context instead of the header." />
+    <option name="candidate" shortcut="a" description="Use the candidate chain for the height, defaults to the confirmed chain." />
+    <option name="context" shortcut="x" description="Get the header context instead of the header." />
   </command>
 
   <command symbol="fetch-block-height" category="ONLINE" output="uint32_t" network="true" description="Get the block height from the specified hash. Requires a Libbitcoin server connection.">
@@ -437,13 +437,13 @@
 
   <command symbol="fetch-height" formerly="fetch-last-height" output="uint32_t" category="ONLINE" network="true" description="Get the last block height. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
-    <option name="candidate" description="Get the candidate chain height, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Get the candidate chain height, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.">
     <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the key is read from STDIN."/>
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
-    <option name="confirmed" description="Get only the confirmed history." />
+    <option name="confirmed" shortcut="o" description="Get only the confirmed history." />
     <option name="unconfirmed" description="Get only the unconfirmed history." />
     <define name="BX_FETCH_HISTORY_EXCLUSIVE" value="The confirmed and unconfirmed options are exclusive." />
   </command>
@@ -474,7 +474,7 @@
 
   <command symbol="fetch-top" category="ONLINE" output="top" network="true" description="Get the checkpoint and header of the top of the confirmed or candidate chain. Requires a Libbitcoin server connection.">
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
-    <option name="candidate" description="Get the top of the candidate chain, defaults to the confirmed chain." />
+    <option name="candidate" shortcut="a" description="Get the top of the candidate chain, defaults to the confirmed chain." />
   </command>
 
   <command symbol="fetch-tops" category="ONLINE" output="top_list" network="true" description="Get the checkpoints and headers of the tops of the confirmed and candidate chains. Requires a Libbitcoin server connection.">
@@ -485,7 +485,7 @@
   <command symbol="fetch-tx" formerly="fetch-transaction" output="transaction" category="ONLINE" network="true" description="Get a transaction by its hash. Requires a Libbitcoin server connection.">
     <option name="witness" description="Include witness as applicable." />
     <option name="details" description="Get the transaction details instead of the transaction." />
-    <option name="header" description="Get the transaction header instead of the transaction." />
+    <option name="header" shortcut="r" description="Get the transaction header instead of the transaction." />
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN." />
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <define name="BX_FETCH_TX_EXCLUSIVE" value="The details and header options are exclusive." />
@@ -987,9 +987,9 @@
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-256 private key, for use with a Libbitcoin server.">
     <option name="name" type="string" description="The subject common name of the certificate." />
-    <option name="host" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
+    <option name="host" shortcut="o" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
     <option name="ip" multiple="true" type="string" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
-    <option name="not_before" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
+    <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
     <option name="days" type="uint32_t" default="365" description="The length of the validity period in days, defaults to 365." />
     <argument name="PRIVATE_KEY" stdin="true" type="string" description="The PEM P-256 private key of the certificate. If not specified the key is read from STDIN." />
     <define name="BX_TLS_CERT_INVALID_KEY" value="The private key is not a valid PEM P-256 private key." />

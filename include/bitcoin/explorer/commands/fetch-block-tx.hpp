@@ -130,7 +130,7 @@ public:
             "The block height."
         )
         (
-            "candidate,c",
+            "candidate,a",
             value<bool>(&option_.candidate)->zero_tokens(),
             "Use the candidate chain for the height, defaults to the confirmed chain."
         )

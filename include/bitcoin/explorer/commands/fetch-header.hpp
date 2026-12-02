@@ -129,12 +129,12 @@ public:
             "The block height."
         )
         (
-            "candidate,c",
+            "candidate,a",
             value<bool>(&option_.candidate)->zero_tokens(),
             "Use the candidate chain for the height, defaults to the confirmed chain."
         )
         (
-            "context,c",
+            "context,x",
             value<bool>(&option_.context)->zero_tokens(),
             "Get the header context instead of the header."
         )

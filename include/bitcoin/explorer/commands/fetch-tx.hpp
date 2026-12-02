@@ -145,7 +145,7 @@ public:
             "Get the transaction details instead of the transaction."
         )
         (
-            "header,h",
+            "header,r",
             value<bool>(&option_.header)->zero_tokens(),
             "Get the transaction header instead of the transaction."
         )

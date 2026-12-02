@@ -252,31 +252,31 @@ _bx()
             options="--language -l"
             ;;
         fetch-block)
-            options="--hash -s --height -t --candidate -c --details -d"
+            options="--hash -s --height -t --candidate -a --details -d"
             ;;
         fetch-block-hashes)
-            options="--hash -s --height -t --candidate -c --details -d"
+            options="--hash -s --height -t --candidate -a --details -d"
             ;;
         fetch-block-tx)
-            options="--hash -s --height -t --candidate -c --witness -w"
+            options="--hash -s --height -t --candidate -a --witness -w"
             ;;
         fetch-filter)
-            options="--hash -s --height -t --candidate -c --type -f"
+            options="--hash -s --height -t --candidate -a --type -f"
             ;;
         fetch-filter-hash)
-            options="--hash -s --height -t --candidate -c --type -f"
+            options="--hash -s --height -t --candidate -a --type -f"
             ;;
         fetch-filter-header)
-            options="--hash -s --height -t --candidate -c --type -f"
+            options="--hash -s --height -t --candidate -a --type -f"
             ;;
         fetch-header)
-            options="--hash -s --height -t --candidate -c --context -c"
+            options="--hash -s --height -t --candidate -a --context -x"
             ;;
         fetch-height)
-            options="--candidate -c"
+            options="--candidate -a"
             ;;
         fetch-history)
-            options="--confirmed -c --unconfirmed -u"
+            options="--confirmed -o --unconfirmed -u"
             ;;
         fetch-pool)
             options="--details -d"
@@ -285,13 +285,13 @@ _bx()
             options="--txs -t --details -d"
             ;;
         fetch-top)
-            options="--candidate -c"
+            options="--candidate -a"
             ;;
         fetch-tops)
             options="--branches -b"
             ;;
         fetch-tx)
-            options="--witness -w --details -d --header -h"
+            options="--witness -w --details -d --header -r"
             ;;
         fetch-utxo)
             options="--algorithm -a"
@@ -363,7 +363,7 @@ _bx()
             options="--duration -d"
             ;;
         tls-cert)
-            options="--name -n --host -h --ip -i --not_before -n --days -d"
+            options="--name -n --host -o --ip -i --not_before -b --days -d"
             ;;
         token-new)
             options="--lot -l --sequence -s"

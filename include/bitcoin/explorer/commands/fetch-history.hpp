@@ -127,7 +127,7 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "confirmed,c",
+            "confirmed,o",
             value<bool>(&option_.confirmed)->zero_tokens(),
             "Get only the confirmed history."
         )
