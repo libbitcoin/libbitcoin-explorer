@@ -19,6 +19,18 @@ config_option = "config"
 config_description = get_resource("BX_CONFIG_DESCRIPTION")
 help_description = get_resource("BX_HELP_DESCRIPTION")
 
+# Option short names are unique within a command, including config and help.
+for command
+    shortcuts = ",c,h,"
+    for option
+        short_name = option.shortcut ? first_char(option.name)
+        if regexp.match(",$(short_name),", shortcuts)
+            abort "Duplicate option shortcut '$(short_name)' in '$(command.symbol)'."
+        endif
+        shortcuts += "$(short_name),"
+    endfor
+endfor
+
 # Templates retain their natural extensions to enable editor association, and
 # are therefore prefixed with 'gsl' for sorting and template identification.
 
