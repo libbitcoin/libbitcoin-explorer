@@ -668,9 +668,10 @@ bool client::subscribe(std::ostream& error, const std::string& path,
 
         system::code parse{};
         const auto value = system::json::parse(text, parse);
+        // A message that is not json reports a failure (such as forbidden).
         if (parse)
         {
-            error << std::format(BX_SERVER_SUBSCRIBE_FAILED, parse.message())
+            error << std::format(BX_SERVER_SUBSCRIBE_FAILED, text)
                 << std::endl;
             return false;
         }
