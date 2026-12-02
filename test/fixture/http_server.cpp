@@ -89,6 +89,24 @@ std::string http_server::authorization() const NOEXCEPT
     return authorization_;
 }
 
+std::string http_server::method() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return method_;
+}
+
+std::string http_server::content_type() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return content_type_;
+}
+
+std::string http_server::body() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return request_body_;
+}
+
 void http_server::accept() NOEXCEPT
 {
     acceptor_.async_accept(peer_, [this](const code& ec) NOEXCEPT
@@ -175,6 +193,11 @@ void http_server::handle_accept(const code& ec) NOEXCEPT
         target_.assign(target.data(), target.size());
         const auto field = request[http::field::authorization];
         authorization_.assign(field.data(), field.size());
+        const auto method = request.method_string();
+        method_.assign(method.data(), method.size());
+        const auto type = request[http::field::content_type];
+        content_type_.assign(type.data(), type.size());
+        request_body_ = request.body();
     }
 
     if (!result)

@@ -61,6 +61,15 @@ public:
     /// The authorization field of the most recent request.
     std::string authorization() const NOEXCEPT;
 
+    /// The method of the most recent request.
+    std::string method() const NOEXCEPT;
+
+    /// The content type field of the most recent request.
+    std::string content_type() const NOEXCEPT;
+
+    /// The body of the most recent request.
+    std::string body() const NOEXCEPT;
+
 private:
     void accept() NOEXCEPT;
     void handle_accept(const bc::network::code& ec) NOEXCEPT;
@@ -80,6 +89,9 @@ private:
     mutable std::mutex mutex_{};
     std::string target_{};
     std::string authorization_{};
+    std::string method_{};
+    std::string content_type_{};
+    std::string request_body_{};
 };
 
 #endif

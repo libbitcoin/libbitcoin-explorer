@@ -34,10 +34,8 @@ namespace commands {
 /**
  * Various localizable strings.
  */
-#define BX_SEND_TX_OUTPUT \
-    "Sent transaction."
-#define BX_SEND_TX_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
+#define BX_SEND_TX_REJECTED \
+    "The transaction was rejected: {}."
 
 /**
  * Class to implement the send-tx command.
@@ -102,7 +100,8 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("TRANSACTION", 1);
+            .add("TRANSACTION", 1)
+            .add("server-url", 1);
     }
 
     /**
@@ -139,6 +138,11 @@ public:
             "TRANSACTION",
             value<system::config::transaction>(&argument_.transaction),
             "The Base16 transaction to send. If not specified the transaction is read from STDIN."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -180,6 +184,23 @@ public:
         argument_.transaction = value;
     }
 
+    /**
+     * Get the value of the server-url argument.
+     */
+    virtual system::config::url& get_server_url_argument()
+    {
+        return argument_.server_url;
+    }
+
+    /**
+     * Set the value of the server-url argument.
+     */
+    virtual void set_server_url_argument(
+        const system::config::url& value)
+    {
+        argument_.server_url = value;
+    }
+
 private:
 
     /**
@@ -190,11 +211,13 @@ private:
     struct argument
     {
         argument()
-          : transaction()
+          : transaction(),
+            server_url()
         {
         }
 
         system::config::transaction transaction;
+        system::config::url server_url;
     } argument_;
 
     /**

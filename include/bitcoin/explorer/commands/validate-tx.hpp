@@ -38,8 +38,6 @@ namespace commands {
     "The transaction is valid."
 #define BX_VALIDATE_TX_INVALID \
     "The transaction is invalid for the current state of the node: {}."
-#define BX_VALIDATE_TX_NOT_IMPLEMENTED \
-    "This command is not yet implemented."
 
 /**
  * Class to implement the validate-tx command.
@@ -104,7 +102,8 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("TRANSACTION", 1);
+            .add("TRANSACTION", 1)
+            .add("server-url", 1);
     }
 
     /**
@@ -141,6 +140,11 @@ public:
             "TRANSACTION",
             value<system::config::transaction>(&argument_.transaction),
             "The Base16 transaction. If not specified the transaction is read from STDIN."
+        )
+        (
+            "server-url",
+            value<system::config::url>(&argument_.server_url),
+            "The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."
         );
 
         return options;
@@ -182,6 +186,23 @@ public:
         argument_.transaction = value;
     }
 
+    /**
+     * Get the value of the server-url argument.
+     */
+    virtual system::config::url& get_server_url_argument()
+    {
+        return argument_.server_url;
+    }
+
+    /**
+     * Set the value of the server-url argument.
+     */
+    virtual void set_server_url_argument(
+        const system::config::url& value)
+    {
+        argument_.server_url = value;
+    }
+
 private:
 
     /**
@@ -192,11 +213,13 @@ private:
     struct argument
     {
         argument()
-          : transaction()
+          : transaction(),
+            server_url()
         {
         }
 
         system::config::transaction transaction;
+        system::config::url server_url;
     } argument_;
 
     /**

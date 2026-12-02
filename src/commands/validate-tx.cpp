@@ -19,8 +19,12 @@
 
 #include <bitcoin/explorer/commands/validate-tx.hpp>
 
+#include <format>
 #include <bitcoin/system.hpp>
+#include <bitcoin/explorer/client.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/generated.hpp>
+#include <bitcoin/explorer/json.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -28,10 +32,34 @@ namespace commands {
 
 using namespace bc::system;
 
-console_result validate_tx::invoke(std::ostream&, std::ostream& error)
+console_result validate_tx::invoke(std::ostream& output, std::ostream& error)
 {
-    error << BX_VALIDATE_TX_NOT_IMPLEMENTED << std::endl;
-    return console_result::failure;
+    // Bound parameters.
+    const chain::transaction& tx = get_transaction_argument();
+    client server(*this, get_server_url_argument());
+
+    json::value response{};
+    std::string message{};
+    auto rejected = false;
+    if (!server.post(response, message, rejected, "tx/test",
+        encode_base16(tx.to_data(true))))
+    {
+        if (rejected)
+        {
+            error << std::format(BX_VALIDATE_TX_INVALID, message)
+                << std::endl;
+        }
+        else
+        {
+            error << std::format(BX_SERVER_QUERY_FAILED, message)
+                << std::endl;
+        }
+
+        return console_result::failure;
+    }
+
+    output << BX_VALIDATE_TX_VALID << std::endl;
+    return console_result::okay;
 }
 
 } //namespace commands

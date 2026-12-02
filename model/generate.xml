@@ -913,10 +913,10 @@
     <define name="BX_SCRIPT_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
   
-  <command symbol="send-tx" stub="true" formerly="sendtx-obelisk" output="string" category="ONLINE" network="true" description="Broadcast a transaction to the Bitcoin network via a Libbitcoin server.">
+  <command symbol="send-tx" formerly="sendtx-obelisk" output="string" category="ONLINE" network="true" description="Broadcast a transaction to the Bitcoin network via a Libbitcoin server.">
     <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction to send. If not specified the transaction is read from STDIN."/>
-    <define name="BX_SEND_TX_OUTPUT" value="Sent transaction." />
-    <define name="BX_SEND_TX_NOT_IMPLEMENTED" value="This command is not yet implemented." />
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
+    <define name="BX_SEND_TX_REJECTED" value="The transaction was rejected: {}." />
   </command>
 
   <!-- Out of order. -->
@@ -1077,11 +1077,11 @@
     <argument name="ADDRESS" type="address" description="The payment address for the address part." />
   </command>
 
-  <command symbol="validate-tx" stub="true" formerly="validtx" output="string" category="ONLINE" network="true" description="Determine if a transaction is valid for submission to the blockchain. Requires a Libbitcoin server connection.">
+  <command symbol="validate-tx" formerly="validtx" output="string" category="ONLINE" network="true" description="Determine if a transaction is valid for submission to the blockchain. Requires a Libbitcoin server connection.">
     <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction. If not specified the transaction is read from STDIN."/>
+    <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <define name="BX_VALIDATE_TX_VALID" value="The transaction is valid." />
     <define name="BX_VALIDATE_TX_INVALID" value="The transaction is invalid for the current state of the node: {}." />
-    <define name="BX_VALIDATE_TX_NOT_IMPLEMENTED" value="This command is not yet implemented." />
   </command>
 
   <command symbol="version" output="string" category="META" description="Display version information.">
