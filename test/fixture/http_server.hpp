@@ -58,6 +58,9 @@ public:
     /// The target of the most recent request.
     std::string target() const NOEXCEPT;
 
+    /// The authorization field of the most recent request.
+    std::string authorization() const NOEXCEPT;
+
 private:
     void accept() NOEXCEPT;
     void handle_accept(const bc::network::code& ec) NOEXCEPT;
@@ -76,6 +79,7 @@ private:
     bc::network::io::socket peer_;
     mutable std::mutex mutex_{};
     std::string target_{};
+    std::string authorization_{};
 };
 
 #endif

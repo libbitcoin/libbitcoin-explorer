@@ -83,6 +83,12 @@ std::string http_server::target() const NOEXCEPT
     return target_;
 }
 
+std::string http_server::authorization() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return authorization_;
+}
+
 void http_server::accept() NOEXCEPT
 {
     acceptor_.async_accept(peer_, [this](const code& ec) NOEXCEPT
@@ -167,6 +173,8 @@ void http_server::handle_accept(const code& ec) NOEXCEPT
         const std::lock_guard lock{ mutex_ };
         const auto target = request.target();
         target_.assign(target.data(), target.size());
+        const auto field = request[http::field::authorization];
+        authorization_.assign(field.data(), field.size());
     }
 
     if (!result)

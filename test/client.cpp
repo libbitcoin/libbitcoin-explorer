@@ -166,4 +166,93 @@ BC_AUTO_TEST_CASE(client__block_path__hash_candidate__hash_path)
     BC_REQUIRE_EQUAL(block_path(one_hash, 42, true), "block/hash/" + encode_hash(one_hash));
 }
 
+BC_AUTO_TEST_CASE(client__get__no_credential__no_authorization)
+{
+    const http_server server{ network::http::status::ok, "42" };
+    client instance{ { server.url() }, 0, 10 };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE(server.authorization().empty());
+}
+
+BC_AUTO_TEST_CASE(client__get__credential__basic_authorization)
+{
+    const http_server server{ network::http::status::ok, "42" };
+    client::security secure{};
+    secure.credential = "alice:secret";
+    client instance{ { server.url() }, 0, 10, secure };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(server.authorization(), "Basic YWxpY2U6c2VjcmV0");
+}
+
+BC_AUTO_TEST_CASE(client__get__credential_methods__basic_authorization_without_methods)
+{
+    const http_server server{ network::http::status::ok, "42" };
+    client::security secure{};
+    secure.credential = "bob:pw:top_height,block";
+    client instance{ { server.url() }, 0, 10, secure };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(server.authorization(), "Basic Ym9iOnB3");
+}
+
+BC_AUTO_TEST_CASE(client__subscribe__credential__basic_authorization)
+{
+    const http_server server{ http_server::websocket, { "42" }, true };
+    client::security secure{};
+    secure.credential = "alice:secret";
+    client instance{ { server.url() }, 0, 10, secure };
+    std::stringstream error{};
+    BC_REQUIRE(instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));
+    BC_REQUIRE_EQUAL(server.authorization(), "Basic YWxpY2U6c2VjcmV0");
+}
+
+BC_AUTO_TEST_CASE(client__get__secure_missing_anchors__false_error)
+{
+    client::security secure{};
+    secure.cert_auth = "client__get__secure_missing_anchors";
+    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(error, network::code{ network::error::tls_set_add_verify }.message());
+}
+
+BC_AUTO_TEST_CASE(client__get__secure_missing_certificate__false_error)
+{
+    client::security secure{};
+    secure.cert_path = "client__get__secure_missing_certificate.pem";
+    secure.key_path = "client__get__secure_missing_certificate.key";
+    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(error, network::code{ network::error::tls_use_certificate }.message());
+}
+
+BC_AUTO_TEST_CASE(client__get__secure_key_without_certificate__false_error)
+{
+    client::security secure{};
+    secure.key_path = "client__get__secure_key_without_certificate.key";
+    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    json::value out{};
+    std::string error{};
+    BC_REQUIRE(!instance.get(out, error, "top/confirmed/height"));
+    BC_REQUIRE_EQUAL(error, network::code{ network::error::tls_use_certificate }.message());
+}
+
+BC_AUTO_TEST_CASE(client__subscribe__secure_missing_anchors__false_error)
+{
+    client::security secure{};
+    secure.cert_auth = "client__subscribe__secure_missing_anchors";
+    client instance{ { "https://localhost:65002" }, 0, 10, secure };
+    std::stringstream error{};
+    BC_REQUIRE(!instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));
+    BC_REQUIRE(!error.str().empty());
+}
+
 BC_AUTO_TEST_SUITE_END()
