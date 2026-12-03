@@ -19,7 +19,7 @@ namespace io = network::io;
 namespace http = network::http;
 namespace tls = network::tls;
 namespace ws = network::ws;
-using request_t = http::message<true, http::empty_body>;
+using request_t = http::message<true, http::string_body>;
 
 constexpr auto user_agent = "libbitcoin-explorer";
 constexpr auto version_prefix = "/v1/";
@@ -152,19 +152,20 @@ static std::string to_authorization(const std::string& credential) NOEXCEPT
         system::to_chunk(username + ":" + password));
 }
 
-// One http GET, each step of which (resolve, connect, handshake, write, read)
-// is bounded by the timeout. The context runs on the calling thread.
+// One http request, each step of which (resolve, connect, handshake, write,
+// read) is bounded by the timeout. The context runs on the calling thread.
 class fetcher
   : public std::enable_shared_from_this<fetcher>
 {
 public:
     fetcher(io::context& service, const std::string& host, uint16_t port,
-        const std::string& target, const std::string& authorization,
-        const tls::context* context, std::chrono::seconds timeout) NOEXCEPT
+        http::verb verb, const std::string& target, const std::string& body,
+        const std::string& authorization, const tls::context* context,
+        std::chrono::seconds timeout) NOEXCEPT
       : resolver_(service), socket_(service), timer_(service), host_(host),
         port_(port), timeout_(timeout), context_(context)
     {
-        request_t request{ http::verb::get, target, http::version_1_1 };
+        request_t request{ verb, target, http::version_1_1 };
 
         request.set(http::field::host, host);
         request.set(http::field::user_agent, user_agent);
@@ -172,7 +173,14 @@ public:
         if (!authorization.empty())
             request.set(http::field::authorization, authorization);
 
-        http::serializer<true, http::empty_body> serializer{ request };
+        if (verb == http::verb::post)
+        {
+            request.set(http::field::content_type, "text/plain");
+            request.body() = body;
+            request.prepare_payload();
+        }
+
+        http::serializer<true, http::string_body> serializer{ request };
         while (!serializer.is_done() && !ec_)
             for (const auto& buffer: serializer.next(ec_))
                 request_.append(system::pointer_cast<const char>(
@@ -498,11 +506,14 @@ private:
     bool timed_out_{};
 };
 
-// Returns false and populates error on any failure.
-static bool request(std::string& out, std::string& error,
+// Returns false and populates error on any failure, setting rejected when the
+// server rejects a post, with error the reason it gives.
+static bool request(std::string& out, std::string& error, bool& rejected,
     const system::config::url& url, uint16_t timeout_seconds,
-    const client::security& secure, const std::string& target) NOEXCEPT
+    const client::security& secure, http::verb verb,
+    const std::string& target, const std::string& body) NOEXCEPT
 {
+    rejected = false;
     tls::context context{};
     const auto secured = is_secure(url);
     if (secured)
@@ -516,7 +527,7 @@ static bool request(std::string& out, std::string& error,
 
     io::context service{};
     const auto instance = std::make_shared<fetcher>(service, url.host(),
-        url.port(), target, to_authorization(secure.credential),
+        url.port(), verb, target, body, to_authorization(secure.credential),
         secured ? &context : nullptr, std::chrono::seconds(timeout_seconds));
 
     instance->start();
@@ -529,6 +540,14 @@ static bool request(std::string& out, std::string& error,
     }
 
     const auto& response = instance->response();
+    if (verb == http::verb::post &&
+        response.result() == http::status::bad_request)
+    {
+        rejected = true;
+        error = response.body();
+        return false;
+    }
+
     if (response.result() != http::status::ok)
     {
         error = std::to_string(response.result_int()) + " " +
@@ -542,27 +561,30 @@ static bool request(std::string& out, std::string& error,
 
 BC_POP_WARNING()
 
-bool client::get(system::json::value& out, std::string& error,
-    const std::string& path, const std::string& query) NOEXCEPT
+// The json response of the first server that answers, each retried as
+// configured. A rejection is an answer, so is not retried.
+static bool exchange(system::json::value& out, std::string& error,
+    bool& rejected, const system::config::urls& urls, uint8_t retries,
+    uint16_t timeout_seconds, const client::security& secure, http::verb verb,
+    const std::string& target, const std::string& body) NOEXCEPT
 {
-    const auto target = version_prefix + path + json_format +
-        (query.empty() ? "" : "&" + query);
-
-    if (urls_.empty())
+    rejected = false;
+    if (urls.empty())
     {
         error = BX_SERVER_NOT_CONFIGURED;
         return false;
     }
 
-    std::string body{};
+    std::string response{};
     auto found = false;
-    for (const auto& url: urls_)
+    for (const auto& url: urls)
     {
-        for (uint8_t attempt{}; !found && attempt <= retries_; ++attempt)
-            found = request(body, error, url, timeout_seconds_, security_,
-                target);
+        for (uint8_t attempt{}; !found && !rejected && attempt <= retries;
+            ++attempt)
+            found = request(response, error, rejected, url, timeout_seconds,
+                secure, verb, target, body);
 
-        if (found)
+        if (found || rejected)
             break;
     }
 
@@ -570,7 +592,7 @@ bool client::get(system::json::value& out, std::string& error,
         return false;
 
     system::code ec{};
-    out = system::json::parse(body, ec);
+    out = system::json::parse(response, ec);
     if (ec)
     {
         error = ec.message();
@@ -578,6 +600,25 @@ bool client::get(system::json::value& out, std::string& error,
     }
 
     return true;
+}
+
+bool client::get(system::json::value& out, std::string& error,
+    const std::string& path, const std::string& query) NOEXCEPT
+{
+    const auto target = version_prefix + path + json_format +
+        (query.empty() ? "" : "&" + query);
+
+    bool rejected{};
+    return exchange(out, error, rejected, urls_, retries_, timeout_seconds_,
+        security_, http::verb::get, target, {});
+}
+
+bool client::post(system::json::value& out, std::string& error,
+    bool& rejected, const std::string& path, const std::string& body) NOEXCEPT
+{
+    const auto target = version_prefix + path + json_format;
+    return exchange(out, error, rejected, urls_, retries_, timeout_seconds_,
+        security_, http::verb::post, target, body);
 }
 
 bool client::fetch(system::json::value& out, std::ostream& error,

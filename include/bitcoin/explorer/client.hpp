@@ -73,6 +73,13 @@ public:
     bool fetch(system::json::value& out, std::ostream& error,
         const std::string& path, const std::string& query="") NOEXCEPT;
 
+    /// Post the text body to a native interface path, such as "tx", for the
+    /// json response of the first server that answers (retried as for get).
+    /// Returns false and sets error on failure, and sets rejected when the
+    /// server rejects the body, with error the reason it gives.
+    bool post(system::json::value& out, std::string& error, bool& rejected,
+        const std::string& path, const std::string& body) NOEXCEPT;
+
     /// Subscribe to a native interface path, such as "block/subscribe", on
     /// the first server that accepts it, passing each json notification to
     /// the handler until it returns false or the duration elapses, writing

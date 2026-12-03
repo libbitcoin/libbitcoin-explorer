@@ -1944,6 +1944,10 @@ BC_AUTO_TEST_CASE(generated__property__send_tx__round_trips)
     const system::config::transaction transaction_argument{ "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000" };
     command.set_transaction_argument(transaction_argument);
     BC_REQUIRE_EQUAL(serial(command.get_transaction_argument()), serial(transaction_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 }
 
 BC_AUTO_TEST_CASE(generated__property__sha160__round_trips)
@@ -2291,6 +2295,10 @@ BC_AUTO_TEST_CASE(generated__property__validate_tx__round_trips)
     const system::config::transaction transaction_argument{ "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000" };
     command.set_transaction_argument(transaction_argument);
     BC_REQUIRE_EQUAL(serial(command.get_transaction_argument()), serial(transaction_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 }
 
 BC_AUTO_TEST_CASE(generated__property__watch_key__round_trips)
@@ -2300,6 +2308,10 @@ BC_AUTO_TEST_CASE(generated__property__watch_key__round_trips)
     const system::config::hash256 hash_argument{ "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" };
     command.set_hash_argument(hash_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hash_argument()), serial(hash_argument));
+
+    const system::config::url server_url_argument{ "http://127.0.0.1:1" };
+    command.set_server_url_argument(server_url_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_server_url_argument()), serial(server_url_argument));
 
     const uint32_t duration_option{ 42 };
     command.set_duration_option(duration_option);

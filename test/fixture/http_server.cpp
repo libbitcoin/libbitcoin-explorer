@@ -68,6 +68,12 @@ http_server::~http_server() NOEXCEPT
 {
     acceptor_.close();
     peer_.close();
+    {
+        const std::lock_guard lock{ mutex_ };
+        for (const auto& socket: drained_)
+            socket->close();
+    }
+
     pool_.stop();
     pool_.join();
 }
@@ -87,6 +93,24 @@ std::string http_server::authorization() const NOEXCEPT
 {
     const std::lock_guard lock{ mutex_ };
     return authorization_;
+}
+
+std::string http_server::method() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return method_;
+}
+
+std::string http_server::content_type() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return content_type_;
+}
+
+std::string http_server::body() const NOEXCEPT
+{
+    const std::lock_guard lock{ mutex_ };
+    return request_body_;
 }
 
 void http_server::accept() NOEXCEPT
@@ -133,8 +157,6 @@ void http_server::respond(code& ec, unsigned version) NOEXCEPT
         write_all(peer_, part, ec);
 }
 
-// After the messages the peer's frames are drained until it closes, or
-// until its deadline closes the socket.
 void http_server::respond_websocket(code& ec,
     const http::request_header& request) NOEXCEPT
 {
@@ -149,10 +171,23 @@ void http_server::respond_websocket(code& ec,
 
     if (close_)
         write_frame(peer_, 0x88, std::string{ '\x03', '\xe8' }, ec);
+}
 
-    std::array<uint8_t, 64> scratch{};
-    while (!ec)
-        peer_.read_some(io::buffer(scratch), ec);
+// The peer's frames are drained until it closes, or until its deadline
+// closes the socket.
+void http_server::drain(const socket_ptr& socket) NOEXCEPT
+{
+    socket->async_read_some(io::buffer(scratch_),
+        [this, socket](const code& ec, size_t) NOEXCEPT
+        {
+            if (ec)
+            {
+                socket->close();
+                return;
+            }
+
+            drain(socket);
+        });
 }
 
 // The request and response are synchronous on the single pool thread, so
@@ -175,14 +210,33 @@ void http_server::handle_accept(const code& ec) NOEXCEPT
         target_.assign(target.data(), target.size());
         const auto field = request[http::field::authorization];
         authorization_.assign(field.data(), field.size());
+        const auto method = request.method_string();
+        method_.assign(method.data(), method.size());
+        const auto type = request[http::field::content_type];
+        content_type_.assign(type.data(), type.size());
+        request_body_ = request.body();
     }
 
-    if (!result)
+    if (!result && websocket_ && request.count(http::field::upgrade) > 0u)
     {
-        if (websocket_ && request.count(http::field::upgrade) > 0u)
-            respond_websocket(result, request.base());
-        else
-            respond(result, request.version());
+        respond_websocket(result, request.base());
+        if (!result)
+        {
+            const auto socket = std::make_shared<io::socket>(std::move(peer_));
+            {
+                const std::lock_guard lock{ mutex_ };
+                drained_.push_back(socket);
+            }
+
+            drain(socket);
+            peer_ = io::socket{ pool_.service().get_executor() };
+            accept();
+            return;
+        }
+    }
+    else if (!result)
+    {
+        respond(result, request.version());
     }
 
     peer_.close();

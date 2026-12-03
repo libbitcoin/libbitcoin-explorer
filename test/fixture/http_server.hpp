@@ -27,9 +27,11 @@
 #define BX_TEST_HTTP_AUTHORITY "127.0.0.1:65001"
 
 // The acceptor runs on the fixture pool and answers each request with one
-// canned response, re-arming so that a retry is served. The client under
-// test drives its own context on the test thread, so the pool is stopped
-// and joined before teardown and no completion outlives the case.
+// canned response, re-arming so that a retry is served. A websocket is
+// drained asynchronously, so other requests are served while it is open.
+// The client under test drives its own context on the test thread, so the
+// pool is stopped and joined before teardown and no completion outlives the
+// case.
 struct websocket_t {};
 
 class http_server
@@ -61,12 +63,24 @@ public:
     /// The authorization field of the most recent request.
     std::string authorization() const NOEXCEPT;
 
+    /// The method of the most recent request.
+    std::string method() const NOEXCEPT;
+
+    /// The content type field of the most recent request.
+    std::string content_type() const NOEXCEPT;
+
+    /// The body of the most recent request.
+    std::string body() const NOEXCEPT;
+
 private:
+    using socket_ptr = std::shared_ptr<bc::network::io::socket>;
+
     void accept() NOEXCEPT;
     void handle_accept(const bc::network::code& ec) NOEXCEPT;
     void respond(bc::network::code& ec, unsigned version) NOEXCEPT;
     void respond_websocket(bc::network::code& ec,
         const bc::network::http::request_header& request) NOEXCEPT;
+    void drain(const socket_ptr& socket) NOEXCEPT;
 
     const bc::network::http::status status_;
     const std::string body_;
@@ -77,9 +91,15 @@ private:
     bc::network::threadpool pool_{ 1 };
     bc::network::io::acceptor acceptor_;
     bc::network::io::socket peer_;
+    std::array<uint8_t, 64> scratch_{};
+
     mutable std::mutex mutex_{};
+    std::vector<socket_ptr> drained_{};
     std::string target_{};
     std::string authorization_{};
+    std::string method_{};
+    std::string content_type_{};
+    std::string request_body_{};
 };
 
 #endif
