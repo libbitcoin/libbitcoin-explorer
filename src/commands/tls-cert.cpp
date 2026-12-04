@@ -45,6 +45,19 @@ static data_chunk to_bytes(const ip::address& address) NOEXCEPT
         to_chunk(address.to_v6().to_bytes());
 }
 
+template <typename Curve>
+static bool certify(data_chunk& out, const typename Curve::secret_t& secret,
+    x509::subject& subject) NOEXCEPT
+{
+    typename Curve::point_t point{};
+    if (!Curve::public_key(point, secret))
+        return false;
+
+    const auto hash = sha256_hash(point);
+    std::copy_n(hash.cbegin(), subject.serial.size(), subject.serial.begin());
+    return x509::build_self_signed(out, secret, subject);
+}
+
 console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
 {
     // Bound parameters.
@@ -56,9 +69,9 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
     const auto days = get_days_option();
 
     x509::secret secret{};
-    secp256r1::point_t point{};
-    if (!x509::decode_private_key(secret, key) ||
-        !secp256r1::public_key(point, secret))
+    x509::secret384 secret384{};
+    const auto p256 = x509::decode_private_key(secret, key);
+    if (!p256 && !x509::decode_private_key(secret384, key))
     {
         error << BX_TLS_CERT_INVALID_KEY << std::endl;
         return console_result::failure;
@@ -85,8 +98,6 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
         subject.ip_addresses.push_back(to_bytes(address));
     }
 
-    const auto hash = sha256_hash(point);
-    std::copy_n(hash.cbegin(), subject.serial.size(), subject.serial.begin());
     subject.not_before = is_zero(not_before) ? now() : not_before;
     subject.not_after = ceilinged_add(subject.not_before,
         days * seconds_per_day);
@@ -97,7 +108,8 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
     }
 
     data_chunk certificate{};
-    if (!x509::build_self_signed(certificate, secret, subject))
+    if (p256 ? !certify<secp256r1>(certificate, secret, subject) :
+        !certify<secp384r1>(certificate, secret384, subject))
     {
         error << BX_TLS_CERT_INVALID_KEY << std::endl;
         return console_result::failure;

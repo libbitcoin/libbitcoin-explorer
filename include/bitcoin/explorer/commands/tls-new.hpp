@@ -35,7 +35,7 @@ namespace commands {
  * Various localizable strings.
  */
 #define BX_TLS_NEW_SHORT_ENTROPY \
-    "The entropy is less than 256 bits long."
+    "The entropy is shorter than the key."
 #define BX_TLS_NEW_INVALID_KEY \
     "The entropy produced an invalid key."
 
@@ -83,7 +83,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Create a PEM P-256 TLS private key for use with a Libbitcoin server from entropy.";
+        return "Create a PEM P-384 or P-256 TLS private key for use with a Libbitcoin server from entropy.";
     }
 
     /**
@@ -128,9 +128,14 @@ public:
             "The path to the configuration settings file."
         )
         (
+            "curve,u",
+            value<system::config::curve>(&option_.curve)->default_value({ "p384" }),
+            "The curve of the key, 'p384' or 'p256', defaults to 'p384'."
+        )
+        (
             "ENTROPY",
             value<system::config::base16>(&argument_.entropy),
-            "The Base16 entropy for the new key. Must be at least 256 bits in length (only the first 256 bits are used). If not specified the entropy is read from STDIN."
+            "The Base16 entropy for the new key. Must be at least the key length in bits, 384 for P-384 or 256 for P-256 (only the first key length bits are used). If not specified the entropy is read from STDIN."
         );
 
         return options;
@@ -172,6 +177,23 @@ public:
         argument_.entropy = value;
     }
 
+    /**
+     * Get the value of the curve option.
+     */
+    virtual system::config::curve& get_curve_option()
+    {
+        return option_.curve;
+    }
+
+    /**
+     * Set the value of the curve option.
+     */
+    virtual void set_curve_option(
+        const system::config::curve& value)
+    {
+        option_.curve = value;
+    }
+
 private:
 
     /**
@@ -197,9 +219,11 @@ private:
     struct option
     {
         option()
+          : curve()
         {
         }
 
+        system::config::curve curve;
     } option_;
 };
 

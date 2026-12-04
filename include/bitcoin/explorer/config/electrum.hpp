@@ -26,28 +26,27 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// Enumeration mapper.
+/// The electrum::seed_prefix words.
+struct electrum_words
+{
+    static constexpr std::array<std::string_view, 7> words
+    {
+        "old", "bip39", "standard", "witness", "2fa", "2faw", "none"
+    };
+};
 
-class BCX_API electrum
+/// Serialization helper for electrum::seed_prefix, defaults to standard.
+class electrum
+  : public system::config::token<system::wallet::electrum::seed_prefix,
+        electrum_words>
 {
 public:
-    typedef system::wallet::electrum::seed_prefix type;
+    using token::token;
 
-    DEFAULT_COPY_MOVE(electrum);
-
-    electrum();
-    electrum(const std::string& token);
-    electrum(const type& value);
-
-    operator const type&() const;
-
-    friend BCX_API std::istream& operator>>(std::istream& input,
-        electrum& argument);
-    friend BCX_API std::ostream& operator<<(std::ostream& output,
-        const electrum& argument);
-
-private:
-    type value_;
+    electrum() NOEXCEPT
+      : token(type::standard)
+    {
+    }
 };
 
 } // namespace config

@@ -2965,11 +2965,12 @@ BC_AUTO_TEST_CASE(generated__parse__tls_new__okay)
     const char* argv[]
     {
         "tls-new",
+        "--curve", "p384",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

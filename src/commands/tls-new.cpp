@@ -28,12 +28,11 @@ namespace commands {
 
 using namespace bc::system;
 
-console_result tls_new::invoke(std::ostream& output, std::ostream& error)
+template <typename Secret>
+static console_result create(std::ostream& output, std::ostream& error,
+    const data_chunk& entropy)
 {
-    // Bound parameters.
-    const data_chunk& entropy = get_entropy_argument();
-
-    x509::secret secret{};
+    Secret secret{};
     if (entropy.size() < secret.size())
     {
         error << BX_TLS_NEW_SHORT_ENTROPY << std::endl;
@@ -50,6 +49,18 @@ console_result tls_new::invoke(std::ostream& output, std::ostream& error)
 
     output << key;
     return console_result::okay;
+}
+
+console_result tls_new::invoke(std::ostream& output, std::ostream& error)
+{
+    // Bound parameters.
+    const auto& curve = get_curve_option();
+    const data_chunk& entropy = get_entropy_argument();
+
+    if (curve == x509::curve::secp384r1)
+        return create<x509::secret384>(output, error, entropy);
+
+    return create<x509::secret>(output, error, entropy);
 }
 
 } //namespace commands

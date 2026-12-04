@@ -197,17 +197,14 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/witness-to-key.cpp \
     ${srcdir}/../../src/commands/witness-to-script.cpp \
     ${srcdir}/../../src/config/address.cpp \
-    ${srcdir}/../../src/config/algorithm.cpp \
     ${srcdir}/../../src/config/btc.cpp \
     ${srcdir}/../../src/config/byte.cpp \
     ${srcdir}/../../src/config/bytes.cpp \
     ${srcdir}/../../src/config/ec_private.cpp \
-    ${srcdir}/../../src/config/electrum.cpp \
     ${srcdir}/../../src/config/group.cpp \
     ${srcdir}/../../src/config/hd_key.cpp \
     ${srcdir}/../../src/config/language.cpp \
     ${srcdir}/../../src/config/share.cpp \
-    ${srcdir}/../../src/config/sighash.cpp \
     ${srcdir}/../../src/config/signature.cpp
 
 nodist_src_libbitcoin_explorer_la_SOURCES = \

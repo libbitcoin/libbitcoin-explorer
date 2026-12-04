@@ -2201,6 +2201,10 @@ BC_AUTO_TEST_CASE(generated__property__tls_new__round_trips)
     const system::config::base16 entropy_argument{ "baadf00d" };
     command.set_entropy_argument(entropy_argument);
     BC_REQUIRE_EQUAL(serial(command.get_entropy_argument()), serial(entropy_argument));
+
+    const system::config::curve curve_option{ "p384" };
+    command.set_curve_option(curve_option);
+    BC_REQUIRE_EQUAL(serial(command.get_curve_option()), serial(curve_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__token_new__round_trips)

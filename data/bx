@@ -377,6 +377,9 @@ _bx()
         tls-cert)
             options="--name -n --host -o --ip -i --not_before -b --days -d"
             ;;
+        tls-new)
+            options="--curve -u"
+            ;;
         token-new)
             options="--lot -l --sequence -s"
             ;;
