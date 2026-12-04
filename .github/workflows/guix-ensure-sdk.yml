@@ -1,0 +1,95 @@
+###############################################################################
+#  Copyright (c) 2014-2026 libbitcoin-explorer developers (see COPYING).
+#
+#         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
+#
+###############################################################################
+
+name: Guix Ensure SDK
+
+on:
+  workflow_dispatch:
+    inputs:
+      sdk:
+        description: "SDK kind (apple | windows)"
+        required: true
+        type: choice
+        options:
+          - apple
+          - windows
+      definition-repository:
+        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
+        type: string
+        required: true
+      ref:
+        description: "Branch, tag or commit of the definition repository."
+        type: string
+        required: true
+
+  workflow_call:
+    inputs:
+      sdk:
+        description: "SDK kind (apple | windows)"
+        type: string
+        required: true
+      definition-repository:
+        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
+        type: string
+        required: true
+      ref:
+        description: "Branch, tag or commit of the definition repository."
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+
+  ensure:
+
+    runs-on: ${{ inputs.sdk == 'apple' && 'macos-latest' || 'windows-latest' }}
+
+    steps:
+
+      - name: Configure git
+        if: ${{ runner.os == 'Windows' }}
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Checkout build definition
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          path: ".definition"
+          ref: ${{ inputs.ref }}
+          repository: ${{ github.repository_owner }}/${{ inputs.definition-repository }}
+          sparse-checkout: |
+            .github/guix
+
+      - name: Restore SDK cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: sdk-cache
+          key: sdk-${{ inputs.sdk }}-${{ hashFiles('.definition/.github/guix/package-sdk.sh', '.definition/.github/guix/**') }}
+          enableCrossOsArchive: true
+
+      - name: Package SDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          bash .definition/.github/guix/package-sdk.sh ${{ inputs.sdk }} sdk
+          mkdir -p sdk-cache
+          # package-sdk.sh currently writes into sdk/; normalize into sdk-cache
+          # Expect sdk/sdk.tar.zst and sdk/sdk.txt (adjust if layout differs)
+          cp -a sdk/. sdk-cache/
+
+      - name: Save SDK cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: sdk-cache
+          key: sdk-${{ inputs.sdk }}-${{ hashFiles('.definition/.github/guix/package-sdk.sh', '.definition/.github/guix/**') }}
+          enableCrossOsArchive: true

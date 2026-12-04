@@ -1,0 +1,90 @@
+###############################################################################
+#  Copyright (c) 2014-2026 libbitcoin-explorer developers (see COPYING).
+#
+#         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
+#
+###############################################################################
+
+name: Guix Ensure Toolchain
+
+on:
+  workflow_call:
+    inputs:
+      host:
+        description: "Guix host triplet (e.g. x86_64-linux-gnu)"
+        type: string
+        required: true
+      toolchain:
+        description: "Toolchain name used in the cache key"
+        type: string
+        required: true
+      runner:
+        description: "Runner label to use for the build"
+        type: string
+        required: true
+      definition-repository:
+        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
+        type: string
+        required: true
+      ref:
+        description: "Branch, tag or commit of the definition repository"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  ensure:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout build definition
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          path: ".definition"
+          ref: ${{ inputs.ref }}
+          repository: ${{ github.repository_owner }}/${{ inputs.definition-repository }}
+          sparse-checkout: |
+            .github/actions
+            .github/guix
+
+      - name: Restore toolchain cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: guix-cache
+          key: guix-${{ runner.arch }}-${{ inputs.toolchain }}-${{ hashFiles('.definition/.github/guix/*.scm', '.definition/.github/guix/patches/*') }}
+
+      - name: Setup Guix
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: ./.definition/.github/actions/setup-guix
+
+      - name: Build toolchain
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        env:
+          HOST: ${{ inputs.host }}
+        run: |
+          GUIX_DIR="$(realpath .definition/.github/guix)"
+          ENVIRONMENT=$(guix time-machine --channels="${GUIX_DIR}/channels.scm" -- \
+            shell --no-grafts --load-path="${GUIX_DIR}" --manifest="${GUIX_DIR}/manifest.scm" -- \
+            printenv GUIX_ENVIRONMENT)
+          INFERIOR=$(find "/var/guix/profiles/per-user/${USER}/inferiors" -type l | head -1)
+          mkdir -p guix-cache
+          basename "${INFERIOR}" > guix-cache/inferior-key
+          readlink -f "${INFERIOR}" > guix-cache/inferior
+          sudo guix archive --generate-key
+          cp /etc/guix/signing-key.pub guix-cache/
+          guix archive --export -r "$(cat guix-cache/inferior)" "${ENVIRONMENT}" |
+            zstd -T0 -12 -o guix-cache/store.nar.zst
+          ls -la guix-cache
+
+      - name: Save toolchain cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: guix-cache
+          key: guix-${{ runner.arch }}-${{ inputs.toolchain }}-${{ hashFiles('.definition/.github/guix/*.scm', '.definition/.github/guix/patches/*') }}
+
