@@ -1,0 +1,583 @@
+###############################################################################
+#  Copyright (c) 2014-2026 libbitcoin-explorer developers (see COPYING).
+#
+#         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
+#
+###############################################################################
+
+name: Build to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release-suffix:
+        description: "Suffix applied to release title (explorer version tag)."
+        required: false
+        type: string
+      tag-explorer:
+        description: "libbitcoin-explorer tag used for release generation."
+        required: true
+        type: string
+      tag-network:
+        description: "libbitcoin-network tag used for release generation."
+        required: true
+        type: string
+      tag-system:
+        description: "libbitcoin-system tag used for release generation."
+        required: true
+        type: string
+      include-symbols:
+        description: >
+          Symbol production for all builds.
+          "default" = use each target's matrix setting;
+          "true" / "false" override every target.
+        required: false
+        type: choice
+        options:
+          - default
+          - "true"
+          - "false"
+        default: default
+
+permissions:
+  contents: read
+
+jobs:
+
+  # ---------------------------------------------------------------------------
+  # Validate that every supplied tag exists
+  # ---------------------------------------------------------------------------
+  validate-tags:
+    runs-on: ubuntu-latest
+    outputs:
+      system:   ${{ steps.resolve.outputs.system }}
+      network:  ${{ steps.resolve.outputs.network }}
+      explorer: ${{ steps.resolve.outputs.explorer }}
+
+    steps:
+      - name: Resolve tags to commits
+        id: resolve
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+          TAG_system:   ${{ github.event.inputs.tag-system }}
+          TAG_network:  ${{ github.event.inputs.tag-network }}
+          TAG_explorer: ${{ github.event.inputs.tag-explorer }}
+        run: |
+          for REPO in system network explorer; do
+            TAG_VAR="TAG_${REPO}"
+            TAG="${!TAG_VAR}"
+            REFS=$(git ls-remote "https://github.com/${OWNER}/libbitcoin-${REPO}" \
+              "refs/tags/${TAG}" "refs/tags/${TAG}^{}")
+            SHA=$(echo "${REFS}" | awk '/\^\{\}$/ { print $1 }')
+            SHA=${SHA:-$(echo "${REFS}" | awk 'NR == 1 { print $1 }')}
+            if [[ -z "${SHA}" ]]; then
+              echo "::error::libbitcoin-${REPO} has no tag '${TAG}'"
+              exit 1
+            fi
+            echo "libbitcoin-${REPO} ${TAG} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
+          done
+
+  # ---------------------------------------------------------------------------
+  # Pre-warm toolchains (optional but recommended)
+  # ---------------------------------------------------------------------------
+  prepare-toolchains:
+    needs: validate-tags
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: x86_64-linux-gnu
+            toolchain: x86_64-linux-gnu
+            runner: ubuntu-24.04
+          - host: x86_64-linux-gnu
+            toolchain: x86_64-linux-gnu
+            runner: ubuntu-24.04-arm
+          - host: aarch64-linux-gnu
+            toolchain: aarch64-linux-gnu
+            runner: ubuntu-24.04
+          - host: aarch64-linux-gnu
+            toolchain: aarch64-linux-gnu
+            runner: ubuntu-24.04-arm
+          - host: x86_64-apple-darwin
+            toolchain: darwin
+            runner: ubuntu-24.04
+          - host: x86_64-pc-windows-msvc
+            toolchain: windows
+            runner: ubuntu-24.04
+    uses: ./.github/workflows/guix-ensure-toolchain.yml
+    with:
+      host: ${{ matrix.host }}
+      toolchain: ${{ matrix.toolchain }}
+      runner: ${{ matrix.runner }}
+      definition-repository: libbitcoin-explorer
+      ref: ${{ needs.validate-tags.outputs.explorer }}
+
+  # ---------------------------------------------------------------------------
+  # Pre-warm SDKs
+  # ---------------------------------------------------------------------------
+  prepare-sdks:
+    needs: validate-tags
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [apple, windows]
+    uses: ./.github/workflows/guix-ensure-sdk.yml
+    with:
+      sdk: ${{ matrix.sdk }}
+      definition-repository: libbitcoin-explorer
+      ref: ${{ needs.validate-tags.outputs.explorer }}
+
+  # ---------------------------------------------------------------------------
+  # Matrix of verified builds
+  # ---------------------------------------------------------------------------
+  guix-verified-build:
+    needs: [validate-tags, prepare-toolchains, prepare-sdks]
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ----- Linux x64 -----
+          - basename: bx-linux-x64
+            host: x86_64-linux-gnu
+            toolchain: x86_64-linux-gnu
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04-arm
+            project: libbitcoin-explorer
+            program: bx
+            linkflags: -static-libstdc++ -static-libgcc
+            include-symbols: true
+
+          # ----- Linux arm64 -----
+          - basename: bx-linux-arm64
+            host: aarch64-linux-gnu
+            toolchain: aarch64-linux-gnu
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04-arm
+            project: libbitcoin-explorer
+            program: bx
+            linkflags: -static-libstdc++ -static-libgcc
+            include-symbols: true
+
+          # ----- macOS x64 -----
+          - basename: bx-macos-x64
+            host: x86_64-apple-darwin
+            toolchain: darwin
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04
+            sdk: apple
+            deployment-target: "13.3"
+            project: libbitcoin-explorer
+            program: bx
+            include-symbols: true
+
+          # ----- Selectors -----
+          - basename: selector-macos-arm64
+            host: arm64-apple-darwin
+            toolchain: darwin
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04
+            sdk: apple
+            deployment-target: "13.3"
+            project: libbitcoin-system
+            program: selector
+            include-symbols: false
+
+          # ----- Windows x64 -----
+          - basename: bx-windows-x64
+            host: x86_64-pc-windows-msvc
+            toolchain: windows
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04
+            sdk: windows
+            project: libbitcoin-explorer
+            program: bx
+            include-symbols: true
+
+          # ----- Windows arm64 -----
+          - basename: bx-windows-arm64
+            host: aarch64-pc-windows-msvc
+            toolchain: windows
+            image-a: ubuntu-24.04
+            image-b: ubuntu-24.04
+            sdk: windows
+            project: libbitcoin-explorer
+            program: bx
+            include-symbols: true
+
+    uses: ./.github/workflows/guix-verified-build.yml
+    with:
+      basename:               ${{ matrix.basename }}
+      host:                   ${{ matrix.host }}
+      toolchain:              ${{ matrix.toolchain }}
+      image-a:                ${{ matrix.image-a }}
+      image-b:                ${{ matrix.image-b }}
+      flags:                  ${{ matrix.flags }}
+      linkflags:              ${{ matrix.linkflags }}
+      options:                ${{ matrix.options }}
+      sdk:                    ${{ matrix.sdk }}
+      project:                ${{ matrix.project }}
+      program:                ${{ matrix.program }}
+      deployment-target:      ${{ matrix.deployment-target }}
+      include-symbols:        ${{ github.event.inputs.include-symbols == 'default' && matrix.include-symbols || github.event.inputs.include-symbols == 'true' }}
+      skip-resolve:           true
+      skip-ensure-toolchain:  true
+      skip-ensure-sdk:        true
+      ref-explorer:           ${{ needs.validate-tags.outputs.explorer }}
+      ref-network:            ${{ needs.validate-tags.outputs.network }}
+      ref-system:             ${{ needs.validate-tags.outputs.system }}
+
+  # ---------------------------------------------------------------------------
+  # Sign artifacts
+  # ---------------------------------------------------------------------------
+  sign:
+    name: Sign artifacts
+    needs: [guix-verified-build]
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: artifacts
+          pattern: "{bx,selector,symbols}-*"
+
+      - name: Log in to Azure
+        if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          enable-AzPSSession: false
+
+      - name: Authenticode signature
+        if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        working-directory: artifacts
+        shell: bash
+        env:
+          ENDPOINT: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+        run: |
+          JSIGN="${RUNNER_TEMP}/jsign.jar"
+          curl -sSfL -o "${JSIGN}" \
+            https://github.com/ebourg/jsign/releases/download/7.6/jsign-7.6.jar
+          echo "6cf58aa080e7ff82656f320cff8d4a3bff30408df8766806dcba3740dd839fa5  ${JSIGN}" | \
+            sha256sum --check
+
+          TOKEN=$(az account get-access-token --resource https://codesigning.azure.net \
+            --query accessToken --output tsv)
+          echo "::add-mask::${TOKEN}"
+
+          shopt -s nullglob
+          FILES=(bx-windows-*/*.exe selector-windows-*/*.exe)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No Windows executables found."
+            exit 1
+          fi
+
+          java -jar "${JSIGN}" \
+            --storetype TRUSTEDSIGNING \
+            --keystore "${ENDPOINT}" \
+            --storepass "${TOKEN}" \
+            --alias "${ACCOUNT}/${PROFILE}" \
+            --tsaurl http://timestamp.acs.microsoft.com \
+            --tsmode RFC3161 \
+            "${FILES[@]}"
+
+      - name: Apple signature
+        if: ${{ vars.APPLE_SIGNING_ENABLED != '' }}
+        working-directory: artifacts
+        shell: bash
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_WAIT_TIMEOUT: ${{ vars.APPLE_WAIT_TIMEOUT }}
+        run: |
+          RELEASE="apple-codesign-0.29.0-x86_64-unknown-linux-musl"
+          curl -sSfL -o "${RUNNER_TEMP}/rcodesign.tar.gz" \
+            "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/${RELEASE}.tar.gz"
+          echo "dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002  ${RUNNER_TEMP}/rcodesign.tar.gz" | \
+            sha256sum --check
+          tar -xzf "${RUNNER_TEMP}/rcodesign.tar.gz" -C "${RUNNER_TEMP}"
+          RCODESIGN="${RUNNER_TEMP}/${RELEASE}/rcodesign"
+
+          KEYS="${RUNNER_TEMP}/apple"
+          mkdir -m 0700 "${KEYS}"
+          trap 'rm -rf "${KEYS}"' EXIT
+          echo "${CERTIFICATE}" | base64 --decode > "${KEYS}/certificate.p12"
+          printf '%s' "${CERTIFICATE_PASSWORD}" > "${KEYS}/password"
+          printf '%s\n' "${API_KEY}" > "${KEYS}/key.p8"
+          "${RCODESIGN}" encode-app-store-connect-api-key -o "${KEYS}/key.json" \
+            "${API_ISSUER}" "${API_KEY_ID}" "${KEYS}/key.p8"
+
+          shopt -s nullglob
+          FILES=(bx-macos-*/* selector-macos-*/*)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No macOS executables found."
+            exit 1
+          fi
+
+          for FILE in "${FILES[@]}"; do
+            "${RCODESIGN}" sign \
+              --p12-file "${KEYS}/certificate.p12" \
+              --p12-password-file "${KEYS}/password" \
+              --for-notarization \
+              "${FILE}"
+          done
+
+          WAIT_TIMEOUT="${APPLE_WAIT_TIMEOUT:-600}"
+
+          zip -j "${KEYS}/notarize.zip" "${FILES[@]}"
+          "${RCODESIGN}" notary-submit \
+            --api-key-file "${KEYS}/key.json" \
+            --wait --max-wait-seconds "${WAIT_TIMEOUT}" \
+            "${KEYS}/notarize.zip"
+
+      - name: GPG Keyring Initialization
+        id: gpg-init
+        env:
+          SIGNING_PRIVATE_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          echo "Importing GPG signing key..."
+
+          # Import private key
+          echo "$SIGNING_PRIVATE_KEY" | gpg --batch --import --pinentry-mode loopback
+
+          # Extract full fingerprint
+          KEY_FINGERPRINT=$(gpg --list-secret-keys --with-colons --fingerprint \
+            | grep '^fpr' | head -n1 | cut -d: -f10)
+
+          if [ -z "$KEY_FINGERPRINT" ]; then
+            echo "Error: No secret key found after import"
+            exit 1
+          fi
+
+          echo "Imported key fingerprint: $KEY_FINGERPRINT"
+
+          # Set ultimate trust
+          echo -e "5\ny\n" | gpg --batch --command-fd 0 --edit-key "$KEY_FINGERPRINT" trust >/dev/null 2>&1
+
+          # Configure gpg-agent
+          mkdir -p ~/.gnupg
+          cat > ~/.gnupg/gpg-agent.conf << 'EOF'
+            allow-loopback-pinentry
+            default-cache-ttl 3600
+            max-cache-ttl 7200
+          EOF
+          echo "use-agent" > ~/.gnupg/gpg.conf
+
+          # Restart agent
+          gpgconf --kill gpg-agent
+          gpgconf --launch gpg-agent
+
+          # Pre-cache passphrase (after agent is ready)
+          echo "$SIGNING_PASSPHRASE" | \
+            gpg \
+              --batch \
+              --pinentry-mode loopback \
+              --passphrase-fd 0 \
+              --sign \
+              --output /dev/null \
+              --detach-sign /dev/null \
+              2>/dev/null || true
+
+          echo "key_fingerprint=$KEY_FINGERPRINT" >> $GITHUB_OUTPUT
+          echo "GPG key imported and passphrase cached successfully."
+
+      - name: execute signature
+        id: gpg-sign
+        working-directory: artifacts
+        shell: bash
+        env:
+          KEY_FINGERPRINT: ${{ steps.gpg-init.outputs.key_fingerprint }}
+        run: |
+          echo "Signing artifacts with key $KEY_FINGERPRINT..."
+          shopt -s nullglob
+
+          find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -print0 | \
+            while IFS= read -r -d '' dir; do
+              dir_name="${dir#./}"
+              echo "📁 Directory: $dir_name"
+
+              # Sign only regular files that are not already signatures
+              find "$dir" -maxdepth 1 -type f ! -name "*.asc" -print0 | \
+                while IFS= read -r -d '' file; do
+                  file_name=$(basename "$file")
+                  echo "   📄 Signing: $file_name"
+
+                  gpg \
+                    --batch \
+                    --yes \
+                    --pinentry-mode loopback \
+                    --local-user "$KEY_FINGERPRINT" \
+                    --detach-sign \
+                    --armor \
+                    "$file" || {
+                      echo "❌ Failed to sign $file_name"
+                      exit 1
+                    }
+                done
+            done
+          echo "✅ All artifacts signed successfully."
+
+      - name: GPG Keyring Cleanup
+        id: gpg-cleanup
+        if: always()
+        run: |
+          echo "Cleaning up GPG keyring and passphrase cache..."
+
+          # 1. Kill agent first (clears cached passphrase)
+          gpgconf --kill gpg-agent 2>/dev/null || true
+
+          # 2. Delete keys using full fingerprint
+          FINGERPRINTS=$(gpg --list-secret-keys --with-colons --fingerprint \
+            | grep '^fpr' | cut -d: -f10 | sort -u)
+
+          if [ -n "$FINGERPRINTS" ]; then
+            for fpr in $FINGERPRINTS; do
+              echo "Deleting key: ${fpr}"
+              gpg --batch --yes --delete-secret-keys "${fpr}" 2>/dev/null || true
+              gpg --batch --yes --delete-keys "${fpr}" 2>/dev/null || true
+            done
+          else
+            echo "No secret keys found to delete."
+          fi
+
+          # 3. Final filesystem cleanup
+          rm -rf ~/.gnupg
+
+          echo "GPG keyring and passphrase cache cleaned up."
+
+      - name: Inventory results
+        working-directory: artifacts
+        shell: bash
+        run: |
+          ls -lahR
+
+      - name: Verify GPG signatures with provided public key
+        working-directory: artifacts
+        env:
+          PUBLIC_KEY: ${{ vars.PUBLIC_KEY }}
+        run: |
+          echo "Importing verification public key..."
+
+          # Import the public key (non-interactively)
+          echo "$PUBLIC_KEY" | gpg --batch --import --pinentry-mode loopback
+
+          # Get the fingerprint of the imported public key
+          PUB_FINGERPRINT=$(gpg --list-keys --with-colons --fingerprint \
+            | grep '^fpr' | head -n1 | cut -d: -f10)
+
+          if [ -z "$PUB_FINGERPRINT" ]; then
+            echo "❌ Error: No public key found after import"
+            exit 1
+          fi
+
+          echo "✅ Public key imported (fingerprint: $PUB_FINGERPRINT)"
+          echo "Verifying all signatures..."
+
+          shopt -s nullglob
+          find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -print0 | \
+            while IFS= read -r -d '' dir; do
+              dir_name="${dir#./}"
+              echo "📁 Checking directory: $dir_name"
+
+              # Find all .asc signature files and verify them
+              find "$dir" -maxdepth 1 -type f -name "*.asc" -print0 | \
+                while IFS= read -r -d '' sigfile; do
+                  # The original file is the signature filename without .asc
+                  original="${sigfile%.asc}"
+
+                  if [ ! -f "$original" ]; then
+                    echo "   ⚠️  Warning: Original file not found for $sigfile"
+                    continue
+                  fi
+
+                  file_name=$(basename "$original")
+                  echo "   🔍 Verifying: $file_name"
+
+                  # Verify using the specific public key (strict check)
+                  if gpg --batch --yes --pinentry-mode loopback \
+                       --no-default-keyring --keyring ~/.gnupg/pubring.kbx \
+                       --verify "$sigfile" "$original" 2>&1 | grep -q "Good signature"; then
+                    echo "      ✅ Good signature from expected key"
+                  else
+                    echo "      ❌ Verification FAILED for $file_name"
+                    gpg --batch --yes --verify "$sigfile" "$original"
+                    exit 1
+                  fi
+                done
+            done
+
+          echo "✅ All signatures successfully verified with the provided public key."
+
+      - name: Upload signed artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: error
+          name: explorer-${{ github.event.inputs.tag-explorer }}-signed-artifacts
+          path: artifacts/*/*
+          retention-days: 1
+
+  # ---------------------------------------------------------------------------
+  # Publish release
+  # ---------------------------------------------------------------------------
+  publish:
+
+    name: Publish release
+
+    needs: sign
+
+    environment: release
+
+    permissions:
+      contents: write
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download signed artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: explorer-${{ github.event.inputs.tag-explorer }}-signed-artifacts
+          path: signed-release
+
+      - name: Inventory results
+        working-directory: signed-release
+        shell: bash
+        run: |
+          ls -lahR
+
+      - name: Populate release
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: "${{ github.event.inputs.tag-explorer }}${{ github.event.inputs.release-suffix || '' }}"
+          draft: true
+          prerelease: true
+          overwrite_files: false
+          files: |
+            signed-release/*/*
+          body: |
+            **libbitcoin-explorer [${{ github.event.inputs.tag-explorer }}](https://github.com/${{ github.repository_owner }}/libbitcoin-explorer/tree/${{ github.event.inputs.tag-explorer }})**
+
+            Built from:
+            - ${{ github.repository_owner }}/libbitcoin-explorer [${{ github.event.inputs.tag-explorer }}](https://github.com/${{ github.repository_owner }}/libbitcoin-explorer/tree/${{ github.event.inputs.tag-explorer }})
+            - ${{ github.repository_owner }}/libbitcoin-network [${{ github.event.inputs.tag-network }}](https://github.com/${{ github.repository_owner }}/libbitcoin-network/tree/${{ github.event.inputs.tag-network }})
+            - ${{ github.repository_owner }}/libbitcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libbitcoin-system/tree/${{ github.event.inputs.tag-system }})
+
+            Signed with:
+            ${{ vars.PUBLIC_KEY }}
