@@ -26,28 +26,26 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// Enumeration mapper.
+/// The chain::coverage words.
+struct sighash_words
+{
+    static constexpr std::array<std::string_view, 4> words
+    {
+        "default", "all", "none", "single"
+    };
+};
 
-class BCX_API sighash
+/// Serialization helper for chain::coverage, defaults to hash_all.
+class sighash
+  : public system::config::token<system::chain::coverage, sighash_words>
 {
 public:
-    typedef system::chain::coverage type;
+    using token::token;
 
-    DEFAULT_COPY_MOVE(sighash);
-
-    sighash();
-    sighash(const std::string& token);
-    sighash(const type& value);
-
-    operator const type&() const;
-
-    friend BCX_API std::istream& operator>>(std::istream& input,
-        sighash& argument);
-    friend BCX_API std::ostream& operator<<(std::ostream& output,
-        const sighash& argument);
-
-private:
-    type value_;
+    sighash() NOEXCEPT
+      : token(type::hash_all)
+    {
+    }
 };
 
 } // namespace config

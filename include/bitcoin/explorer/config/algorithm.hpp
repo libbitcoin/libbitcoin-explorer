@@ -26,29 +26,18 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// Enumeration mapper.
-
-class BCX_API algorithm
+/// The points_value::selection words.
+struct algorithm_words
 {
-public:
-    typedef system::wallet::points_value::selection type;
-
-    DEFAULT_COPY_MOVE(algorithm);
-
-    algorithm();
-    algorithm(const std::string& token);
-    algorithm(const type& value);
-
-    operator const type&() const;
-
-    friend BCX_API std::istream& operator>>(std::istream& input,
-        algorithm& argument);
-    friend BCX_API std::ostream& operator<<(std::ostream& output,
-        const algorithm& argument);
-
-private:
-    type value_;
+    static constexpr std::array<std::string_view, 2> words
+    {
+        "greedy", "individual"
+    };
 };
+
+/// Serialization helper for points_value::selection.
+using algorithm = system::config::token<system::wallet::points_value::selection,
+    algorithm_words>;
 
 } // namespace config
 } // namespace explorer
