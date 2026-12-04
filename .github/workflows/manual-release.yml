@@ -80,52 +80,12 @@ jobs:
           done
 
   # ---------------------------------------------------------------------------
-  # Pre-warm toolchains (optional but recommended)
+  # Pre-warm Guix caches
   # ---------------------------------------------------------------------------
-  prepare-toolchains:
-    needs: validate-tags
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - host: x86_64-linux-gnu
-            toolchain: x86_64-linux-gnu
-            runner: ubuntu-24.04
-          - host: x86_64-linux-gnu
-            toolchain: x86_64-linux-gnu
-            runner: ubuntu-24.04-arm
-          - host: aarch64-linux-gnu
-            toolchain: aarch64-linux-gnu
-            runner: ubuntu-24.04
-          - host: aarch64-linux-gnu
-            toolchain: aarch64-linux-gnu
-            runner: ubuntu-24.04-arm
-          - host: x86_64-apple-darwin
-            toolchain: darwin
-            runner: ubuntu-24.04
-          - host: x86_64-pc-windows-msvc
-            toolchain: windows
-            runner: ubuntu-24.04
-    uses: ./.github/workflows/guix-ensure-toolchain.yml
+  prewarm-cache:
+    needs: [ validate-tags ]
+    uses: ./.github/workflows/guix-prewarm.yml
     with:
-      host: ${{ matrix.host }}
-      toolchain: ${{ matrix.toolchain }}
-      runner: ${{ matrix.runner }}
-      definition-repository: libbitcoin-explorer
-      ref: ${{ needs.validate-tags.outputs.explorer }}
-
-  # ---------------------------------------------------------------------------
-  # Pre-warm SDKs
-  # ---------------------------------------------------------------------------
-  prepare-sdks:
-    needs: validate-tags
-    strategy:
-      fail-fast: false
-      matrix:
-        sdk: [apple, windows]
-    uses: ./.github/workflows/guix-ensure-sdk.yml
-    with:
-      sdk: ${{ matrix.sdk }}
       definition-repository: libbitcoin-explorer
       ref: ${{ needs.validate-tags.outputs.explorer }}
 
@@ -133,7 +93,7 @@ jobs:
   # Matrix of verified builds
   # ---------------------------------------------------------------------------
   guix-verified-build:
-    needs: [validate-tags, prepare-toolchains, prepare-sdks]
+    needs: [ validate-tags, prewarm-cache ]
     permissions:
       contents: read
     strategy:
@@ -174,17 +134,18 @@ jobs:
             program: bx
             include-symbols: true
 
-          # ----- Selectors -----
-          - basename: selector-macos-arm64
+          # ----- macOS arm64 -----
+          - basename: bx-macos-arm64
             host: arm64-apple-darwin
             toolchain: darwin
             image-a: ubuntu-24.04
             image-b: ubuntu-24.04
             sdk: apple
             deployment-target: "13.3"
-            project: libbitcoin-system
-            program: selector
-            include-symbols: false
+            project: libbitcoin-explorer
+            program: bx
+            flags: -march=armv8-a -mtune=apple-m1
+            include-symbols: true
 
           # ----- Windows x64 -----
           - basename: bx-windows-x64
@@ -246,7 +207,7 @@ jobs:
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           path: artifacts
-          pattern: "{bx,selector,symbols}-*"
+          pattern: "{bx,symbols}-*"
 
       - name: Log in to Azure
         if: ${{ vars.AZURE_CLIENT_ID != '' }}
@@ -277,7 +238,7 @@ jobs:
           echo "::add-mask::${TOKEN}"
 
           shopt -s nullglob
-          FILES=(bx-windows-*/*.exe selector-windows-*/*.exe)
+          FILES=(bx-windows-*/*.exe)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "No Windows executables found."
             exit 1
@@ -322,7 +283,7 @@ jobs:
             "${API_ISSUER}" "${API_KEY_ID}" "${KEYS}/key.p8"
 
           shopt -s nullglob
-          FILES=(bx-macos-*/* selector-macos-*/*)
+          FILES=(bx-macos-*/*)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "No macOS executables found."
             exit 1

@@ -8,6 +8,48 @@
 name: Guix Ensure Toolchain
 
 on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Guix host triplet (e.g. x86_64-linux-gnu)"
+        required: true
+        type: choice
+        options:
+          - x86_64-linux-gnu
+          - aarch64-linux-gnu
+          - x86_64-apple-darwin
+          - arm64-apple-darwin
+          - x86_64-pc-windows-msvc
+          - aarch64-pc-windows-msvc
+
+      toolchain:
+        description: "Toolchain name used in the cache key"
+        required: true
+        type: choice
+        options:
+          - x86_64-linux-gnu
+          - aarch64-linux-gnu
+          - darwin
+          - windows
+
+      runner:
+        description: "Runner label to use for the build"
+        required: true
+        type: choice
+        options:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+
+      definition-repository:
+        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
+        required: true
+        type: string
+
+      ref:
+        description: "Branch, tag or commit of the definition repository"
+        required: true
+        type: string
+
   workflow_call:
     inputs:
       host:
