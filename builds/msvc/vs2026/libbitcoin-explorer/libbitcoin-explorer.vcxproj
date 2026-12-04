@@ -249,17 +249,14 @@
     <ClCompile Include="..\..\..\..\src\commands\witness-to-key.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\witness-to-script.cpp" />
     <ClCompile Include="..\..\..\..\src\config\address.cpp" />
-    <ClCompile Include="..\..\..\..\src\config\algorithm.cpp" />
     <ClCompile Include="..\..\..\..\src\config\btc.cpp" />
     <ClCompile Include="..\..\..\..\src\config\byte.cpp" />
     <ClCompile Include="..\..\..\..\src\config\bytes.cpp" />
     <ClCompile Include="..\..\..\..\src\config\ec_private.cpp" />
-    <ClCompile Include="..\..\..\..\src\config\electrum.cpp" />
     <ClCompile Include="..\..\..\..\src\config\group.cpp" />
     <ClCompile Include="..\..\..\..\src\config\hd_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\language.cpp" />
     <ClCompile Include="..\..\..\..\src\config\share.cpp" />
-    <ClCompile Include="..\..\..\..\src\config\sighash.cpp" />
     <ClCompile Include="..\..\..\..\src\config\signature.cpp" />
     <ClCompile Include="..\..\..\..\src\define.cpp" />
     <ClCompile Include="..\..\..\..\src\dispatch.cpp" />
