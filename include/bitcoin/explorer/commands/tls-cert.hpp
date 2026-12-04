@@ -35,7 +35,7 @@ namespace commands {
  * Various localizable strings.
  */
 #define BX_TLS_CERT_INVALID_KEY \
-    "The private key is not a valid PEM P-256 private key."
+    "The private key is not a valid PEM P-384 or P-256 private key."
 #define BX_TLS_CERT_INVALID_IP \
     "An IP address is not valid."
 #define BX_TLS_CERT_UNNAMED \
@@ -87,7 +87,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Create a self-signed PEM TLS certificate for a P-256 private key, for use with a Libbitcoin server.";
+        return "Create a self-signed PEM TLS certificate for a P-384 or P-256 private key, for use with a Libbitcoin server.";
     }
 
     /**
@@ -159,7 +159,7 @@ public:
         (
             "PRIVATE_KEY",
             value<std::string>(&argument_.private_key),
-            "The PEM P-256 private key of the certificate. If not specified the key is read from STDIN."
+            "The PEM P-384 or P-256 private key of the certificate. If not specified the key is read from STDIN."
         );
 
         return options;

@@ -28,6 +28,7 @@ function global.map_type(type)
     my.type_btc = "btc"
     my.type_byte = "byte"
     my.type_bytes = "bytes"
+    my.type_curve = "curve"
     my.type_ec_private = "ec_private"
     my.type_ec_public = "ec_public"
     my.type_ek_private = "ek_private"
@@ -74,6 +75,7 @@ function global.map_type(type)
     my.type_btc_bx = "explorer::config::btc"
     my.type_byte_bx = "explorer::config::byte"
     my.type_bytes_bx = "explorer::config::bytes"
+    my.type_curve_bx = "system::config::curve"
     my.type_ec_private_bx = "explorer::config::ec_private"
     my.type_ec_public_bx = "system::wallet::ec_public"
     my.type_ek_private_bx = "system::wallet::ek_private"
@@ -133,6 +135,8 @@ function global.map_type(type)
         return my.type_bytes_bx
     elsif my.type = my.type_byte
         return my.type_byte_bx
+    elsif my.type = my.type_curve
+        return my.type_curve_bx
     elsif my.type = my.type_ec_private
         return my.type_ec_private_bx
     elsif my.type = my.type_ec_public
@@ -228,6 +232,7 @@ endfunction
 
 function global.is_braced_type(type)
     return (my.type = "explorer::config::uri") | \
+        (my.type = "system::config::curve") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
         (my.type = "system::config::authority")
@@ -236,6 +241,7 @@ endfunction
 function global.is_quoted_type(type)
     return ((my.type = "std::filesystem::path") | \
         (my.type = "std::string") | \
+        (my.type = "system::config::curve") | \
         (my.type = "explorer::config::uri") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
@@ -300,6 +306,8 @@ function global.sample_value(type)
         return "YmFhZGYwMGQ="
     elsif (my.type = "system::config::base85")
         return "HelloWorld"
+    elsif (my.type = "system::config::curve")
+        return "p384"
     elsif (my.type = "system::config::hash160")
         return "b472a266d0bd89c13706a4132ccfb16f7c3b9fcb"
     elsif (my.type = "system::config::hash256")
