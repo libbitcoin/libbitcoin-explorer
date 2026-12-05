@@ -482,12 +482,44 @@ jobs:
           path: report
           retention-days: 7
 
+      - name: Prepare permanent artifacts
+        if: steps.compare.outputs.differ != 'true' && steps.compare.outputs.missing != 'true'
+        shell: bash
+        env:
+          BASENAME: ${{ inputs.basename }}
+          INCLUDE_SYMBOLS: ${{ inputs.include-symbols }}
+        run: |
+          A="double-${BASENAME}-a"
+          mkdir -p binary
+
+          # Line 1 of SHA256SUMS is the release binary (same convention as Guix package_*)
+          BINARY=$(awk 'NR == 1 { print $2 }' "${A}/SHA256SUMS")
+          if [[ -z "${BINARY}" || ! -f "${A}/${BINARY}" ]]; then
+            echo "::error::Release binary not found from SHA256SUMS for ${BASENAME}"
+            cat "${A}/SHA256SUMS" || true
+            ls -la "${A}"
+            exit 1
+          fi
+          cp "${A}/${BINARY}" binary/
+
+          # Line 2 is the symbols file when present
+          if [[ "${INCLUDE_SYMBOLS}" == "true" ]]; then
+            mkdir -p symbols
+            SYMBOLS=$(awk 'NR == 2 { print $2 }' "${A}/SHA256SUMS")
+            if [[ -n "${SYMBOLS}" && -f "${A}/${SYMBOLS}" ]]; then
+              cp "${A}/${SYMBOLS}" symbols/
+            else
+              echo "::warning::include-symbols is true but no symbols entry found in SHA256SUMS"
+              cat "${A}/SHA256SUMS" || true
+            fi
+          fi
+
       - name: Upload permanent artifacts (only on match)
         if: steps.compare.outputs.differ != 'true' && steps.compare.outputs.missing != 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ${{ inputs.basename }}
-          path: double-${{ inputs.basename }}-a/*
+          path: binary/*
           retention-days: 1
           if-no-files-found: error
 
@@ -499,7 +531,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: symbols-${{ inputs.basename }}
-          path: double-${{ inputs.basename }}-a/*
+          path: symbols/*
           retention-days: 1
           if-no-files-found: warn
 
