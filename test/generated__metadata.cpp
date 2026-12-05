@@ -220,6 +220,30 @@ BC_AUTO_TEST_CASE(generated__metadata__dice_rolls__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__dsc_accounts__returns_expected_values)
+{
+    dsc_accounts command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__dsc_decode__returns_expected_values)
+{
+    dsc_decode command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__dsc_derive__returns_expected_values)
+{
+    dsc_derive command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__ec_add__returns_expected_values)
 {
     ec_add command;
@@ -964,6 +988,22 @@ BC_AUTO_TEST_CASE(generated__metadata__hardware__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__hd_convert__returns_expected_values)
+{
+    hd_convert command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__hd_derive__returns_expected_values)
+{
+    hd_derive command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__hd_new__returns_expected_values)
 {
     hd_new command;
@@ -983,6 +1023,14 @@ BC_AUTO_TEST_CASE(generated__metadata__hd_private__returns_expected_values)
 BC_AUTO_TEST_CASE(generated__metadata__hd_public__returns_expected_values)
 {
     hd_public command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__hd_to_account__returns_expected_values)
+{
+    hd_to_account command;
     BC_REQUIRE_EQUAL(command.category(), "WALLET");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());

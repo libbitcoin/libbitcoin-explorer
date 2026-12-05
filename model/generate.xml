@@ -35,6 +35,7 @@
     <setting name="wif_version" type="byte" default="128" description="The wallet import format (WIF) key version, defaults to 128." />
     <setting name="hd_public_version" type="uint32_t" default="76067358" description="The hierarchical deterministic (HD) public key version, defaults to 76067358." />
     <setting name="hd_secret_version" type="uint32_t" default="76066276" description="The hierarchical deterministic (HD) private key version, defaults to 76066276." />
+    <setting name="coin_type" type="uint32_t" default="0" description="The BIP44 coin type, defaults to 0." />
     <setting name="pay_to_public_key_hash_version" type="byte" default="0" description="The pay-to-public-key-hash address version, defaults to 0." />
     <setting name="pay_to_script_hash_version" type="byte" default="5" description="The pay-to-script-hash address version, defaults to 5." />
     <setting name="transaction_version" type="uint32_t" default="1" description="The transaction version, defaults to 1." />
@@ -197,6 +198,41 @@
     <option name="bits" type="uint16_t" default="128" description="The entropy size in bits, a multiple of 8 from 8 to 512, defaults to 128." />
     <define name="BX_DICE_ROLLS_SIDES_INVALID" value="The number of sides is not between 2 and 16." />
     <define name="BX_DICE_ROLLS_BITS_INVALID" value="The entropy size is not a multiple of 8 from 8 to 512." />
+  </command>
+
+  <command symbol="dsc-accounts" output="string" category="WALLET" description="List the watch-only accounts that a BIP39 or Electrum mnemonic, or a HD (BIP32 or SLIP-132) key, may represent, as JSON with the receive and change descriptors of each. A BIP39 mnemonic yields its BIP44, BIP49, BIP84 and BIP86 accounts, an Electrum mnemonic its own account, a SLIP-132 key its own script type and a BIP32 key each single key script type. Account discovery requires the chain and is not performed.">
+    <option name="account" type="uint32_t" description="The account index of a BIP39 mnemonic, defaults to 0." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
+    <option name="passphrase" type="string" description="An optional passphrase for a mnemonic." />
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <argument name="WORD" stdin="true" limit="-1" type="string" description="The words of a mnemonic, or a single HD public or private key. If not specified the words are read from STDIN." />
+    <define name="BX_DSC_ACCOUNTS_INVALID" value="The input is not a BIP39 mnemonic, an Electrum standard or witness mnemonic, or a single key HD key of the network." />
+  </command>
+
+  <command symbol="dsc-decode" output="string" category="WALLET" description="Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties. A checksum, if present, must be valid.">
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
+    <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
+    <option name="prefix" shortcut="x" type="string" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
+    <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
+  </command>
+
+  <command symbol="dsc-derive" output="string" category="WALLET" description="Derive the output scripts of a BIP380 output script descriptor, as JSON with the index, script and address (if any) of each. A ranged descriptor is derived at each of count indexes, an unranged descriptor once.">
+    <option name="index" type="uint32_t" description="The first index of a ranged descriptor, defaults to 0." />
+    <option name="count" shortcut="n" type="uint32_t" default="1" description="The number of indexes of a ranged descriptor, defaults to 1." />
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
+    <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
+    <option name="prefix" shortcut="x" type="string" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
+    <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
+    <define name="BX_DSC_DERIVE_FAILED" value="The descriptor cannot be derived at the index." />
   </command>
 
   <command symbol="ec-add" output="ec_public" category="MATH" description="Calculate the EC function POINT + (SECRET * curve-generator-point).">
@@ -724,6 +760,26 @@
     <define name="BX_HARDWARE_UNSUPPORTED" value="A cuda device is present but unsupported by the compiled acceleration." />
   </command>
 
+  <command symbol="hd-convert" output="string" category="WALLET" description="Convert a HD (BIP32) key to the SLIP-132 version of an output script type, such as an xpub to a zpub. The key is unchanged apart from its version.">
+    <option name="type" type="string" required="true" description="The output script type, 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'. The 'p2pkh' and 'p2tr' types are the BIP32 version." />
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <argument name="HD_KEY" stdin="true" type="string" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
+    <define name="BX_HD_CONVERT_INVALID_KEY" value="The key is not a HD key of the network." />
+    <define name="BX_HD_CONVERT_INVALID_TYPE" value="The type is not 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'." />
+  </command>
+
+  <command symbol="hd-derive" output="string" category="WALLET" description="Derive a HD (BIP32) key along a path, such as m/84'/0'/0'/0/5, from another HD key. The derived key retains the SLIP-132 version of the key.">
+    <option name="path" type="string" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ', h or H." />
+    <option name="public_key" shortcut="u" description="Signal to derive the HD public key of a HD private key." />
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <argument name="HD_KEY" stdin="true" type="string" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
+    <define name="BX_HD_DERIVE_INVALID_KEY" value="The key is not a HD key of the network." />
+    <define name="BX_HD_DERIVE_INVALID_PATH" value="The path is invalid." />
+    <define name="BX_HD_DERIVE_INVALID_DERIVED_KEY" value="The key cannot be derived along the path." />
+  </command>
+
   <command symbol="hd-new" formerly="hd-seed" output="hd_private" category="WALLET" description="Create a new HD (BIP32) private key from entropy.">
     <option name="version" type="uint32_t" configuration="wallet.hd_secret_version" description="The desired HD private key version, defaults to 76066276." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy for the new key. Must be at least 128 bits in length. If not specified the entropy is read from STDIN." />
@@ -750,6 +806,18 @@
     <define name="BX_HD_PUBLIC_HARD_OPTION_CONFLICT" value="The hard option requires a private key." />
     <define name="BX_HD_PUBLIC_INVALID_DERIVED_KEY" value="he derived key is invalid." />
     <define name="BX_HD_PUBLIC_VERSION_MISMATCH" value="The version options are inconsistent." />
+  </command>
+
+  <command symbol="hd-to-account" output="string" category="WALLET" description="Derive the BIP44, BIP49, BIP84 or BIP86 account m/purpose'/coin'/account' of a HD (BIP32) master private key, as JSON with its SLIP-132 public key and its receive and change descriptors. The master key of a BIP39 mnemonic is the hd-new key of its mnemonic-to-seed seed.">
+    <option name="account" type="uint32_t" description="The account index, defaults to 0." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
+    <option name="purpose" type="uint32_t" default="84" description="The purpose, 44 (p2pkh), 49 (p2sh-p2wpkh), 84 (p2wpkh) or 86 (p2tr), defaults to 84." />
+    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <argument name="HD_KEY" stdin="true" type="string" description="The HD master private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
+    <define name="BX_HD_TO_ACCOUNT_INVALID_KEY" value="The key is not a HD private key of the network." />
+    <define name="BX_HD_TO_ACCOUNT_INVALID_PURPOSE" value="The purpose is not 44, 49, 84 or 86." />
+    <define name="BX_HD_TO_ACCOUNT_INVALID_ACCOUNT" value="The account index or coin type is not less than 2147483648." />
   </command>
 
   <command symbol="hd-to-ec" output="ec_private" category="WALLET" description="Convert a HD (BIP32) public or private key to the equivalent EC public or private key.">

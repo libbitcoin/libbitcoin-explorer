@@ -55,6 +55,9 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<curve_public>());
     func(make_shared<dice_entropy>());
     func(make_shared<dice_rolls>());
+    func(make_shared<dsc_accounts>());
+    func(make_shared<dsc_decode>());
+    func(make_shared<dsc_derive>());
     func(make_shared<ec_add>());
     func(make_shared<ec_add_secrets>());
     func(make_shared<ec_decompress>());
@@ -148,9 +151,12 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<get_weight>());
     func(make_shared<get_witness>());
     func(make_shared<hardware>());
+    func(make_shared<hd_convert>());
+    func(make_shared<hd_derive>());
     func(make_shared<hd_new>());
     func(make_shared<hd_private>());
     func(make_shared<hd_public>());
+    func(make_shared<hd_to_account>());
     func(make_shared<hd_to_ec>());
     func(make_shared<hd_to_public>());
     func(make_shared<help>());
@@ -261,6 +267,12 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<dice_entropy>();
     if (symbol == dice_rolls::symbol())
         return make_shared<dice_rolls>();
+    if (symbol == dsc_accounts::symbol())
+        return make_shared<dsc_accounts>();
+    if (symbol == dsc_decode::symbol())
+        return make_shared<dsc_decode>();
+    if (symbol == dsc_derive::symbol())
+        return make_shared<dsc_derive>();
     if (symbol == ec_add::symbol())
         return make_shared<ec_add>();
     if (symbol == ec_add_secrets::symbol())
@@ -447,12 +459,18 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<get_witness>();
     if (symbol == hardware::symbol())
         return make_shared<hardware>();
+    if (symbol == hd_convert::symbol())
+        return make_shared<hd_convert>();
+    if (symbol == hd_derive::symbol())
+        return make_shared<hd_derive>();
     if (symbol == hd_new::symbol())
         return make_shared<hd_new>();
     if (symbol == hd_private::symbol())
         return make_shared<hd_private>();
     if (symbol == hd_public::symbol())
         return make_shared<hd_public>();
+    if (symbol == hd_to_account::symbol())
+        return make_shared<hd_to_account>();
     if (symbol == hd_to_ec::symbol())
         return make_shared<hd_to_ec>();
     if (symbol == hd_to_public::symbol())

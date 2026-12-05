@@ -96,6 +96,17 @@ BCX_API size_t roll_count(uint8_t sides, size_t bytes) NOEXCEPT;
  */
 BCX_API bool is_seedable(system::wallet::electrum::seed_prefix prefix) NOEXCEPT;
 
+/**
+ * Serialize an account.
+ * @param[in]  account  The account.
+ * @param[in]  context  The network of the account.
+ * @return              The type, SLIP-132 key (single key), threshold
+ *                      (multisig), and receive and change descriptors.
+ */
+BCX_API system::json::object to_json(
+    const system::wallet::account& account,
+    const system::wallet::context& context);
+
 } // namespace explorer
 } // namespace libbitcoin
 

@@ -138,6 +138,9 @@
     <ClCompile Include="..\..\..\..\src\commands\curve-public.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\dice-entropy.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\dice-rolls.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\dsc-accounts.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\dsc-decode.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\dsc-derive.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-add-secrets.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-add.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-decompress.cpp" />
@@ -187,9 +190,12 @@
     <ClCompile Include="..\..\..\..\src\commands\fetch-tx.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\fetch-utxo.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hardware.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\hd-convert.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\hd-derive.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hd-new.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hd-private.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hd-public.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\hd-to-account.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hd-to-ec.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\hd-to-public.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\help.cpp" />
@@ -294,6 +300,9 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\curve-public.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dice-entropy.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dice-rolls.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-accounts.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-decode.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-derive.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-add-secrets.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-add.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-decompress.hpp" />
@@ -387,9 +396,12 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\get-weight.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\get-witness.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hardware.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-convert.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-derive.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-new.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-private.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-public.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-to-account.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-to-ec.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\hd-to-public.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\help.hpp" />

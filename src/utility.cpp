@@ -94,5 +94,29 @@ bool is_seedable(system::wallet::electrum::seed_prefix prefix) NOEXCEPT
         prefix == seed_prefix::two_factor_authentication_witness;
 }
 
+json::object to_json(const wallet::account& account,
+    const wallet::context& context)
+{
+    json::object out{ { "type", wallet::to_name(account.type()) } };
+    const auto& keys = account.keys();
+    if (!is_zero(wallet::account::to_purpose(account.type())))
+    {
+        const auto& key = keys.front();
+        out["key"] = wallet::account::encode(key.extended, account.type(),
+            context);
+
+        if (key.origin.has_value())
+            out["path"] = wallet::encode_path(key.origin->path);
+    }
+    else
+    {
+        out["threshold"] = account.threshold();
+    }
+
+    out["receive"] = account.receive().encoded();
+    out["change"] = account.change().encoded();
+    return out;
+}
+
 } // namespace explorer
 } // namespace libbitcoin
