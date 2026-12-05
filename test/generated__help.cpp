@@ -363,6 +363,48 @@ BC_AUTO_TEST_CASE(generated__help__dice_rolls__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__dsc_accounts__okay_output)
+{
+    dsc_accounts command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "dsc-accounts", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__dsc_decode__okay_output)
+{
+    dsc_decode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "dsc-decode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__dsc_derive__okay_output)
+{
+    dsc_derive command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "dsc-derive", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__ec_add__okay_output)
 {
     ec_add command;
@@ -1665,6 +1707,34 @@ BC_AUTO_TEST_CASE(generated__help__hardware__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__hd_convert__okay_output)
+{
+    hd_convert command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "hd-convert", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__hd_derive__okay_output)
+{
+    hd_derive command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "hd-derive", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__hd_new__okay_output)
 {
     hd_new command;
@@ -1699,6 +1769,20 @@ BC_AUTO_TEST_CASE(generated__help__hd_public__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "hd-public", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__hd_to_account__okay_output)
+{
+    hd_to_account command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "hd-to-account", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());

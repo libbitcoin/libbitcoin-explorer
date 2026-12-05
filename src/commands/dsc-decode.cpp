@@ -1,0 +1,72 @@
+/**
+ * Copyright (c) 2011-2026 libbitcoin developers (see AUTHORS)
+ *
+ * This file is part of libbitcoin.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+#include <bitcoin/explorer/commands/dsc-decode.hpp>
+
+#include <bitcoin/system.hpp>
+#include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/utility.hpp>
+
+namespace libbitcoin {
+namespace explorer {
+namespace commands {
+
+using namespace bc::system;
+using namespace bc::system::wallet;
+
+console_result dsc_decode::invoke(std::ostream& output,
+    std::ostream& error)
+{
+    // Bound parameters.
+    const auto secret_version = get_secret_version_option();
+    const auto public_version = get_public_version_option();
+    const auto key_version = get_key_version_option();
+    const auto script_version = get_script_version_option();
+    const auto& prefix = get_prefix_option();
+    const auto wif_version = get_wif_version_option();
+    const auto& text = get_descriptor_argument();
+
+    const context network
+    {
+        { secret_version, public_version }, prefix, key_version,
+        script_version, wif_version, {}, btc_mainnet.coin
+    };
+
+    const descriptor instance(text, network);
+    if (!instance)
+    {
+        error << BX_DSC_DECODE_INVALID << std::endl;
+        return console_result::failure;
+    }
+
+    const json::object out
+    {
+        { "descriptor", instance.encoded() },
+        { "checksum", instance.checksum() },
+        { "ranged", instance.ranged() },
+        { "solvable", instance.solvable() },
+        { "private", instance.has_private_keys() }
+    };
+
+    write_stream(output, out);
+    return console_result::okay;
+}
+
+} //namespace commands
+} //namespace explorer
+} //namespace libbitcoin

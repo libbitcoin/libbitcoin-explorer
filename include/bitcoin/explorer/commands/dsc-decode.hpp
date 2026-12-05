@@ -1,0 +1,393 @@
+/**
+ * Copyright (c) 2011-2023 libbitcoin developers (see AUTHORS)
+ *
+ * This file is part of libbitcoin.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+#ifndef BX_DSC_DECODE_HPP
+#define BX_DSC_DECODE_HPP
+
+#include <bitcoin/system.hpp>
+#include <bitcoin/explorer/command.hpp>
+#include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/config/config.hpp>
+#include <bitcoin/explorer/utility.hpp>
+
+/********* GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY **********/
+
+namespace libbitcoin {
+namespace explorer {
+namespace commands {
+
+/**
+ * Various localizable strings.
+ */
+#define BX_DSC_DECODE_INVALID \
+    "The descriptor is invalid."
+
+/**
+ * Class to implement the dsc-decode command.
+ */
+class BCX_API dsc_decode
+  : public command
+{
+public:
+
+    /**
+     * The symbolic (not localizable) command name, lower case.
+     */
+    static const char* symbol()
+    {
+        return "dsc-decode";
+    }
+
+    /**
+     * Destructor.
+     */
+    virtual ~dsc_decode()
+    {
+    }
+
+    /**
+     * The member symbolic (not localizable) command name, lower case.
+     */
+    virtual const char* name()
+    {
+        return dsc_decode::symbol();
+    }
+
+    /**
+     * The localizable command category name, upper case.
+     */
+    virtual const char* category()
+    {
+        return "WALLET";
+    }
+
+    /**
+     * The localizable command description.
+     */
+    virtual const char* description()
+    {
+        return "Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties. A checksum, if present, must be valid.";
+    }
+
+    /**
+     * Load program argument definitions.
+     * A value of -1 indicates that the number of instances is unlimited.
+     * @return  The loaded program argument definitions.
+     */
+    virtual arguments_metadata& load_arguments()
+    {
+        return get_argument_metadata()
+            .add("DESCRIPTOR", 1);
+    }
+
+    /**
+     * Load parameter fallbacks from file or input as appropriate.
+     * @param[in]  input      The input stream for loading the parameters.
+     * @param[in]  variables  The loaded variables.
+     */
+    virtual void load_fallbacks(std::istream& input,
+        po::variables_map& variables)
+    {
+        load_input(get_descriptor_argument(), "DESCRIPTOR", variables, input);
+    }
+
+    /**
+     * Load program option definitions.
+     * @return  The loaded program option definitions.
+     */
+    virtual options_metadata& load_options()
+    {
+        using namespace po;
+        options_description& options = get_option_metadata();
+        options.add_options()
+        (
+            BX_HELP_VARIABLE ",h",
+            value<bool>()->zero_tokens(),
+            "Get a description and instructions for this command."
+        )
+        (
+            BX_CONFIG_VARIABLE ",c",
+            value<system::config::path>(),
+            "The path to the configuration settings file."
+        )
+        (
+            "secret_version,s",
+            value<uint32_t>(&option_.secret_version)->default_value(76066276),
+            "The HD private key version of the network, defaults to 76066276."
+        )
+        (
+            "public_version,v",
+            value<uint32_t>(&option_.public_version)->default_value(76067358),
+            "The HD public key version of the network, defaults to 76067358."
+        )
+        (
+            "key_version,k",
+            value<explorer::config::byte>(&option_.key_version)->default_value(0),
+            "The pay-to-public-key-hash address version of the network, defaults to 0."
+        )
+        (
+            "script_version,r",
+            value<explorer::config::byte>(&option_.script_version)->default_value(5),
+            "The pay-to-script-hash address version of the network, defaults to 5."
+        )
+        (
+            "prefix,x",
+            value<std::string>(&option_.prefix)->default_value("bc"),
+            "The witness address prefix of the network, defaults to 'bc'."
+        )
+        (
+            "wif_version,w",
+            value<explorer::config::byte>(&option_.wif_version)->default_value(128),
+            "The WIF key version of the network, defaults to 128."
+        )
+        (
+            "DESCRIPTOR",
+            value<std::string>(&argument_.descriptor),
+            "The descriptor. If not specified the descriptor is read from STDIN."
+        );
+
+        return options;
+    }
+
+    /**
+     * Set variable defaults from configuration variable values.
+     * @param[in]  variables  The loaded variables.
+     */
+    virtual void set_defaults_from_config(po::variables_map& variables)
+    {
+        const auto& option_secret_version = variables["secret_version"];
+        const auto& option_secret_version_config = variables["wallet.hd_secret_version"];
+        if (option_secret_version.defaulted() && !option_secret_version_config.defaulted())
+        {
+            option_.secret_version = option_secret_version_config.as<uint32_t>();
+        }
+
+        const auto& option_public_version = variables["public_version"];
+        const auto& option_public_version_config = variables["wallet.hd_public_version"];
+        if (option_public_version.defaulted() && !option_public_version_config.defaulted())
+        {
+            option_.public_version = option_public_version_config.as<uint32_t>();
+        }
+
+        const auto& option_key_version = variables["key_version"];
+        const auto& option_key_version_config = variables["wallet.pay_to_public_key_hash_version"];
+        if (option_key_version.defaulted() && !option_key_version_config.defaulted())
+        {
+            option_.key_version = option_key_version_config.as<explorer::config::byte>();
+        }
+
+        const auto& option_script_version = variables["script_version"];
+        const auto& option_script_version_config = variables["wallet.pay_to_script_hash_version"];
+        if (option_script_version.defaulted() && !option_script_version_config.defaulted())
+        {
+            option_.script_version = option_script_version_config.as<explorer::config::byte>();
+        }
+
+        const auto& option_prefix = variables["prefix"];
+        const auto& option_prefix_config = variables["wallet.witness_address_prefix"];
+        if (option_prefix.defaulted() && !option_prefix_config.defaulted())
+        {
+            option_.prefix = option_prefix_config.as<std::string>();
+        }
+
+        const auto& option_wif_version = variables["wif_version"];
+        const auto& option_wif_version_config = variables["wallet.wif_version"];
+        if (option_wif_version.defaulted() && !option_wif_version_config.defaulted())
+        {
+            option_.wif_version = option_wif_version_config.as<explorer::config::byte>();
+        }
+    }
+
+    /**
+     * Invoke the command.
+     * @param[out]  output  The input stream for the command execution.
+     * @param[out]  error   The input stream for the command execution.
+     * @return              The appropriate console return code { -1, 0, 1 }.
+     */
+    virtual console_result invoke(std::ostream& output,
+        std::ostream& cerr);
+
+    /* Properties */
+
+    /**
+     * Get the value of the DESCRIPTOR argument.
+     */
+    virtual std::string& get_descriptor_argument()
+    {
+        return argument_.descriptor;
+    }
+
+    /**
+     * Set the value of the DESCRIPTOR argument.
+     */
+    virtual void set_descriptor_argument(
+        const std::string& value)
+    {
+        argument_.descriptor = value;
+    }
+
+    /**
+     * Get the value of the secret_version option.
+     */
+    virtual uint32_t& get_secret_version_option()
+    {
+        return option_.secret_version;
+    }
+
+    /**
+     * Set the value of the secret_version option.
+     */
+    virtual void set_secret_version_option(
+        const uint32_t& value)
+    {
+        option_.secret_version = value;
+    }
+
+    /**
+     * Get the value of the public_version option.
+     */
+    virtual uint32_t& get_public_version_option()
+    {
+        return option_.public_version;
+    }
+
+    /**
+     * Set the value of the public_version option.
+     */
+    virtual void set_public_version_option(
+        const uint32_t& value)
+    {
+        option_.public_version = value;
+    }
+
+    /**
+     * Get the value of the key_version option.
+     */
+    virtual explorer::config::byte& get_key_version_option()
+    {
+        return option_.key_version;
+    }
+
+    /**
+     * Set the value of the key_version option.
+     */
+    virtual void set_key_version_option(
+        const explorer::config::byte& value)
+    {
+        option_.key_version = value;
+    }
+
+    /**
+     * Get the value of the script_version option.
+     */
+    virtual explorer::config::byte& get_script_version_option()
+    {
+        return option_.script_version;
+    }
+
+    /**
+     * Set the value of the script_version option.
+     */
+    virtual void set_script_version_option(
+        const explorer::config::byte& value)
+    {
+        option_.script_version = value;
+    }
+
+    /**
+     * Get the value of the prefix option.
+     */
+    virtual std::string& get_prefix_option()
+    {
+        return option_.prefix;
+    }
+
+    /**
+     * Set the value of the prefix option.
+     */
+    virtual void set_prefix_option(
+        const std::string& value)
+    {
+        option_.prefix = value;
+    }
+
+    /**
+     * Get the value of the wif_version option.
+     */
+    virtual explorer::config::byte& get_wif_version_option()
+    {
+        return option_.wif_version;
+    }
+
+    /**
+     * Set the value of the wif_version option.
+     */
+    virtual void set_wif_version_option(
+        const explorer::config::byte& value)
+    {
+        option_.wif_version = value;
+    }
+
+private:
+
+    /**
+     * Command line argument bound variables.
+     * Uses cross-compiler safe constructor-based zeroize.
+     * Zeroize for unit test consistency with program_options initialization.
+     */
+    struct argument
+    {
+        argument()
+          : descriptor()
+        {
+        }
+
+        std::string descriptor;
+    } argument_;
+
+    /**
+     * Command line option bound variables.
+     * Uses cross-compiler safe constructor-based zeroize.
+     * Zeroize for unit test consistency with program_options initialization.
+     */
+    struct option
+    {
+        option()
+          : secret_version(),
+            public_version(),
+            key_version(),
+            script_version(),
+            prefix(),
+            wif_version()
+        {
+        }
+
+        uint32_t secret_version;
+        uint32_t public_version;
+        explorer::config::byte key_version;
+        explorer::config::byte script_version;
+        std::string prefix;
+        explorer::config::byte wif_version;
+    } option_;
+};
+
+} // namespace commands
+} // namespace explorer
+} // namespace libbitcoin
+
+#endif

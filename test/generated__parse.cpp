@@ -443,6 +443,76 @@ BC_AUTO_TEST_CASE(generated__parse__dice_rolls__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__dsc_accounts__okay)
+{
+    dsc_accounts command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "dsc-accounts",
+        "--account", "42",
+        "--coin", "42",
+        "--passphrase", "string",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 12, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
+{
+    dsc_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "dsc-decode",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "--key_version", "42",
+        "--script_version", "42",
+        "--prefix", "string",
+        "--wif_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 14, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
+{
+    dsc_derive command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "dsc-derive",
+        "--index", "42",
+        "--count", "42",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "--key_version", "42",
+        "--script_version", "42",
+        "--prefix", "string",
+        "--wif_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 18, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__ec_add__okay)
 {
     ec_add command;
@@ -2112,6 +2182,47 @@ BC_AUTO_TEST_CASE(generated__parse__hardware__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__hd_convert__okay)
+{
+    hd_convert command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "hd-convert",
+        "--type", "string",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__hd_derive__okay)
+{
+    hd_derive command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "hd-derive",
+        "--path", "string",
+        "--public_key",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__hd_new__okay)
 {
     hd_new command;
@@ -2168,6 +2279,28 @@ BC_AUTO_TEST_CASE(generated__parse__hd_public__okay)
 
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__hd_to_account__okay)
+{
+    hd_to_account command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "hd-to-account",
+        "--account", "42",
+        "--coin", "42",
+        "--purpose", "42",
+        "--secret_version", "42",
+        "--public_version", "42",
+        "string",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 12, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

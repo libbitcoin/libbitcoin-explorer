@@ -147,6 +147,21 @@ BC_AUTO_TEST_CASE(generated__symbol__dice_rolls__returns_expected_value)
     BC_REQUIRE_EQUAL(dice_rolls::symbol(), "dice-rolls");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__dsc_accounts__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(dsc_accounts::symbol(), "dsc-accounts");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__dsc_decode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(dsc_decode::symbol(), "dsc-decode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__dsc_derive__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(dsc_derive::symbol(), "dsc-derive");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__ec_add__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(ec_add::symbol(), "ec-add");
@@ -612,6 +627,16 @@ BC_AUTO_TEST_CASE(generated__symbol__hardware__returns_expected_value)
     BC_REQUIRE_EQUAL(hardware::symbol(), "hardware");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__hd_convert__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(hd_convert::symbol(), "hd-convert");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__hd_derive__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(hd_derive::symbol(), "hd-derive");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__hd_new__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(hd_new::symbol(), "hd-new");
@@ -625,6 +650,11 @@ BC_AUTO_TEST_CASE(generated__symbol__hd_private__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__hd_public__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(hd_public::symbol(), "hd-public");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__hd_to_account__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(hd_to_account::symbol(), "hd-to-account");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__hd_to_ec__returns_expected_value)

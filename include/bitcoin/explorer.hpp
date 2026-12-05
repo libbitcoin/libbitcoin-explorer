@@ -49,6 +49,9 @@
 #include <bitcoin/explorer/commands/curve-public.hpp>
 #include <bitcoin/explorer/commands/dice-entropy.hpp>
 #include <bitcoin/explorer/commands/dice-rolls.hpp>
+#include <bitcoin/explorer/commands/dsc-accounts.hpp>
+#include <bitcoin/explorer/commands/dsc-decode.hpp>
+#include <bitcoin/explorer/commands/dsc-derive.hpp>
 #include <bitcoin/explorer/commands/ec-add-secrets.hpp>
 #include <bitcoin/explorer/commands/ec-add.hpp>
 #include <bitcoin/explorer/commands/ec-decompress.hpp>
@@ -142,9 +145,12 @@
 #include <bitcoin/explorer/commands/get-weight.hpp>
 #include <bitcoin/explorer/commands/get-witness.hpp>
 #include <bitcoin/explorer/commands/hardware.hpp>
+#include <bitcoin/explorer/commands/hd-convert.hpp>
+#include <bitcoin/explorer/commands/hd-derive.hpp>
 #include <bitcoin/explorer/commands/hd-new.hpp>
 #include <bitcoin/explorer/commands/hd-private.hpp>
 #include <bitcoin/explorer/commands/hd-public.hpp>
+#include <bitcoin/explorer/commands/hd-to-account.hpp>
 #include <bitcoin/explorer/commands/hd-to-ec.hpp>
 #include <bitcoin/explorer/commands/hd-to-public.hpp>
 #include <bitcoin/explorer/commands/help.hpp>

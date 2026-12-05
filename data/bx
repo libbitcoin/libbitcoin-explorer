@@ -31,6 +31,9 @@ _bx()
         curve-public
         dice-entropy
         dice-rolls
+        dsc-accounts
+        dsc-decode
+        dsc-derive
         ec-add
         ec-add-secrets
         ec-decompress
@@ -124,9 +127,12 @@ _bx()
         get-weight
         get-witness
         hardware
+        hd-convert
+        hd-derive
         hd-new
         hd-private
         hd-public
+        hd-to-account
         hd-to-ec
         hd-to-public
         help
@@ -215,6 +221,15 @@ _bx()
         dice-rolls)
             options="--sides -s --bits -b"
             ;;
+        dsc-accounts)
+            options="--account -a --coin -o --passphrase -p --secret_version -s --public_version -v"
+            ;;
+        dsc-decode)
+            options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w"
+            ;;
+        dsc-derive)
+            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w"
+            ;;
         ec-to-address)
             options="--version -v"
             ;;
@@ -302,6 +317,12 @@ _bx()
         fetch-utxo)
             options="--algorithm -a"
             ;;
+        hd-convert)
+            options="--type -t --secret_version -s --public_version -v"
+            ;;
+        hd-derive)
+            options="--path -p --public_key -u --secret_version -s --public_version -v"
+            ;;
         hd-new)
             options="--version -v"
             ;;
@@ -310,6 +331,9 @@ _bx()
             ;;
         hd-public)
             options="--hard -d --index -i --secret_version -s --public_version -p"
+            ;;
+        hd-to-account)
+            options="--account -a --coin -o --purpose -p --secret_version -s --public_version -v"
             ;;
         hd-to-ec)
             options="--secret_version -s --public_version -p"

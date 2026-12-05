@@ -206,6 +206,11 @@ public:
             "The hierarchical deterministic (HD) private key version, defaults to 76066276."
         )
         (
+            "wallet.coin_type",
+            po::setting(&setting_.wallet.coin_type)->default_value(0),
+            "The BIP44 coin type, defaults to 0."
+        )
+        (
             "wallet.pay_to_public_key_hash_version",
             po::setting(&setting_.wallet.pay_to_public_key_hash_version)->default_value(0),
             "The pay-to-public-key-hash address version, defaults to 0."
@@ -415,6 +420,22 @@ public:
     virtual void set_wallet_hd_secret_version_setting(uint32_t value)
     {
         setting_.wallet.hd_secret_version = value;
+    }
+
+    /**
+     * Get the value of the wallet.coin_type setting.
+     */
+    virtual uint32_t get_wallet_coin_type_setting() const
+    {
+        return setting_.wallet.coin_type;
+    }
+
+    /**
+     * Set the value of the wallet.coin_type setting.
+     */
+    virtual void set_wallet_coin_type_setting(uint32_t value)
+    {
+        setting_.wallet.coin_type = value;
     }
 
     /**
@@ -664,6 +685,7 @@ private:
                 wif_version(),
                 hd_public_version(),
                 hd_secret_version(),
+                coin_type(),
                 pay_to_public_key_hash_version(),
                 pay_to_script_hash_version(),
                 transaction_version(),
@@ -676,6 +698,7 @@ private:
             explorer::config::byte wif_version;
             uint32_t hd_public_version;
             uint32_t hd_secret_version;
+            uint32_t coin_type;
             explorer::config::byte pay_to_public_key_hash_version;
             explorer::config::byte pay_to_script_hash_version;
             uint32_t transaction_version;

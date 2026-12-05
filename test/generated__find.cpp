@@ -147,6 +147,21 @@ BC_AUTO_TEST_CASE(generated__find__dice_rolls__returns_object)
     BC_REQUIRE(find("dice-rolls") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__dsc_accounts__returns_object)
+{
+    BC_REQUIRE(find("dsc-accounts") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__dsc_decode__returns_object)
+{
+    BC_REQUIRE(find("dsc-decode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__dsc_derive__returns_object)
+{
+    BC_REQUIRE(find("dsc-derive") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__ec_add__returns_object)
 {
     BC_REQUIRE(find("ec-add") != nullptr);
@@ -612,6 +627,16 @@ BC_AUTO_TEST_CASE(generated__find__hardware__returns_object)
     BC_REQUIRE(find("hardware") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__hd_convert__returns_object)
+{
+    BC_REQUIRE(find("hd-convert") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__hd_derive__returns_object)
+{
+    BC_REQUIRE(find("hd-derive") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__hd_new__returns_object)
 {
     BC_REQUIRE(find("hd-new") != nullptr);
@@ -625,6 +650,11 @@ BC_AUTO_TEST_CASE(generated__find__hd_private__returns_object)
 BC_AUTO_TEST_CASE(generated__find__hd_public__returns_object)
 {
     BC_REQUIRE(find("hd-public") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__hd_to_account__returns_object)
+{
+    BC_REQUIRE(find("hd-to-account") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__hd_to_ec__returns_object)

@@ -86,6 +86,9 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/curve-public.cpp \
     ${srcdir}/../../src/commands/dice-entropy.cpp \
     ${srcdir}/../../src/commands/dice-rolls.cpp \
+    ${srcdir}/../../src/commands/dsc-accounts.cpp \
+    ${srcdir}/../../src/commands/dsc-decode.cpp \
+    ${srcdir}/../../src/commands/dsc-derive.cpp \
     ${srcdir}/../../src/commands/ec-add-secrets.cpp \
     ${srcdir}/../../src/commands/ec-add.cpp \
     ${srcdir}/../../src/commands/ec-decompress.cpp \
@@ -135,9 +138,12 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/fetch-tx.cpp \
     ${srcdir}/../../src/commands/fetch-utxo.cpp \
     ${srcdir}/../../src/commands/hardware.cpp \
+    ${srcdir}/../../src/commands/hd-convert.cpp \
+    ${srcdir}/../../src/commands/hd-derive.cpp \
     ${srcdir}/../../src/commands/hd-new.cpp \
     ${srcdir}/../../src/commands/hd-private.cpp \
     ${srcdir}/../../src/commands/hd-public.cpp \
+    ${srcdir}/../../src/commands/hd-to-account.cpp \
     ${srcdir}/../../src/commands/hd-to-ec.cpp \
     ${srcdir}/../../src/commands/hd-to-public.cpp \
     ${srcdir}/../../src/commands/help.cpp \
@@ -274,6 +280,9 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/curve-public.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/dice-entropy.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/dice-rolls.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/dsc-accounts.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/dsc-decode.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/dsc-derive.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-add-secrets.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-add.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ec-decompress.hpp \
@@ -367,9 +376,12 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-weight.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/get-witness.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hardware.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/hd-convert.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/hd-derive.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-new.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/hd-to-account.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-to-ec.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/hd-to-public.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/help.hpp \
@@ -518,6 +530,9 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/curve-public.cpp \
     ${srcdir}/../../test/commands/dice-entropy.cpp \
     ${srcdir}/../../test/commands/dice-rolls.cpp \
+    ${srcdir}/../../test/commands/dsc-accounts.cpp \
+    ${srcdir}/../../test/commands/dsc-decode.cpp \
+    ${srcdir}/../../test/commands/dsc-derive.cpp \
     ${srcdir}/../../test/commands/ec-add-secrets.cpp \
     ${srcdir}/../../test/commands/ec-add.cpp \
     ${srcdir}/../../test/commands/ec-decompress.cpp \
@@ -568,9 +583,12 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/fetch-utxo.cpp \
     ${srcdir}/../../test/commands/get.cpp \
     ${srcdir}/../../test/commands/hardware.cpp \
+    ${srcdir}/../../test/commands/hd-convert.cpp \
+    ${srcdir}/../../test/commands/hd-derive.cpp \
     ${srcdir}/../../test/commands/hd-new.cpp \
     ${srcdir}/../../test/commands/hd-private.cpp \
     ${srcdir}/../../test/commands/hd-public.cpp \
+    ${srcdir}/../../test/commands/hd-to-account.cpp \
     ${srcdir}/../../test/commands/hd-to-ec.cpp \
     ${srcdir}/../../test/commands/hd-to-public.cpp \
     ${srcdir}/../../test/commands/help.cpp \

@@ -119,6 +119,9 @@
     <ClCompile Include="..\..\..\..\test\commands\curve-public.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\dice-entropy.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\dice-rolls.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\dsc-accounts.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\dsc-decode.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\dsc-derive.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-add-secrets.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-add.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-decompress.cpp" />
@@ -169,9 +172,12 @@
     <ClCompile Include="..\..\..\..\test\commands\fetch-utxo.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\get.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hardware.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\hd-convert.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\hd-derive.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hd-new.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hd-private.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hd-public.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\hd-to-account.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hd-to-ec.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\hd-to-public.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\help.cpp" />

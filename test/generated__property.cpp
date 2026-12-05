@@ -290,6 +290,109 @@ BC_AUTO_TEST_CASE(generated__property__dice_rolls__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_bits_option()), serial(bits_option));
 }
 
+BC_AUTO_TEST_CASE(generated__property__dsc_accounts__round_trips)
+{
+    dsc_accounts command;
+
+    const std::vector<std::string> words_argument{ { "string" } };
+    command.set_words_argument(words_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_words_argument()), serial(words_argument));
+
+    const uint32_t account_option{ 42 };
+    command.set_account_option(account_option);
+    BC_REQUIRE_EQUAL(serial(command.get_account_option()), serial(account_option));
+
+    const uint32_t coin_option{ 42 };
+    command.set_coin_option(coin_option);
+    BC_REQUIRE_EQUAL(serial(command.get_coin_option()), serial(coin_option));
+
+    const std::string passphrase_option{ "string" };
+    command.set_passphrase_option(passphrase_option);
+    BC_REQUIRE_EQUAL(serial(command.get_passphrase_option()), serial(passphrase_option));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__dsc_decode__round_trips)
+{
+    dsc_decode command;
+
+    const std::string descriptor_argument{ "string" };
+    command.set_descriptor_argument(descriptor_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+
+    const explorer::config::byte key_version_option{ 42 };
+    command.set_key_version_option(key_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_key_version_option()), serial(key_version_option));
+
+    const explorer::config::byte script_version_option{ 42 };
+    command.set_script_version_option(script_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_script_version_option()), serial(script_version_option));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
+
+    const explorer::config::byte wif_version_option{ 42 };
+    command.set_wif_version_option(wif_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_wif_version_option()), serial(wif_version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
+{
+    dsc_derive command;
+
+    const std::string descriptor_argument{ "string" };
+    command.set_descriptor_argument(descriptor_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
+
+    const uint32_t index_option{ 42 };
+    command.set_index_option(index_option);
+    BC_REQUIRE_EQUAL(serial(command.get_index_option()), serial(index_option));
+
+    const uint32_t count_option{ 42 };
+    command.set_count_option(count_option);
+    BC_REQUIRE_EQUAL(serial(command.get_count_option()), serial(count_option));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+
+    const explorer::config::byte key_version_option{ 42 };
+    command.set_key_version_option(key_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_key_version_option()), serial(key_version_option));
+
+    const explorer::config::byte script_version_option{ 42 };
+    command.set_script_version_option(script_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_script_version_option()), serial(script_version_option));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
+
+    const explorer::config::byte wif_version_option{ 42 };
+    command.set_wif_version_option(wif_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_wif_version_option()), serial(wif_version_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__ec_add__round_trips)
 {
     ec_add command;
@@ -1474,6 +1577,52 @@ BC_AUTO_TEST_CASE(generated__property__get_witness__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__hd_convert__round_trips)
+{
+    hd_convert command;
+
+    const std::string hd_key_argument{ "string" };
+    command.set_hd_key_argument(hd_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
+
+    const std::string type_option{ "string" };
+    command.set_type_option(type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__hd_derive__round_trips)
+{
+    hd_derive command;
+
+    const std::string hd_key_argument{ "string" };
+    command.set_hd_key_argument(hd_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
+
+    const std::string path_option{ "string" };
+    command.set_path_option(path_option);
+    BC_REQUIRE_EQUAL(serial(command.get_path_option()), serial(path_option));
+
+    const bool public_key_option{ true };
+    command.set_public_key_option(public_key_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_key_option()), serial(public_key_option));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__hd_new__round_trips)
 {
     hd_new command;
@@ -1527,6 +1676,35 @@ BC_AUTO_TEST_CASE(generated__property__hd_public__round_trips)
     const uint32_t index_option{ 42 };
     command.set_index_option(index_option);
     BC_REQUIRE_EQUAL(serial(command.get_index_option()), serial(index_option));
+
+    const uint32_t secret_version_option{ 42 };
+    command.set_secret_version_option(secret_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_secret_version_option()), serial(secret_version_option));
+
+    const uint32_t public_version_option{ 42 };
+    command.set_public_version_option(public_version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_public_version_option()), serial(public_version_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__hd_to_account__round_trips)
+{
+    hd_to_account command;
+
+    const std::string hd_key_argument{ "string" };
+    command.set_hd_key_argument(hd_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
+
+    const uint32_t account_option{ 42 };
+    command.set_account_option(account_option);
+    BC_REQUIRE_EQUAL(serial(command.get_account_option()), serial(account_option));
+
+    const uint32_t coin_option{ 42 };
+    command.set_coin_option(coin_option);
+    BC_REQUIRE_EQUAL(serial(command.get_coin_option()), serial(coin_option));
+
+    const uint32_t purpose_option{ 42 };
+    command.set_purpose_option(purpose_option);
+    BC_REQUIRE_EQUAL(serial(command.get_purpose_option()), serial(purpose_option));
 
     const uint32_t secret_version_option{ 42 };
     command.set_secret_version_option(secret_version_option);
