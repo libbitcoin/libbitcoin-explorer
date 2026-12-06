@@ -770,7 +770,7 @@
   </command>
 
   <command symbol="hd-derive" output="string" category="WALLET" description="Derive a HD (BIP32) key along a path, such as m/84'/0'/0'/0/5, from another HD key. The derived key retains the SLIP-132 version of the key.">
-    <option name="path" type="string" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ', h or H." />
+    <option name="path" type="string" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h." />
     <option name="public_key" shortcut="u" description="Signal to derive the HD public key of a HD private key." />
     <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
