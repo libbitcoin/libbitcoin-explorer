@@ -15,10 +15,10 @@ on:
         required: true
         type: string
 
-    ref:
-      description: "Branch, tag or commit of the definition repository."
-      required: true
-      type: string
+      ref:
+        description: "Branch, tag or commit of the definition repository."
+        required: true
+        type: string
 
   workflow_call:
     inputs:
