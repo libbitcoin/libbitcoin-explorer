@@ -132,7 +132,7 @@ public:
         (
             "path,p",
             value<std::string>(&option_.path)->required(),
-            "The path from the key, m followed by each index preceded by /, a hardened index followed by ', h or H."
+            "The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h."
         )
         (
             "public_key,u",
