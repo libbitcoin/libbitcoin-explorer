@@ -123,8 +123,8 @@ jobs:
           - basename: bx-linux-x64
             host: x86_64-linux-gnu
             toolchain: x86_64-linux-gnu
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04-arm
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04-arm
             project: libbitcoin-explorer
             program: bx
             linkflags: -static-libstdc++ -static-libgcc
@@ -134,8 +134,8 @@ jobs:
           - basename: bx-linux-arm64
             host: aarch64-linux-gnu
             toolchain: aarch64-linux-gnu
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04-arm
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04-arm
             project: libbitcoin-explorer
             program: bx
             linkflags: -static-libstdc++ -static-libgcc
@@ -145,8 +145,8 @@ jobs:
           - basename: bx-macos-x64
             host: x86_64-apple-darwin
             toolchain: darwin
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04
             sdk: apple
             deployment-target: "13.3"
             project: libbitcoin-explorer
@@ -157,8 +157,8 @@ jobs:
           - basename: bx-macos-arm64
             host: arm64-apple-darwin
             toolchain: darwin
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04
             sdk: apple
             deployment-target: "13.3"
             project: libbitcoin-explorer
@@ -170,8 +170,8 @@ jobs:
           - basename: bx-windows-x64
             host: x86_64-pc-windows-msvc
             toolchain: windows
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04
             sdk: windows
             project: libbitcoin-explorer
             program: bx
@@ -181,8 +181,8 @@ jobs:
           - basename: bx-windows-arm64
             host: aarch64-pc-windows-msvc
             toolchain: windows
-            image-a: ubuntu-24.04
-            image-b: ubuntu-24.04
+            image-principle: ubuntu-24.04
+            image-cross-verify: ubuntu-24.04
             sdk: windows
             project: libbitcoin-explorer
             program: bx
@@ -193,8 +193,8 @@ jobs:
       basename:               ${{ matrix.basename }}
       host:                   ${{ matrix.host }}
       toolchain:              ${{ matrix.toolchain }}
-      image-a:                ${{ matrix.image-a }}
-      image-b:                ${{ matrix.image-b }}
+      image-principle:        ${{ matrix.image-principle }}
+      image-cross-verify:     ${{ matrix.image-cross-verify }}
       flags:                  ${{ matrix.flags }}
       linkflags:              ${{ matrix.linkflags }}
       options:                ${{ matrix.options }}
