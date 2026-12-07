@@ -37,25 +37,21 @@ on:
           - darwin
           - windows
 
-      image-a:
-        description: "Runner image for builder A."
+      image-principle:
+        description: "Runner image for principle builder."
         required: true
         type: choice
         options:
           - ubuntu-24.04
           - ubuntu-24.04-arm
-          - macos-latest
-          - windows-latest
 
-      image-b:
-        description: "Runner image for builder B."
+      image-cross-verify:
+        description: "Runner image for cross-verify builder."
         required: true
         type: choice
         options:
           - ubuntu-24.04
           - ubuntu-24.04-arm
-          - macos-latest
-          - windows-latest
 
       flags:
         description: "Compiler flags (e.g. -march=x86-64 -mtune=generic)."
@@ -144,10 +140,10 @@ on:
       toolchain:
         type: string
         required: true
-      image-a:
+      image-principle:
         type: string
         required: true
-      image-b:
+      image-cross-verify:
         type: string
         required: true
       flags:
@@ -255,7 +251,7 @@ jobs:
     with:
       host: ${{ inputs.host }}
       toolchain: ${{ inputs.toolchain }}
-      runner: ${{ inputs.image-a }}
+      runner: ${{ inputs.image-principle }}
       definition-repository: libbitcoin-explorer
       ref: ${{ inputs.skip-resolve && inputs.ref-explorer || needs.resolve.outputs.explorer }}
 
@@ -278,8 +274,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        builder: [a, b]
-    runs-on: ${{ matrix.builder == 'a' && inputs.image-a || inputs.image-b }}
+        builder: [principle, cross-verify]
+    runs-on: ${{ matrix.builder == 'principle' && inputs.image-principle || inputs.image-cross-verify }}
     timeout-minutes: 360
     steps:
       - name: Checkout libbitcoin-explorer
@@ -405,22 +401,41 @@ jobs:
           FILES=$(ls | grep -v -x toolchain.txt)
           sha256sum ${FILES} | tee SHA256SUMS
 
-      - name: Upload temporary pair artifact
+      - name: Upload binary artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: double-${{ inputs.basename }}-${{ matrix.builder }}
-          path: output
-          retention-days: 1
+          name: ${{ matrix.builder == 'principle' && inputs.basename || format('cv-{0}', inputs.basename) }}
+          path: candidate/*
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Upload symbols artifact
+        if: inputs.include-symbols == true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.builder == 'principle' && format('symbols-{0}', inputs.basename) || format('cv-symbols-{0}', inputs.basename) }}
+          path: symbols/*
+          retention-days: 3
+          if-no-files-found: warn
+
+      - name: Upload comparison material
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: compare-${{ inputs.basename }}-${{ matrix.builder }}
+          path: |
+            output/SHA256SUMS
+            output/toolchain.txt
+          retention-days: 3
 
   compare:
     needs: [resolve, build]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
-      - name: Download pair artifacts
+      - name: Download comparison material
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          pattern: double-${{ inputs.basename }}-*
+          pattern: compare-${{ inputs.basename }}-*
 
       - name: Compare hashes
         id: compare
@@ -428,12 +443,12 @@ jobs:
         env:
           BASENAME: ${{ inputs.basename }}
         run: |
-          A="double-${BASENAME}-a"
-          B="double-${BASENAME}-b"
+          A="compare-${BASENAME}-principle"
+          B="compare-${BASENAME}-cross-verify"
 
           echo "## Comparison for ${BASENAME}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| file | builder a | builder b | status |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| file | principle | cross-verify | status |" >> "$GITHUB_STEP_SUMMARY"
           echo "| --- | --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
 
           if [[ ! -f "${A}/SHA256SUMS" || ! -f "${B}/SHA256SUMS" ]]; then
@@ -456,6 +471,14 @@ jobs:
             echo "Builds are identical." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Download binaries for diffoscope
+        if: steps.compare.outputs.differ == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: "{${{ inputs.basename }},cv-${{ inputs.basename }},symbols-${{ inputs.basename }},cv-symbols-${{ inputs.basename }}}"
+          path: diffoscope-inputs
+          merge-multiple: false
+
       - name: Explain differences
         if: steps.compare.outputs.differ == 'true'
         shell: bash
@@ -465,13 +488,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends diffoscope-minimal binutils
           mkdir report
-          A="double-${BASENAME}-a"
-          B="double-${BASENAME}-b"
-          for FILE in $(cut -d' ' -f3 "${A}/SHA256SUMS"); do
+
+          PRINCIPLE="diffoscope-inputs/${BASENAME}"
+          CV="diffoscope-inputs/cv-${BASENAME}"
+          PRINCIPLE_SYM="diffoscope-inputs/symbols-${BASENAME}"
+          CV_SYM="diffoscope-inputs/cv-symbols-${BASENAME}"
+
+
+          # Binary (line 1 of SHA256SUMS)
+          BINARY=$(awk 'NR == 1 { print $2 }' "compare-${BASENAME}-principle/SHA256SUMS")
+          if [[ -n "${BINARY}" && -f "${PRINCIPLE}/${BINARY}" && -f "${CV}/${BINARY}" ]]; then
             diffoscope --max-report-size 50000000 \
-              --text "report/${FILE}.txt" --html "report/${FILE}.html" \
-              "${A}/${FILE}" "${B}/${FILE}" || true
-          done
+              --text "report/${BINARY}.txt" --html "report/${BINARY}.html" \
+              "${PRINCIPLE}/${BINARY}" "${CV}/${BINARY}" || true
+          fi
+
+          # Symbols (line 2, when present)
+          SYMBOLS=$(awk 'NR == 2 { print $2 }' "compare-${BASENAME}-principle/SHA256SUMS")
+          if [[ -n "${SYMBOLS}" && -f "${PRINCIPLE_SYM}/${SYMBOLS}" && -f "${CV_SYM}/${SYMBOLS}" ]]; then
+            diffoscope --max-report-size 50000000 \
+              --text "report/${SYMBOLS}.txt" --html "report/${SYMBOLS}.html" \
+              "${PRINCIPLE_SYM}/${SYMBOLS}" "${CV_SYM}/${SYMBOLS}" || true
+          fi
+
           head -c 30000 report/*.txt || true
 
       - name: Upload diffoscope report
@@ -481,59 +520,6 @@ jobs:
           name: diffoscope-${{ inputs.basename }}
           path: report
           retention-days: 7
-
-      - name: Prepare permanent artifacts
-        if: steps.compare.outputs.differ != 'true' && steps.compare.outputs.missing != 'true'
-        shell: bash
-        env:
-          BASENAME: ${{ inputs.basename }}
-          INCLUDE_SYMBOLS: ${{ inputs.include-symbols }}
-        run: |
-          A="double-${BASENAME}-a"
-          mkdir -p binary
-
-          # Line 1 of SHA256SUMS is the release binary (same convention as Guix package_*)
-          BINARY=$(awk 'NR == 1 { print $2 }' "${A}/SHA256SUMS")
-          if [[ -z "${BINARY}" || ! -f "${A}/${BINARY}" ]]; then
-            echo "::error::Release binary not found from SHA256SUMS for ${BASENAME}"
-            cat "${A}/SHA256SUMS" || true
-            ls -la "${A}"
-            exit 1
-          fi
-          cp "${A}/${BINARY}" binary/
-
-          # Line 2 is the symbols file when present
-          if [[ "${INCLUDE_SYMBOLS}" == "true" ]]; then
-            mkdir -p symbols
-            SYMBOLS=$(awk 'NR == 2 { print $2 }' "${A}/SHA256SUMS")
-            if [[ -n "${SYMBOLS}" && -f "${A}/${SYMBOLS}" ]]; then
-              cp "${A}/${SYMBOLS}" symbols/
-            else
-              echo "::warning::include-symbols is true but no symbols entry found in SHA256SUMS"
-              cat "${A}/SHA256SUMS" || true
-            fi
-          fi
-
-      - name: Upload permanent artifacts (only on match)
-        if: steps.compare.outputs.differ != 'true' && steps.compare.outputs.missing != 'true'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: ${{ inputs.basename }}
-          path: binary/*
-          retention-days: 1
-          if-no-files-found: error
-
-      - name: Upload symbols artifact (only on match and when enabled)
-        if: >
-          steps.compare.outputs.differ != 'true' &&
-          steps.compare.outputs.missing != 'true' &&
-          inputs.include-symbols == true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: symbols-${{ inputs.basename }}
-          path: symbols/*
-          retention-days: 1
-          if-no-files-found: warn
 
       - name: Fail on difference or missing
         if: steps.compare.outputs.differ == 'true' || steps.compare.outputs.missing == 'true'
