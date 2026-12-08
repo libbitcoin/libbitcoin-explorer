@@ -68,17 +68,9 @@ static const value* find_property(const value& json,
 }
 
 static bool read_property(value& out, std::ostream& error,
-    const std::string& json, const std::string& name)
+    const value& json, const std::string& name)
 {
-    code ec{};
-    const auto document = parse(json, ec);
-    if (ec)
-    {
-        error << BX_JSON_INVALID << std::endl;
-        return false;
-    }
-
-    const auto property = find_property(document, name);
+    const auto property = find_property(json, name);
     if (is_null(property))
     {
         error << BX_JSON_MISSING << std::endl;
@@ -100,7 +92,7 @@ console_result write_value(std::ostream& output, const value& property)
 }
 
 console_result write_property(std::ostream& output, std::ostream& error,
-    const std::string& json, const std::string& name)
+    const value& json, const std::string& name)
 {
     value property{};
     if (!read_property(property, error, json, name))
@@ -110,7 +102,7 @@ console_result write_property(std::ostream& output, std::ostream& error,
 }
 
 console_result write_element(std::ostream& output, std::ostream& error,
-    const std::string& json, const std::string& name, uint32_t index)
+    const value& json, const std::string& name, uint32_t index)
 {
     value property{};
     if (!read_property(property, error, json, name))

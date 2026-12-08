@@ -473,6 +473,11 @@ if ( with-console )
     "${CMAKE_CURRENT_SOURCE_DIR}/../../console/*.cpp"
   )
 
+  set( bitcoin_explorer_objects_MAIN ${bitcoin_explorer_objects_SOURCES} )
+  list( FILTER bitcoin_explorer_objects_MAIN INCLUDE REGEX "/main[.]cpp$" )
+  list( FILTER bitcoin_explorer_objects_SOURCES EXCLUDE REGEX "/main[.]cpp$" )
+  list( PREPEND bitcoin_explorer_objects_SOURCES ${bitcoin_explorer_objects_MAIN} )
+
   target_sources( bitcoin-explorer-objects
     PRIVATE
       ${bitcoin_explorer_objects_SOURCES}

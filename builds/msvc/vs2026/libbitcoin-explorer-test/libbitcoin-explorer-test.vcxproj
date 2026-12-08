@@ -240,13 +240,22 @@
     <ClCompile Include="..\..\..\..\test\config\algorithm.cpp" />
     <ClCompile Include="..\..\..\..\test\config\byte.cpp" />
     <ClCompile Include="..\..\..\..\test\config\descriptor.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\dns_name.cpp" />
     <ClCompile Include="..\..\..\..\test\config\ec_private.cpp" />
     <ClCompile Include="..\..\..\..\test\config\electrum.cpp" />
     <ClCompile Include="..\..\..\..\test\config\group.cpp" />
     <ClCompile Include="..\..\..\..\test\config\hd_key.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\hd_path.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\ip_address.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\json.cpp">
+      <ObjectFileName>$(IntDir)test_config_json.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\test\config\rolls.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\test\config\share.cpp" />
     <ClCompile Include="..\..\..\..\test\config\sighash.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\tls_key.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\test\define.cpp" />
     <ClCompile Include="..\..\..\..\test\dispatch.cpp" />
     <ClCompile Include="..\..\..\..\test\display.cpp" />
@@ -260,7 +269,9 @@
     <ClCompile Include="..\..\..\..\test\generated__parse.cpp" />
     <ClCompile Include="..\..\..\..\test\generated__property.cpp" />
     <ClCompile Include="..\..\..\..\test\generated__symbol.cpp" />
-    <ClCompile Include="..\..\..\..\test\json.cpp" />
+    <ClCompile Include="..\..\..\..\test\json.cpp">
+      <ObjectFileName>$(IntDir)test_json.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\test\main.cpp" />
     <ClCompile Include="..\..\..\..\test\parser.cpp" />
     <ClCompile Include="..\..\..\..\test\utility.cpp" />

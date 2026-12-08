@@ -30,34 +30,18 @@ using namespace bc::system;
 using namespace bc::system::json;
 using namespace bc::system::wallet;
 
-console_result bech32_decode::invoke(std::ostream& output,
-    std::ostream& error)
+console_result bech32_decode::invoke(std::ostream& output, std::ostream&)
 {
-    std::string prefix{};
-    uint8_t version{};
-    data_chunk program{};
-    const auto result = witness_address::parse_address(prefix, version,
-        program, trim_copy(get_address_argument()));
-
-    if (result == witness_address::parse_result::checksum_invalid)
-    {
-        error << BX_BECH32_DECODE_INVALID_CHECKSUM << std::endl;
-        return console_result::failure;
-    }
-
-    if (result != witness_address::parse_result::valid)
-    {
-        error << BX_BECH32_DECODE_INVALID << std::endl;
-        return console_result::failure;
-    }
+    // Bound parameters.
+    const auto& address = get_address_argument();
 
     write_stream(output, object
     {
         { "bech32", object
             {
-                { "prefix", prefix },
-                { "program", encode_base16(program) },
-                { "version", version }
+                { "prefix", address.prefix() },
+                { "program", encode_base16(address.program()) },
+                { "version", address.version() }
             }
         }
     });

@@ -36,8 +36,6 @@ namespace commands {
  */
 #define BX_HD_DERIVE_INVALID_KEY \
     "The key is not a HD key of the network."
-#define BX_HD_DERIVE_INVALID_PATH \
-    "The path is invalid."
 #define BX_HD_DERIVE_INVALID_DERIVED_KEY \
     "The key cannot be derived along the path."
 
@@ -131,7 +129,7 @@ public:
         )
         (
             "path,p",
-            value<std::string>(&option_.path)->required(),
+            value<explorer::config::hd_path>(&option_.path)->required(),
             "The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h."
         )
         (
@@ -210,7 +208,7 @@ public:
     /**
      * Get the value of the path option.
      */
-    virtual std::string& get_path_option()
+    virtual explorer::config::hd_path& get_path_option()
     {
         return option_.path;
     }
@@ -219,7 +217,7 @@ public:
      * Set the value of the path option.
      */
     virtual void set_path_option(
-        const std::string& value)
+        const explorer::config::hd_path& value)
     {
         option_.path = value;
     }
@@ -307,7 +305,7 @@ private:
         {
         }
 
-        std::string path;
+        explorer::config::hd_path path;
         bool public_key;
         uint32_t secret_version;
         uint32_t public_version;

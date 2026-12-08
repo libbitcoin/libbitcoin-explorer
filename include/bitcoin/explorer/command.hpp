@@ -187,7 +187,7 @@ public:
         )
         (
             "wallet.witness_address_prefix",
-            po::setting(&setting_.wallet.witness_address_prefix)->default_value("bc"),
+            po::setting(&setting_.wallet.witness_address_prefix)->default_value({ "bc" }),
             "The witness address prefix, defaults to 'bc'."
         )
         (
@@ -361,7 +361,7 @@ public:
     /**
      * Get the value of the wallet.witness_address_prefix setting.
      */
-    virtual std::string get_wallet_witness_address_prefix_setting() const
+    virtual explorer::config::witness_prefix get_wallet_witness_address_prefix_setting() const
     {
         return setting_.wallet.witness_address_prefix;
     }
@@ -369,7 +369,7 @@ public:
     /**
      * Set the value of the wallet.witness_address_prefix setting.
      */
-    virtual void set_wallet_witness_address_prefix_setting(std::string value)
+    virtual void set_wallet_witness_address_prefix_setting(explorer::config::witness_prefix value)
     {
         setting_.wallet.witness_address_prefix = value;
     }
@@ -694,7 +694,7 @@ private:
             }
 
             explorer::config::byte witness_version;
-            std::string witness_address_prefix;
+            explorer::config::witness_prefix witness_address_prefix;
             explorer::config::byte wif_version;
             uint32_t hd_public_version;
             uint32_t hd_secret_version;

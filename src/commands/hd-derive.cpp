@@ -32,19 +32,11 @@ using namespace bc::system::wallet;
 console_result hd_derive::invoke(std::ostream& output, std::ostream& error)
 {
     // Bound parameters.
-    const auto& text = get_path_option();
+    const hd_path& path = get_path_option();
     const auto public_only = get_public_key_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
-    const hd_key& value = get_hd_key_argument();
-    const auto key = encode_base58(value);
-
-    hd_path path{};
-    if (!decode_path(path, text))
-    {
-        error << BX_HD_DERIVE_INVALID_PATH << std::endl;
-        return console_result::failure;
-    }
+    const hd_key& key = get_hd_key_argument();
 
     auto network = btc_mainnet;
     network.hd = { secret_version, public_version };

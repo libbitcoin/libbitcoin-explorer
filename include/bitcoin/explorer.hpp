@@ -216,15 +216,22 @@
 #include <bitcoin/explorer/config/bytes.hpp>
 #include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/config/descriptor.hpp>
+#include <bitcoin/explorer/config/dns_name.hpp>
 #include <bitcoin/explorer/config/ec_private.hpp>
 #include <bitcoin/explorer/config/electrum.hpp>
 #include <bitcoin/explorer/config/group.hpp>
 #include <bitcoin/explorer/config/hd_key.hpp>
+#include <bitcoin/explorer/config/hd_path.hpp>
+#include <bitcoin/explorer/config/ip_address.hpp>
+#include <bitcoin/explorer/config/json.hpp>
 #include <bitcoin/explorer/config/language.hpp>
 #include <bitcoin/explorer/config/rolls.hpp>
+#include <bitcoin/explorer/config/script_type.hpp>
 #include <bitcoin/explorer/config/share.hpp>
 #include <bitcoin/explorer/config/sighash.hpp>
 #include <bitcoin/explorer/config/signature.hpp>
+#include <bitcoin/explorer/config/tls_key.hpp>
+#include <bitcoin/explorer/config/witness_prefix.hpp>
 #include <bitcoin/explorer/config/wrapper.hpp>
 
 #endif

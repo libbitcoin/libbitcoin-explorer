@@ -128,7 +128,7 @@ public:
         )
         (
             "JSON",
-            value<std::string>(&argument_.json),
+            value<explorer::config::json>(&argument_.json),
             "The JSON object. If not specified the object is read from STDIN."
         );
 
@@ -178,7 +178,7 @@ public:
     /**
      * Get the value of the JSON argument.
      */
-    virtual std::string& get_json_argument()
+    virtual explorer::config::json& get_json_argument()
     {
         return argument_.json;
     }
@@ -187,7 +187,7 @@ public:
      * Set the value of the JSON argument.
      */
     virtual void set_json_argument(
-        const std::string& value)
+        const explorer::config::json& value)
     {
         argument_.json = value;
     }
@@ -208,7 +208,7 @@ private:
         }
 
         uint32_t index;
-        std::string json;
+        explorer::config::json json;
     } argument_;
 
     /**

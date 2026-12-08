@@ -36,8 +36,6 @@ namespace commands {
  */
 #define BX_TLS_CERT_INVALID_KEY \
     "The private key is not a valid PEM P-384 or P-256 private key."
-#define BX_TLS_CERT_INVALID_IP \
-    "An IP address is not valid."
 #define BX_TLS_CERT_UNNAMED \
     "The certificate requires a common name, a host name or an IP address."
 #define BX_TLS_CERT_INVALID_VALIDITY \
@@ -138,12 +136,12 @@ public:
         )
         (
             "host,o",
-            value<std::vector<std::string>>(&option_.hosts),
+            value<std::vector<explorer::config::dns_name>>(&option_.hosts),
             "A DNS host name of the server. Specify once for each name."
         )
         (
             "ip,i",
-            value<std::vector<std::string>>(&option_.ips),
+            value<std::vector<explorer::config::ip_address>>(&option_.ips),
             "An IPv4 or IPv6 address of the server. Specify once for each address."
         )
         (
@@ -158,7 +156,7 @@ public:
         )
         (
             "PRIVATE_KEY",
-            value<std::string>(&argument_.private_key),
+            value<explorer::config::tls_key>(&argument_.private_key),
             "The PEM P-384 or P-256 private key of the certificate. If not specified the key is read from STDIN."
         );
 
@@ -187,7 +185,7 @@ public:
     /**
      * Get the value of the PRIVATE_KEY argument.
      */
-    virtual std::string& get_private_key_argument()
+    virtual explorer::config::tls_key& get_private_key_argument()
     {
         return argument_.private_key;
     }
@@ -196,7 +194,7 @@ public:
      * Set the value of the PRIVATE_KEY argument.
      */
     virtual void set_private_key_argument(
-        const std::string& value)
+        const explorer::config::tls_key& value)
     {
         argument_.private_key = value;
     }
@@ -221,7 +219,7 @@ public:
     /**
      * Get the value of the host options.
      */
-    virtual std::vector<std::string>& get_hosts_option()
+    virtual std::vector<explorer::config::dns_name>& get_hosts_option()
     {
         return option_.hosts;
     }
@@ -230,7 +228,7 @@ public:
      * Set the value of the host options.
      */
     virtual void set_hosts_option(
-        const std::vector<std::string>& value)
+        const std::vector<explorer::config::dns_name>& value)
     {
         option_.hosts = value;
     }
@@ -238,7 +236,7 @@ public:
     /**
      * Get the value of the ip options.
      */
-    virtual std::vector<std::string>& get_ips_option()
+    virtual std::vector<explorer::config::ip_address>& get_ips_option()
     {
         return option_.ips;
     }
@@ -247,7 +245,7 @@ public:
      * Set the value of the ip options.
      */
     virtual void set_ips_option(
-        const std::vector<std::string>& value)
+        const std::vector<explorer::config::ip_address>& value)
     {
         option_.ips = value;
     }
@@ -300,7 +298,7 @@ private:
         {
         }
 
-        std::string private_key;
+        explorer::config::tls_key private_key;
     } argument_;
 
     /**
@@ -320,8 +318,8 @@ private:
         }
 
         std::string name;
-        std::vector<std::string> hosts;
-        std::vector<std::string> ips;
+        std::vector<explorer::config::dns_name> hosts;
+        std::vector<explorer::config::ip_address> ips;
         uint64_t not_before;
         uint32_t days;
     } option_;

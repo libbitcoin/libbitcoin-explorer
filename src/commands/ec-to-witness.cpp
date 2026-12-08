@@ -25,18 +25,11 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::wallet;
 
-console_result ec_to_witness::invoke(std::ostream& output, std::ostream& error)
+console_result ec_to_witness::invoke(std::ostream& output, std::ostream&)
 {
     // Bound parameters.
     const auto& point = get_ec_public_key_argument();
-    const auto& prefix = get_prefix_argument();
-
-    if (witness_address::parse_prefix(prefix) !=
-        witness_address::parse_result::valid)
-    {
-        error << BX_EC_TO_WITNESS_INVALID_PREFIX << std::endl;
-        return console_result::failure;
-    }
+    const std::string& prefix = get_prefix_argument();
 
     const witness_address address(point, prefix);
 

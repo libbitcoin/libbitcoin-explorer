@@ -39,7 +39,7 @@ BC_AUTO_TEST_CASE(settings__invoke__test_values__okay_output)
 {
     BX_DECLARE_COMMAND(commands::settings);
     command.set_wallet_witness_version_setting(7);
-    command.set_wallet_witness_address_prefix_setting("tb");
+    command.set_wallet_witness_address_prefix_setting({ "tb" });
     command.set_wallet_wif_version_setting(1);
     command.set_wallet_hd_public_version_setting(2);
     command.set_wallet_hd_secret_version_setting(3);

@@ -259,18 +259,29 @@
     <ClCompile Include="..\..\..\..\src\config\byte.cpp" />
     <ClCompile Include="..\..\..\..\src\config\bytes.cpp" />
     <ClCompile Include="..\..\..\..\src\config\descriptor.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\dns_name.cpp" />
     <ClCompile Include="..\..\..\..\src\config\ec_private.cpp" />
     <ClCompile Include="..\..\..\..\src\config\group.cpp" />
     <ClCompile Include="..\..\..\..\src\config\hd_key.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\hd_path.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\ip_address.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\json.cpp">
+      <ObjectFileName>$(IntDir)src_config_json.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\config\language.cpp" />
     <ClCompile Include="..\..\..\..\src\config\rolls.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\src\config\share.cpp" />
     <ClCompile Include="..\..\..\..\src\config\signature.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\tls_key.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\src\define.cpp" />
     <ClCompile Include="..\..\..\..\src\dispatch.cpp" />
     <ClCompile Include="..\..\..\..\src\display.cpp" />
     <ClCompile Include="..\..\..\..\src\generated.cpp" />
-    <ClCompile Include="..\..\..\..\src\json.cpp" />
+    <ClCompile Include="..\..\..\..\src\json.cpp">
+      <ObjectFileName>$(IntDir)src_json.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\parser.cpp" />
     <ClCompile Include="..\..\..\..\src\utility.cpp" />
   </ItemGroup>
@@ -469,15 +480,22 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\bytes.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\config.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\descriptor.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\dns_name.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\ec_private.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\electrum.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\group.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\hd_key.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\hd_path.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\ip_address.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\json.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\language.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\rolls.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\script_type.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\share.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\sighash.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\signature.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\tls_key.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\witness_prefix.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\wrapper.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\define.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\dispatch.hpp" />

@@ -26,8 +26,7 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// Reader of descriptor characters and checksum (if any), as the expression
-// cannot be parsed independent of network.
+// Reader of descriptor characters and checksum (if any).
 
 class BCX_API descriptor
 {

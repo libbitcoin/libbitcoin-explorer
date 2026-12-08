@@ -32,12 +32,6 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
- */
-#define BX_SCRIPT_TO_WITNESS_INVALID_PREFIX \
-    "The prefix is invalid."
-
-/**
  * Class to implement the script-to-witness command.
  */
 class BCX_API script_to_witness
@@ -128,7 +122,7 @@ public:
         )
         (
             "prefix",
-            value<std::string>(&argument_.prefix)->default_value("bc"),
+            value<explorer::config::witness_prefix>(&argument_.prefix)->default_value({ "bc" }),
             "The desired witness address prefix, defaults to 'bc'."
         )
         (
@@ -150,7 +144,7 @@ public:
         const auto& argument_prefix_config = variables["wallet.witness_address_prefix"];
         if (argument_prefix.defaulted() && !argument_prefix_config.defaulted())
         {
-            argument_.prefix = argument_prefix_config.as<std::string>();
+            argument_.prefix = argument_prefix_config.as<explorer::config::witness_prefix>();
         }
     }
 
@@ -168,7 +162,7 @@ public:
     /**
      * Get the value of the prefix argument.
      */
-    virtual std::string& get_prefix_argument()
+    virtual explorer::config::witness_prefix& get_prefix_argument()
     {
         return argument_.prefix;
     }
@@ -177,7 +171,7 @@ public:
      * Set the value of the prefix argument.
      */
     virtual void set_prefix_argument(
-        const std::string& value)
+        const explorer::config::witness_prefix& value)
     {
         argument_.prefix = value;
     }
@@ -214,7 +208,7 @@ private:
         {
         }
 
-        std::string prefix;
+        explorer::config::witness_prefix prefix;
         system::config::script script;
     } argument_;
 

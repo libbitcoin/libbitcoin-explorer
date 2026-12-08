@@ -36,8 +36,8 @@ namespace commands {
  */
 #define BX_HD_CONVERT_INVALID_KEY \
     "The key is not a HD key of the network."
-#define BX_HD_CONVERT_INVALID_TYPE \
-    "The type is not 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'."
+#define BX_HD_CONVERT_INVALID_NETWORK \
+    "The network has no version of the type."
 
 /**
  * Class to implement the hd-convert command.
@@ -129,7 +129,7 @@ public:
         )
         (
             "type,t",
-            value<std::string>(&option_.type)->required(),
+            value<explorer::config::script_type>(&option_.type)->required(),
             "The output script type, 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'. The 'p2pkh' and 'p2tr' types are the BIP32 version."
         )
         (
@@ -203,7 +203,7 @@ public:
     /**
      * Get the value of the type option.
      */
-    virtual std::string& get_type_option()
+    virtual explorer::config::script_type& get_type_option()
     {
         return option_.type;
     }
@@ -212,7 +212,7 @@ public:
      * Set the value of the type option.
      */
     virtual void set_type_option(
-        const std::string& value)
+        const explorer::config::script_type& value)
     {
         option_.type = value;
     }
@@ -282,7 +282,7 @@ private:
         {
         }
 
-        std::string type;
+        explorer::config::script_type type;
         uint32_t secret_version;
         uint32_t public_version;
     } option_;

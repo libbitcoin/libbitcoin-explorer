@@ -22,7 +22,6 @@
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
 
-#define BX_JSON_INVALID "The input is not valid JSON."
 #define BX_JSON_MISSING "The property is not present."
 #define BX_JSON_NOT_LIST "The property is not a list."
 #define BX_JSON_OUT_OF_RANGE "The index is out of range."
@@ -43,12 +42,13 @@ BCX_API console_result write_value(std::ostream& output,
 
 /// Write the named property of a JSON object, a string without quotes.
 BCX_API console_result write_property(std::ostream& output,
-    std::ostream& error, const std::string& json, const std::string& name);
+    std::ostream& error, const system::json::value& json,
+    const std::string& name);
 
 /// Write the indexed element of the named list property of a JSON object.
 BCX_API console_result write_element(std::ostream& output,
-    std::ostream& error, const std::string& json, const std::string& name,
-    uint32_t index);
+    std::ostream& error, const system::json::value& json,
+    const std::string& name, uint32_t index);
 
 } // namespace explorer
 } // namespace libbitcoin

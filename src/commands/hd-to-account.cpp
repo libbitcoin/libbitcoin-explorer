@@ -38,8 +38,7 @@ console_result hd_to_account::invoke(std::ostream& output,
     const auto purpose = get_purpose_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
-    const hd_key& value = get_hd_key_argument();
-    const auto key = encode_base58(value);
+    const hd_key& key = get_hd_key_argument();
 
     auto type = script_type::invalid;
     switch (purpose)

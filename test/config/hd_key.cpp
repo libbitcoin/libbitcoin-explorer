@@ -47,6 +47,11 @@ BC_AUTO_TEST_CASE(hd_key__constructor__not_base58__throws_istream_exception)
     BC_REQUIRE_THROW(hd_key("baadf00d0"), istream_exception);
 }
 
+BC_AUTO_TEST_CASE(hd_key__constructor__bad_checksum__throws_istream_exception)
+{
+    BC_REQUIRE_THROW(hd_key("xpub661MyMwAqRbcGH3yTb2kMQGnsLziRTJZ8vNthsVSCGbdBr8CGDWKxnGAFYgyKTzBtwvPPmfVAWJuFmxRXjSbUTg87wDkWQ5GmzpfUcN9t8a"), istream_exception);
+}
+
 BC_AUTO_TEST_CASE(hd_key__constructor__short_key__throws_istream_exception)
 {
     BC_REQUIRE_THROW(hd_key("baadf00d"), istream_exception);

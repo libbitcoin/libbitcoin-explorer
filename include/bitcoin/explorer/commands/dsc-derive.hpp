@@ -159,7 +159,7 @@ public:
         )
         (
             "prefix,x",
-            value<std::string>(&option_.prefix)->default_value("bc"),
+            value<explorer::config::witness_prefix>(&option_.prefix)->default_value({ "bc" }),
             "The witness address prefix of the network, defaults to 'bc'."
         )
         (
@@ -214,7 +214,7 @@ public:
         const auto& option_prefix_config = variables["wallet.witness_address_prefix"];
         if (option_prefix.defaulted() && !option_prefix_config.defaulted())
         {
-            option_.prefix = option_prefix_config.as<std::string>();
+            option_.prefix = option_prefix_config.as<explorer::config::witness_prefix>();
         }
 
         const auto& option_wif_version = variables["wif_version"];
@@ -358,7 +358,7 @@ public:
     /**
      * Get the value of the prefix option.
      */
-    virtual std::string& get_prefix_option()
+    virtual explorer::config::witness_prefix& get_prefix_option()
     {
         return option_.prefix;
     }
@@ -367,7 +367,7 @@ public:
      * Set the value of the prefix option.
      */
     virtual void set_prefix_option(
-        const std::string& value)
+        const explorer::config::witness_prefix& value)
     {
         option_.prefix = value;
     }
@@ -431,7 +431,7 @@ private:
         uint32_t public_version;
         explorer::config::byte key_version;
         explorer::config::byte script_version;
-        std::string prefix;
+        explorer::config::witness_prefix prefix;
         explorer::config::byte wif_version;
     } option_;
 };
