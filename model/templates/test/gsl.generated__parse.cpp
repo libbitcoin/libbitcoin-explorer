@@ -36,6 +36,9 @@ BC_AUTO_TEST_SUITE(generated__parse)
 .   for command.argument
 .       tokens = tokens + 1
 .   endfor
+.   if (count(command.argument) > 0)
+.       tokens = tokens + 1
+.   endif
 
 BC_AUTO_TEST_CASE(generated__parse__$(symbol:c)__okay)
 {
@@ -53,6 +56,9 @@ BC_AUTO_TEST_CASE(generated__parse__$(symbol:c)__okay)
         "--$(name:lower,c)", "$(sample_value(option_type))",
 .       endif
 .   endfor
+.   if (count(command.argument) > 0)
+        "--",
+.   endif
 .   for command.argument
 .       argument_type = normalize_type(!true(), !true(), type)
         "$(sample_value(argument_type))",

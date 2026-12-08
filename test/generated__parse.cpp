@@ -36,11 +36,12 @@ BC_AUTO_TEST_CASE(generated__parse__address_decode__okay)
     const char* argv[]
     {
         "address-decode",
+        "--",
         "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -54,11 +55,12 @@ BC_AUTO_TEST_CASE(generated__parse__address_embed__okay)
     {
         "address-embed",
         "--version", "42",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -72,11 +74,12 @@ BC_AUTO_TEST_CASE(generated__parse__address_encode__okay)
     {
         "address-encode",
         "--version", "42",
+        "--",
         "b472a266d0bd89c13706a4132ccfb16f7c3b9fcb",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -89,11 +92,12 @@ BC_AUTO_TEST_CASE(generated__parse__address_to_key__okay)
     const char* argv[]
     {
         "address-to-key",
+        "--",
         "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -106,11 +110,12 @@ BC_AUTO_TEST_CASE(generated__parse__address_to_script__okay)
     const char* argv[]
     {
         "address-to-script",
+        "--",
         "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -123,11 +128,12 @@ BC_AUTO_TEST_CASE(generated__parse__base16_decode__okay)
     const char* argv[]
     {
         "base16-decode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -140,11 +146,12 @@ BC_AUTO_TEST_CASE(generated__parse__base16_encode__okay)
     const char* argv[]
     {
         "base16-encode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -157,11 +164,12 @@ BC_AUTO_TEST_CASE(generated__parse__base32_decode__okay)
     const char* argv[]
     {
         "base32-decode",
+        "--",
         "MJQWCZDGGAYGI===",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -174,11 +182,12 @@ BC_AUTO_TEST_CASE(generated__parse__base32_encode__okay)
     const char* argv[]
     {
         "base32-encode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -191,11 +200,12 @@ BC_AUTO_TEST_CASE(generated__parse__base58_decode__okay)
     const char* argv[]
     {
         "base58-decode",
+        "--",
         "5mm7zk",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -208,11 +218,12 @@ BC_AUTO_TEST_CASE(generated__parse__base58_encode__okay)
     const char* argv[]
     {
         "base58-encode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -225,11 +236,12 @@ BC_AUTO_TEST_CASE(generated__parse__base64_decode__okay)
     const char* argv[]
     {
         "base64-decode",
+        "--",
         "YmFhZGYwMGQ=",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -242,11 +254,12 @@ BC_AUTO_TEST_CASE(generated__parse__base64_encode__okay)
     const char* argv[]
     {
         "base64-encode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -259,11 +272,12 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_decode__okay)
     const char* argv[]
     {
         "bech32-decode",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -277,12 +291,13 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_encode__okay)
     {
         "bech32-encode",
         "--version", "42",
+        "--",
         "string",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -295,11 +310,12 @@ BC_AUTO_TEST_CASE(generated__parse__bitcoin160__okay)
     const char* argv[]
     {
         "bitcoin160",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -312,11 +328,12 @@ BC_AUTO_TEST_CASE(generated__parse__bitcoin256__okay)
     const char* argv[]
     {
         "bitcoin256",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -329,11 +346,12 @@ BC_AUTO_TEST_CASE(generated__parse__btc_to_satoshi__okay)
     const char* argv[]
     {
         "btc-to-satoshi",
+        "--",
         "42.42",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -346,11 +364,12 @@ BC_AUTO_TEST_CASE(generated__parse__checked_decode__okay)
     const char* argv[]
     {
         "checked-decode",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -364,11 +383,12 @@ BC_AUTO_TEST_CASE(generated__parse__checked_encode__okay)
     {
         "checked-encode",
         "--version", "42",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -381,11 +401,12 @@ BC_AUTO_TEST_CASE(generated__parse__curve_new__okay)
     const char* argv[]
     {
         "curve-new",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -398,11 +419,12 @@ BC_AUTO_TEST_CASE(generated__parse__curve_public__okay)
     const char* argv[]
     {
         "curve-public",
+        "--",
         "HelloWorld",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -416,11 +438,12 @@ BC_AUTO_TEST_CASE(generated__parse__dice_entropy__okay)
     {
         "dice-entropy",
         "--sides", "42",
+        "--",
         "012345",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -456,11 +479,12 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_accounts__okay)
         "--passphrase", "string",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 12, argv));
+    BC_REQUIRE(metadata.parse(message, input, 13, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -479,11 +503,12 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
         "--script_version", "42",
         "--prefix", "string",
         "--wif_version", "42",
+        "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 14, argv));
+    BC_REQUIRE(metadata.parse(message, input, 15, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -504,11 +529,12 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
         "--script_version", "42",
         "--prefix", "string",
         "--wif_version", "42",
+        "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 18, argv));
+    BC_REQUIRE(metadata.parse(message, input, 19, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -521,12 +547,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_add__okay)
     const char* argv[]
     {
         "ec-add",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -539,11 +566,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_add_secrets__okay)
     const char* argv[]
     {
         "ec-add-secrets",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -556,11 +584,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_decompress__okay)
     const char* argv[]
     {
         "ec-decompress",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -573,12 +602,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_multiply__okay)
     const char* argv[]
     {
         "ec-multiply",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -591,11 +621,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_multiply_secrets__okay)
     const char* argv[]
     {
         "ec-multiply-secrets",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -608,11 +639,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_new__okay)
     const char* argv[]
     {
         "ec-new",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -626,11 +658,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_address__okay)
     {
         "ec-to-address",
         "--version", "42",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -645,12 +678,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_ek__okay)
         "ec-to-ek",
         "--uncompressed",
         "--version", "42",
+        "--",
         "string",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -664,11 +698,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_public__okay)
     {
         "ec-to-public",
         "--uncompressed",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -682,12 +717,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_taproot__okay)
     {
         "ec-to-taproot",
         "--root", "baadf00d",
+        "--",
         "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -702,11 +738,12 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_wif__okay)
         "ec-to-wif",
         "--uncompressed",
         "--version", "42",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -719,12 +756,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_witness__okay)
     const char* argv[]
     {
         "ec-to-witness",
+        "--",
         "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -739,12 +777,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_address__okay)
         "ek-address",
         "--uncompressed",
         "--version", "42",
+        "--",
         "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -759,12 +798,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_new__okay)
         "ek-new",
         "--uncompressed",
         "--version", "42",
+        "--",
         "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -779,12 +819,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public__okay)
         "ek-public",
         "--uncompressed",
         "--version", "42",
+        "--",
         "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -797,12 +838,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public_to_address__okay)
     const char* argv[]
     {
         "ek-public-to-address",
+        "--",
         "string",
         "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -815,12 +857,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public_to_ec__okay)
     const char* argv[]
     {
         "ek-public-to-ec",
+        "--",
         "string",
         "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -833,12 +876,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_to_address__okay)
     const char* argv[]
     {
         "ek-to-address",
+        "--",
         "string",
         "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -851,12 +895,13 @@ BC_AUTO_TEST_CASE(generated__parse__ek_to_ec__okay)
     const char* argv[]
     {
         "ek-to-ec",
+        "--",
         "string",
         "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -870,11 +915,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_decode__okay)
     {
         "electrum-decode",
         "--language", "en",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -889,11 +935,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_new__okay)
         "electrum-new",
         "--language", "en",
         "--prefix", "standard",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -906,11 +953,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_to_prefix__okay)
     const char* argv[]
     {
         "electrum-to-prefix",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -925,11 +973,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_to_seed__okay)
         "electrum-to-seed",
         "--language", "en",
         "--passphrase", "string",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -943,11 +992,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_v1_decode__okay)
     {
         "electrum-v1-decode",
         "--language", "en",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -961,11 +1011,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_v1_encode__okay)
     {
         "electrum-v1-encode",
         "--language", "en",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -979,11 +1030,12 @@ BC_AUTO_TEST_CASE(generated__parse__electrum_v1_to_seed__okay)
     {
         "electrum-v1-to-seed",
         "--language", "en",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -996,12 +1048,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_balance__okay)
     const char* argv[]
     {
         "fetch-balance",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1018,11 +1071,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block__okay)
         "--height", "42",
         "--candidate",
         "--details",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1039,11 +1093,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_hashes__okay)
         "--height", "42",
         "--candidate",
         "--details",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1056,12 +1111,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_height__okay)
     const char* argv[]
     {
         "fetch-block-height",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1078,12 +1134,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_block_tx__okay)
         "--height", "42",
         "--candidate",
         "--witness",
+        "--",
         "42",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1096,11 +1153,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_configuration__okay)
     const char* argv[]
     {
         "fetch-configuration",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1113,11 +1171,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_fees__okay)
     const char* argv[]
     {
         "fetch-fees",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1134,11 +1193,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter__okay)
         "--height", "42",
         "--candidate",
         "--type", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1155,11 +1215,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter_hash__okay)
         "--height", "42",
         "--candidate",
         "--type", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1176,11 +1237,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_filter_header__okay)
         "--height", "42",
         "--candidate",
         "--type", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1197,11 +1259,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_header__okay)
         "--height", "42",
         "--candidate",
         "--context",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1215,11 +1278,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_height__okay)
     {
         "fetch-height",
         "--candidate",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1234,12 +1298,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_history__okay)
         "fetch-history",
         "--confirmed",
         "--unconfirmed",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1253,11 +1318,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_pool__okay)
     {
         "fetch-pool",
         "--details",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1270,13 +1336,14 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_spend__okay)
     const char* argv[]
     {
         "fetch-spend",
+        "--",
         "42",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1289,13 +1356,14 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_spenders__okay)
     const char* argv[]
     {
         "fetch-spenders",
+        "--",
         "42",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1310,12 +1378,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_template__okay)
         "fetch-template",
         "--txs",
         "--details",
+        "--",
         "42",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1329,11 +1398,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_top__okay)
     {
         "fetch-top",
         "--candidate",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1347,11 +1417,12 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_tops__okay)
     {
         "fetch-tops",
         "--branches",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1367,12 +1438,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_tx__okay)
         "--witness",
         "--details",
         "--header",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1385,12 +1457,13 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_tx_index__okay)
     const char* argv[]
     {
         "fetch-tx-index",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1404,13 +1477,14 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_utxo__okay)
     {
         "fetch-utxo",
         "--algorithm", "greedy",
+        "--",
         "42",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1423,11 +1497,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_address__okay)
     const char* argv[]
     {
         "get-address",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1440,11 +1515,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_amount__okay)
     const char* argv[]
     {
         "get-amount",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1457,11 +1533,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_bits__okay)
     const char* argv[]
     {
         "get-bits",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1474,11 +1551,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_chain__okay)
     const char* argv[]
     {
         "get-chain",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1491,11 +1569,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_checksum__okay)
     const char* argv[]
     {
         "get-checksum",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1508,11 +1587,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_coinbase__okay)
     const char* argv[]
     {
         "get-coinbase",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1525,11 +1605,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_confirmed__okay)
     const char* argv[]
     {
         "get-confirmed",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1542,11 +1623,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_count__okay)
     const char* argv[]
     {
         "get-count",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1559,11 +1641,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_estimates__okay)
     const char* argv[]
     {
         "get-estimates",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1576,11 +1659,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_fee__okay)
     const char* argv[]
     {
         "get-fee",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1593,11 +1677,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_fees__okay)
     const char* argv[]
     {
         "get-fees",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1610,11 +1695,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_hash__okay)
     const char* argv[]
     {
         "get-hash",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1627,11 +1713,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_header__okay)
     const char* argv[]
     {
         "get-header",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1644,11 +1731,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_height__okay)
     const char* argv[]
     {
         "get-height",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1661,11 +1749,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_histogram__okay)
     const char* argv[]
     {
         "get-histogram",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1678,11 +1767,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_index__okay)
     const char* argv[]
     {
         "get-index",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1695,12 +1785,13 @@ BC_AUTO_TEST_CASE(generated__parse__get_input__okay)
     const char* argv[]
     {
         "get-input",
+        "--",
         "42",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1713,11 +1804,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_label__okay)
     const char* argv[]
     {
         "get-label",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1730,11 +1822,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_locktime__okay)
     const char* argv[]
     {
         "get-locktime",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1747,11 +1840,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_merkle_root__okay)
     const char* argv[]
     {
         "get-merkle-root",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1764,11 +1858,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_message__okay)
     const char* argv[]
     {
         "get-message",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1781,11 +1876,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_mtp__okay)
     const char* argv[]
     {
         "get-mtp",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1798,11 +1894,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_nonce__okay)
     const char* argv[]
     {
         "get-nonce",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1815,12 +1912,13 @@ BC_AUTO_TEST_CASE(generated__parse__get_output__okay)
     const char* argv[]
     {
         "get-output",
+        "--",
         "42",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1833,11 +1931,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_payload__okay)
     const char* argv[]
     {
         "get-payload",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1850,11 +1949,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_point__okay)
     const char* argv[]
     {
         "get-point",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1867,11 +1967,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_position__okay)
     const char* argv[]
     {
         "get-position",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1884,11 +1985,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_prefix__okay)
     const char* argv[]
     {
         "get-prefix",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1901,11 +2003,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_previous__okay)
     const char* argv[]
     {
         "get-previous",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1918,11 +2021,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_program__okay)
     const char* argv[]
     {
         "get-program",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1935,11 +2039,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_reward__okay)
     const char* argv[]
     {
         "get-reward",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1952,11 +2057,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_scheme__okay)
     const char* argv[]
     {
         "get-scheme",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1969,11 +2075,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_script__okay)
     const char* argv[]
     {
         "get-script",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -1986,11 +2093,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_sequence__okay)
     const char* argv[]
     {
         "get-sequence",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2003,11 +2111,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_size__okay)
     const char* argv[]
     {
         "get-size",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2020,11 +2129,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_spend__okay)
     const char* argv[]
     {
         "get-spend",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2037,11 +2147,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_state__okay)
     const char* argv[]
     {
         "get-state",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2054,11 +2165,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_subsidy__okay)
     const char* argv[]
     {
         "get-subsidy",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2071,11 +2183,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_timestamp__okay)
     const char* argv[]
     {
         "get-timestamp",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2088,12 +2201,13 @@ BC_AUTO_TEST_CASE(generated__parse__get_tx__okay)
     const char* argv[]
     {
         "get-tx",
+        "--",
         "42",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2106,11 +2220,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_value__okay)
     const char* argv[]
     {
         "get-value",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2123,11 +2238,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_version__okay)
     const char* argv[]
     {
         "get-version",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2140,11 +2256,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_weight__okay)
     const char* argv[]
     {
         "get-weight",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2157,11 +2274,12 @@ BC_AUTO_TEST_CASE(generated__parse__get_witness__okay)
     const char* argv[]
     {
         "get-witness",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2193,11 +2311,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_convert__okay)
         "--type", "string",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2214,11 +2333,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_derive__okay)
         "--public_key",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2232,11 +2352,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_new__okay)
     {
         "hd-new",
         "--version", "42",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2253,11 +2374,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_private__okay)
         "--index", "42",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2274,11 +2396,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_public__okay)
         "--index", "42",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2296,11 +2419,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_account__okay)
         "--purpose", "42",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 12, argv));
+    BC_REQUIRE(metadata.parse(message, input, 13, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2315,11 +2439,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_ec__okay)
         "hd-to-ec",
         "--secret_version", "42",
         "--public_version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2334,11 +2459,12 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_public__okay)
         "hd-to-public",
         "--secret_version", "42",
         "--version", "42",
+        "--",
         "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2351,11 +2477,12 @@ BC_AUTO_TEST_CASE(generated__parse__help__okay)
     const char* argv[]
     {
         "help",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2370,12 +2497,13 @@ BC_AUTO_TEST_CASE(generated__parse__input_set__okay)
         "input-set",
         "--index", "42",
         "--witness", "[baadf00d] [beefcafe]",
+        "--",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 7, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2397,13 +2525,14 @@ BC_AUTO_TEST_CASE(generated__parse__input_sign__okay)
         "--prevout", "[baadf00d]:42",
         "--root", "baadf00d",
         "--auxiliary", "baadf00d",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 19, argv));
+    BC_REQUIRE(metadata.parse(message, input, 20, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2419,6 +2548,7 @@ BC_AUTO_TEST_CASE(generated__parse__input_validate__okay)
         "--index", "42",
         "--segwit",
         "--value", "42",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
         "baadf00d",
@@ -2426,7 +2556,7 @@ BC_AUTO_TEST_CASE(generated__parse__input_validate__okay)
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 10, argv));
+    BC_REQUIRE(metadata.parse(message, input, 11, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2439,13 +2569,14 @@ BC_AUTO_TEST_CASE(generated__parse__match_address__okay)
     const char* argv[]
     {
         "match-address",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "baadf00d",
         "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2458,13 +2589,14 @@ BC_AUTO_TEST_CASE(generated__parse__match_script__okay)
     const char* argv[]
     {
         "match-script",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "baadf00d",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2477,12 +2609,13 @@ BC_AUTO_TEST_CASE(generated__parse__message_sign__okay)
     const char* argv[]
     {
         "message-sign",
+        "--",
         "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2495,13 +2628,14 @@ BC_AUTO_TEST_CASE(generated__parse__message_validate__okay)
     const char* argv[]
     {
         "message-validate",
+        "--",
         "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
         "HxQp3cXgOIhBEGXks27sfeSQHVgNUeYgl5i5wG/dOUYaSIRnnzXR6NcyH+AfNAHtkWcyOD9rX4pojqmuQyH79K4=",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2515,11 +2649,12 @@ BC_AUTO_TEST_CASE(generated__parse__mnemonic_decode__okay)
     {
         "mnemonic-decode",
         "--language", "en",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2533,11 +2668,12 @@ BC_AUTO_TEST_CASE(generated__parse__mnemonic_encode__okay)
     {
         "mnemonic-encode",
         "--language", "en",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2552,11 +2688,12 @@ BC_AUTO_TEST_CASE(generated__parse__mnemonic_to_seed__okay)
         "mnemonic-to-seed",
         "--language", "en",
         "--passphrase", "string",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2572,12 +2709,13 @@ BC_AUTO_TEST_CASE(generated__parse__noise_cert__okay)
         "--valid_from", "42",
         "--days", "42",
         "--auxiliary", "baadf00d",
+        "--",
         "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
         "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 9, argv));
+    BC_REQUIRE(metadata.parse(message, input, 10, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2590,11 +2728,12 @@ BC_AUTO_TEST_CASE(generated__parse__noise_new__okay)
     const char* argv[]
     {
         "noise-new",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2607,11 +2746,12 @@ BC_AUTO_TEST_CASE(generated__parse__noise_public__okay)
     const char* argv[]
     {
         "noise-public",
+        "--",
         "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2627,11 +2767,12 @@ BC_AUTO_TEST_CASE(generated__parse__qrcode__okay)
         "--margin", "42",
         "--pixels", "42",
         "--version", "42",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 8, argv));
+    BC_REQUIRE(metadata.parse(message, input, 9, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2644,11 +2785,12 @@ BC_AUTO_TEST_CASE(generated__parse__ripemd160__okay)
     const char* argv[]
     {
         "ripemd160",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2661,11 +2803,12 @@ BC_AUTO_TEST_CASE(generated__parse__satoshi_to_btc__okay)
     const char* argv[]
     {
         "satoshi-to-btc",
+        "--",
         "42",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2679,11 +2822,12 @@ BC_AUTO_TEST_CASE(generated__parse__script_decode__okay)
     {
         "script-decode",
         "--flags", "42",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2696,11 +2840,12 @@ BC_AUTO_TEST_CASE(generated__parse__script_encode__okay)
     const char* argv[]
     {
         "script-encode",
+        "--",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2714,11 +2859,12 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_address__okay)
     {
         "script-to-address",
         "--version", "42",
+        "--",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2732,11 +2878,12 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_key__okay)
     {
         "script-to-key",
         "--version", "42",
+        "--",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2749,12 +2896,13 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_witness__okay)
     const char* argv[]
     {
         "script-to-witness",
+        "--",
         "string",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2767,12 +2915,13 @@ BC_AUTO_TEST_CASE(generated__parse__send_tx__okay)
     const char* argv[]
     {
         "send-tx",
+        "--",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2801,11 +2950,12 @@ BC_AUTO_TEST_CASE(generated__parse__sha160__okay)
     const char* argv[]
     {
         "sha160",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2818,11 +2968,12 @@ BC_AUTO_TEST_CASE(generated__parse__sha256__okay)
     const char* argv[]
     {
         "sha256",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2835,11 +2986,12 @@ BC_AUTO_TEST_CASE(generated__parse__sha512__okay)
     const char* argv[]
     {
         "sha512",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2853,11 +3005,12 @@ BC_AUTO_TEST_CASE(generated__parse__slip39_combine__okay)
     {
         "slip39-combine",
         "--passphrase", "string",
+        "--",
         "duckling enlarge academic academic agency result length solution fridge kidney coal piece deal husband erode duke ajar critical decision keyboard",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2870,11 +3023,12 @@ BC_AUTO_TEST_CASE(generated__parse__slip39_decode__okay)
     const char* argv[]
     {
         "slip39-decode",
+        "--",
         "duckling enlarge academic academic agency result length solution fridge kidney coal piece deal husband erode duke ajar critical decision keyboard",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2894,11 +3048,12 @@ BC_AUTO_TEST_CASE(generated__parse__slip39_split__okay)
         "--secret", "baadf00d",
         "--threshold", "42",
         "--unextendable",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 15, argv));
+    BC_REQUIRE(metadata.parse(message, input, 16, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2911,12 +3066,13 @@ BC_AUTO_TEST_CASE(generated__parse__stealth_public__okay)
     const char* argv[]
     {
         "stealth-public",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2929,12 +3085,13 @@ BC_AUTO_TEST_CASE(generated__parse__stealth_secret__okay)
     const char* argv[]
     {
         "stealth-secret",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2947,12 +3104,13 @@ BC_AUTO_TEST_CASE(generated__parse__stealth_shared__okay)
     const char* argv[]
     {
         "stealth-shared",
+        "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2966,11 +3124,12 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_block__okay)
     {
         "subscribe-block",
         "--duration", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2984,11 +3143,12 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_template__okay)
     {
         "subscribe-template",
         "--duration", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3002,11 +3162,12 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_top__okay)
     {
         "subscribe-top",
         "--duration", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3020,11 +3181,12 @@ BC_AUTO_TEST_CASE(generated__parse__subscribe_tx__okay)
     {
         "subscribe-tx",
         "--duration", "42",
+        "--",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3039,12 +3201,13 @@ BC_AUTO_TEST_CASE(generated__parse__taproot_control__okay)
         "taproot-control",
         "--path", "baadf00d",
         "--version", "42",
+        "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 7, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3059,11 +3222,12 @@ BC_AUTO_TEST_CASE(generated__parse__taproot_root__okay)
         "taproot-root",
         "--path", "baadf00d",
         "--version", "42",
+        "--",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3081,11 +3245,12 @@ BC_AUTO_TEST_CASE(generated__parse__tls_cert__okay)
         "--ip", "string",
         "--not_before", "42",
         "--days", "42",
+        "--",
         "string",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 12, argv));
+    BC_REQUIRE(metadata.parse(message, input, 13, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3099,11 +3264,12 @@ BC_AUTO_TEST_CASE(generated__parse__tls_new__okay)
     {
         "tls-new",
         "--curve", "p384",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3118,12 +3284,13 @@ BC_AUTO_TEST_CASE(generated__parse__token_new__okay)
         "token-new",
         "--lot", "42",
         "--sequence", "42",
+        "--",
         "string",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 7, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3136,11 +3303,12 @@ BC_AUTO_TEST_CASE(generated__parse__tx_decode__okay)
     const char* argv[]
     {
         "tx-decode",
+        "--",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3173,11 +3341,12 @@ BC_AUTO_TEST_CASE(generated__parse__uri_decode__okay)
     const char* argv[]
     {
         "uri-decode",
+        "--",
         "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3194,11 +3363,12 @@ BC_AUTO_TEST_CASE(generated__parse__uri_encode__okay)
         "--label", "string",
         "--message", "string",
         "--request", "string",
+        "--",
         "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 10, argv));
+    BC_REQUIRE(metadata.parse(message, input, 11, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3211,12 +3381,13 @@ BC_AUTO_TEST_CASE(generated__parse__validate_tx__okay)
     const char* argv[]
     {
         "validate-tx",
+        "--",
         "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3246,12 +3417,13 @@ BC_AUTO_TEST_CASE(generated__parse__watch_key__okay)
     {
         "watch-key",
         "--duration", "42",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3265,12 +3437,13 @@ BC_AUTO_TEST_CASE(generated__parse__watch_tx__okay)
     {
         "watch-tx",
         "--duration", "42",
+        "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "http://127.0.0.1:1",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3283,11 +3456,12 @@ BC_AUTO_TEST_CASE(generated__parse__wif_to_ec__okay)
     const char* argv[]
     {
         "wif-to-ec",
+        "--",
         "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3300,11 +3474,12 @@ BC_AUTO_TEST_CASE(generated__parse__wif_to_public__okay)
     const char* argv[]
     {
         "wif-to-public",
+        "--",
         "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3318,11 +3493,12 @@ BC_AUTO_TEST_CASE(generated__parse__witness_decode__okay)
     {
         "witness-decode",
         "--prefix",
+        "--",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3336,11 +3512,12 @@ BC_AUTO_TEST_CASE(generated__parse__witness_encode__okay)
     {
         "witness-encode",
         "--prefix",
+        "--",
         "[baadf00d] [beefcafe]",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3353,11 +3530,12 @@ BC_AUTO_TEST_CASE(generated__parse__witness_to_key__okay)
     const char* argv[]
     {
         "witness-to-key",
+        "--",
         "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3370,11 +3548,12 @@ BC_AUTO_TEST_CASE(generated__parse__witness_to_script__okay)
     const char* argv[]
     {
         "witness-to-script",
+        "--",
         "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
