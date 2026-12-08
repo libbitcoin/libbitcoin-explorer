@@ -36,7 +36,8 @@ console_result hd_derive::invoke(std::ostream& output, std::ostream& error)
     const auto public_only = get_public_key_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
-    const auto& key = get_hd_key_argument();
+    const hd_key& value = get_hd_key_argument();
+    const auto key = encode_base58(value);
 
     hd_path path{};
     if (!decode_path(path, text))

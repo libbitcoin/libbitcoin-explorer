@@ -311,15 +311,6 @@ BC_AUTO_TEST_CASE(dice_entropy__invoke__ten_sides_letter__failure_error)
     BX_REQUIRE_ERROR(BX_DICE_ENTROPY_INVALID "\n");
 }
 
-BC_AUTO_TEST_CASE(dice_entropy__invoke__sixteen_sides_uppercase__failure_error)
-{
-    BX_DECLARE_COMMAND(dice_entropy);
-    command.set_sides_option(16);
-    command.set_rolls_argument({ "A0000000000000000000000000000000" });
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_DICE_ENTROPY_INVALID "\n");
-}
-
 BC_AUTO_TEST_CASE(dice_entropy__invoke__six_sides_52_rolls_above_limit__failure_error)
 {
     BX_DECLARE_COMMAND(dice_entropy);

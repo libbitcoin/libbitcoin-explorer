@@ -268,7 +268,7 @@ BC_AUTO_TEST_CASE(generated__property__dice_entropy__round_trips)
 {
     dice_entropy command;
 
-    const std::string rolls_argument{ "string" };
+    const explorer::config::rolls rolls_argument{ "012345" };
     command.set_rolls_argument(rolls_argument);
     BC_REQUIRE_EQUAL(serial(command.get_rolls_argument()), serial(rolls_argument));
 
@@ -323,7 +323,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_decode__round_trips)
 {
     dsc_decode command;
 
-    const std::string descriptor_argument{ "string" };
+    const explorer::config::descriptor descriptor_argument{ "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" };
     command.set_descriptor_argument(descriptor_argument);
     BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
 
@@ -356,7 +356,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
 {
     dsc_derive command;
 
-    const std::string descriptor_argument{ "string" };
+    const explorer::config::descriptor descriptor_argument{ "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" };
     command.set_descriptor_argument(descriptor_argument);
     BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
 
@@ -1581,7 +1581,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_convert__round_trips)
 {
     hd_convert command;
 
-    const std::string hd_key_argument{ "string" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1602,7 +1602,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_derive__round_trips)
 {
     hd_derive command;
 
-    const std::string hd_key_argument{ "string" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1690,7 +1690,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_to_account__round_trips)
 {
     hd_to_account command;
 
-    const std::string hd_key_argument{ "string" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 

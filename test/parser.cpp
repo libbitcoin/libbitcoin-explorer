@@ -62,6 +62,45 @@ BC_AUTO_TEST_CASE(parser__parse__stdin_fallback__loads_argument)
     BC_REQUIRE_EQUAL(text.str(), "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475");
 }
 
+BC_AUTO_TEST_CASE(parser__parse__hd_derive_stdin_newline__loads_argument)
+{
+    hd_derive command;
+    std::string message;
+    std::stringstream input{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi\n" };
+    const char* argv[]{ "hd-derive", "--path", "m/0" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 3, argv), message);
+    std::stringstream text;
+    text << command.get_hd_key_argument();
+    BC_REQUIRE_EQUAL(text.str(), "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__dsc_decode_stdin_newline__loads_argument)
+{
+    dsc_decode command;
+    std::string message;
+    std::stringstream input{ "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)\n" };
+    const char* argv[]{ "dsc-decode" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
+    std::stringstream text;
+    text << command.get_descriptor_argument();
+    BC_REQUIRE_EQUAL(text.str(), "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__dice_entropy_stdin_newline__loads_argument)
+{
+    dice_entropy command;
+    std::string message;
+    std::stringstream input{ "012345\n" };
+    const char* argv[]{ "dice-entropy" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
+    std::stringstream text;
+    text << command.get_rolls_argument();
+    BC_REQUIRE_EQUAL(text.str(), "012345");
+}
+
 BC_AUTO_TEST_CASE(parser__parse__config_relative_paths__rooted_at_config_directory)
 {
     const std::filesystem::path directory{ "parser__parse__config_relative_paths" };

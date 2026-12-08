@@ -157,7 +157,7 @@ public:
         )
         (
             "DESCRIPTOR",
-            value<std::string>(&argument_.descriptor),
+            value<explorer::config::descriptor>(&argument_.descriptor),
             "The descriptor. If not specified the descriptor is read from STDIN."
         );
 
@@ -227,7 +227,7 @@ public:
     /**
      * Get the value of the DESCRIPTOR argument.
      */
-    virtual std::string& get_descriptor_argument()
+    virtual explorer::config::descriptor& get_descriptor_argument()
     {
         return argument_.descriptor;
     }
@@ -236,7 +236,7 @@ public:
      * Set the value of the DESCRIPTOR argument.
      */
     virtual void set_descriptor_argument(
-        const std::string& value)
+        const explorer::config::descriptor& value)
     {
         argument_.descriptor = value;
     }
@@ -357,7 +357,7 @@ private:
         {
         }
 
-        std::string descriptor;
+        explorer::config::descriptor descriptor;
     } argument_;
 
     /**

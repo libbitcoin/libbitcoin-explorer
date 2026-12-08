@@ -416,7 +416,7 @@ BC_AUTO_TEST_CASE(generated__parse__dice_entropy__okay)
     {
         "dice-entropy",
         "--sides", "42",
-        "string",
+        "012345",
     };
 
     parser metadata(command);
@@ -479,7 +479,7 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
         "--script_version", "42",
         "--prefix", "string",
         "--wif_version", "42",
-        "string",
+        "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
@@ -504,7 +504,7 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
         "--script_version", "42",
         "--prefix", "string",
         "--wif_version", "42",
-        "string",
+        "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
@@ -2193,7 +2193,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_convert__okay)
         "--type", "string",
         "--secret_version", "42",
         "--public_version", "42",
-        "string",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
@@ -2214,7 +2214,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_derive__okay)
         "--public_key",
         "--secret_version", "42",
         "--public_version", "42",
-        "string",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);
@@ -2296,7 +2296,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_account__okay)
         "--purpose", "42",
         "--secret_version", "42",
         "--public_version", "42",
-        "string",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
     };
 
     parser metadata(command);

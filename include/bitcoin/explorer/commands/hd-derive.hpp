@@ -151,7 +151,7 @@ public:
         )
         (
             "HD_KEY",
-            value<std::string>(&argument_.hd_key),
+            value<explorer::config::hd_key>(&argument_.hd_key),
             "The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN."
         );
 
@@ -193,7 +193,7 @@ public:
     /**
      * Get the value of the HD_KEY argument.
      */
-    virtual std::string& get_hd_key_argument()
+    virtual explorer::config::hd_key& get_hd_key_argument()
     {
         return argument_.hd_key;
     }
@@ -202,7 +202,7 @@ public:
      * Set the value of the HD_KEY argument.
      */
     virtual void set_hd_key_argument(
-        const std::string& value)
+        const explorer::config::hd_key& value)
     {
         argument_.hd_key = value;
     }
@@ -289,7 +289,7 @@ private:
         {
         }
 
-        std::string hd_key;
+        explorer::config::hd_key hd_key;
     } argument_;
 
     /**

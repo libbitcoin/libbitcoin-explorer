@@ -39,7 +39,7 @@ console_result dsc_decode::invoke(std::ostream& output,
     const auto script_version = get_script_version_option();
     const auto& prefix = get_prefix_option();
     const auto wif_version = get_wif_version_option();
-    const auto& text = get_descriptor_argument();
+    const std::string& text = get_descriptor_argument();
 
     const context network
     {
