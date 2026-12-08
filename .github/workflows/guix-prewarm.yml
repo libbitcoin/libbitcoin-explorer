@@ -105,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: [ apple, windows ]
+        sdk: [apple, windows]
     uses: ./.github/workflows/guix-ensure-sdk.yml
     with:
       sdk: ${{ matrix.sdk }}
