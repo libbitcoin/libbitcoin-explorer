@@ -26,7 +26,7 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// Base58 reader of hd_key_size.
+// Base58 checked reader of hd_key_size.
 
 class BCX_API hd_key
 {

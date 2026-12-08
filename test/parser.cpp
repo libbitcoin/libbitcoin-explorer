@@ -101,6 +101,65 @@ BC_AUTO_TEST_CASE(parser__parse__dice_entropy_stdin_newline__loads_argument)
     BC_REQUIRE_EQUAL(text.str(), "012345");
 }
 
+BC_AUTO_TEST_CASE(parser__parse__tls_cert_stdin_pem__loads_argument)
+{
+    tls_cert command;
+    std::string message;
+    std::stringstream input{ "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\nCKV047vP\n-----END PRIVATE KEY-----\n" };
+    const char* argv[]{ "tls-cert", "--name", "localhost" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 3, argv), message);
+    std::stringstream text;
+    text << command.get_private_key_argument();
+    BC_REQUIRE_EQUAL(text.str(), "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\nCKV047vP\n-----END PRIVATE KEY-----\n");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__get_version_stdin_multiline_json__loads_argument)
+{
+    get_version command;
+    std::string message;
+    std::stringstream input{ "{\n  \"version\": 2\n}\n" };
+    const char* argv[]{ "get-version" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
+    std::stringstream text;
+    text << command.get_json_argument();
+    BC_REQUIRE_EQUAL(text.str(), "{\"version\":2}");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__get_version_stdin_invalid_json__false)
+{
+    get_version command;
+    std::string message;
+    std::stringstream input{ "{\"version\":" };
+    const char* argv[]{ "get-version" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(!metadata.parse(message, input, 1, argv));
+}
+
+BC_AUTO_TEST_CASE(parser__parse__hd_derive_invalid_path__false)
+{
+    hd_derive command;
+    std::string message;
+    std::stringstream input{};
+    const char* argv[]{ "hd-derive", "--path", "0'/1", "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(!metadata.parse(message, input, 4, argv));
+}
+
+BC_AUTO_TEST_CASE(parser__parse__bech32_decode_stdin_newline__loads_argument)
+{
+    bech32_decode command;
+    std::string message;
+    std::stringstream input{ "bc1sw50qgdz25j\n" };
+    const char* argv[]{ "bech32-decode" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
+    std::stringstream text;
+    text << command.get_address_argument();
+    BC_REQUIRE_EQUAL(text.str(), "bc1sw50qgdz25j");
+}
+
 BC_AUTO_TEST_CASE(parser__parse__config_relative_paths__rooted_at_config_directory)
 {
     const std::filesystem::path directory{ "parser__parse__config_relative_paths" };

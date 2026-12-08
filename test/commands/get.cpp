@@ -58,17 +58,17 @@ static chain::header genesis_header()
 
 static std::string tx_json()
 {
-    return json::serialize(json::value_from(segwit_tx()));
+    return system::json::serialize(system::json::value_from(segwit_tx()));
 }
 
 static std::string header_json()
 {
-    return json::serialize(json::value_from(genesis_header()));
+    return system::json::serialize(system::json::value_from(genesis_header()));
 }
 
 static std::string block_json()
 {
-    return json::serialize(json::value_from(chain::block{ genesis_header(), { segwit_tx() } }));
+    return system::json::serialize(system::json::value_from(chain::block{ genesis_header(), { segwit_tx() } }));
 }
 
 // transaction
@@ -76,7 +76,7 @@ static std::string block_json()
 BC_AUTO_TEST_CASE(get_version__invoke__transaction__okay_output)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("2\n");
 }
@@ -84,7 +84,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__transaction__okay_output)
 BC_AUTO_TEST_CASE(get_hash__invoke__transaction__okay_output)
 {
     BX_DECLARE_COMMAND(get_hash);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("c586389e5e4b3acb9d6c8be1c19ae8ab2795397633176f5a6442a261bbdefc3a\n");
 }
@@ -92,7 +92,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__transaction__okay_output)
 BC_AUTO_TEST_CASE(get_locktime__invoke__transaction__okay_output)
 {
     BX_DECLARE_COMMAND(get_locktime);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("0\n");
 }
@@ -101,7 +101,7 @@ BC_AUTO_TEST_CASE(get_input__invoke__transaction__okay_output)
 {
     BX_DECLARE_COMMAND(get_input);
     command.set_index_argument(0);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_INPUT "\n");
 }
@@ -110,7 +110,7 @@ BC_AUTO_TEST_CASE(get_input__invoke__index_out_of_range__failure_error)
 {
     BX_DECLARE_COMMAND(get_input);
     command.set_index_argument(1);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_JSON_OUT_OF_RANGE "\n");
 }
@@ -119,7 +119,7 @@ BC_AUTO_TEST_CASE(get_output__invoke__transaction__okay_output)
 {
     BX_DECLARE_COMMAND(get_output);
     command.set_index_argument(0);
-    command.set_json_argument(tx_json());
+    command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_OUTPUT "\n");
 }
@@ -129,7 +129,7 @@ BC_AUTO_TEST_CASE(get_output__invoke__transaction__okay_output)
 BC_AUTO_TEST_CASE(get_point__invoke__input__okay_output)
 {
     BX_DECLARE_COMMAND(get_point);
-    command.set_json_argument(GET_INPUT);
+    command.set_json_argument({ GET_INPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_POINT "\n");
 }
@@ -137,7 +137,7 @@ BC_AUTO_TEST_CASE(get_point__invoke__input__okay_output)
 BC_AUTO_TEST_CASE(get_script__invoke__input__okay_output)
 {
     BX_DECLARE_COMMAND(get_script);
-    command.set_json_argument(GET_INPUT);
+    command.set_json_argument({ GET_INPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_INPUT_SCRIPT "\n");
 }
@@ -145,7 +145,7 @@ BC_AUTO_TEST_CASE(get_script__invoke__input__okay_output)
 BC_AUTO_TEST_CASE(get_witness__invoke__input__okay_output)
 {
     BX_DECLARE_COMMAND(get_witness);
-    command.set_json_argument(GET_INPUT);
+    command.set_json_argument({ GET_INPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_WITNESS "\n");
 }
@@ -153,7 +153,7 @@ BC_AUTO_TEST_CASE(get_witness__invoke__input__okay_output)
 BC_AUTO_TEST_CASE(get_sequence__invoke__input__okay_output)
 {
     BX_DECLARE_COMMAND(get_sequence);
-    command.set_json_argument(GET_INPUT);
+    command.set_json_argument({ GET_INPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("4294967295\n");
 }
@@ -163,7 +163,7 @@ BC_AUTO_TEST_CASE(get_sequence__invoke__input__okay_output)
 BC_AUTO_TEST_CASE(get_hash__invoke__point__okay_output)
 {
     BX_DECLARE_COMMAND(get_hash);
-    command.set_json_argument(GET_POINT);
+    command.set_json_argument({ GET_POINT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_PREVIOUS "\n");
 }
@@ -171,7 +171,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__point__okay_output)
 BC_AUTO_TEST_CASE(get_index__invoke__point__okay_output)
 {
     BX_DECLARE_COMMAND(get_index);
-    command.set_json_argument(GET_POINT);
+    command.set_json_argument({ GET_POINT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1\n");
 }
@@ -181,7 +181,7 @@ BC_AUTO_TEST_CASE(get_index__invoke__point__okay_output)
 BC_AUTO_TEST_CASE(get_value__invoke__output__okay_output)
 {
     BX_DECLARE_COMMAND(get_value);
-    command.set_json_argument(GET_OUTPUT);
+    command.set_json_argument({ GET_OUTPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("100000000\n");
 }
@@ -189,7 +189,7 @@ BC_AUTO_TEST_CASE(get_value__invoke__output__okay_output)
 BC_AUTO_TEST_CASE(get_script__invoke__output__okay_output)
 {
     BX_DECLARE_COMMAND(get_script);
-    command.set_json_argument(GET_OUTPUT);
+    command.set_json_argument({ GET_OUTPUT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_OUTPUT_SCRIPT "\n");
 }
@@ -199,7 +199,7 @@ BC_AUTO_TEST_CASE(get_script__invoke__output__okay_output)
 BC_AUTO_TEST_CASE(get_hash__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_hash);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f\n");
 }
@@ -207,7 +207,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_version__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1\n");
 }
@@ -215,7 +215,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_previous__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_previous);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("0000000000000000000000000000000000000000000000000000000000000000\n");
 }
@@ -223,7 +223,7 @@ BC_AUTO_TEST_CASE(get_previous__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_merkle_root__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_merkle_root);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b\n");
 }
@@ -231,7 +231,7 @@ BC_AUTO_TEST_CASE(get_merkle_root__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_timestamp__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_timestamp);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1231006505\n");
 }
@@ -239,7 +239,7 @@ BC_AUTO_TEST_CASE(get_timestamp__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_bits__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_bits);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("486604799\n");
 }
@@ -247,7 +247,7 @@ BC_AUTO_TEST_CASE(get_bits__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_nonce__invoke__header__okay_output)
 {
     BX_DECLARE_COMMAND(get_nonce);
-    command.set_json_argument(header_json());
+    command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("2083236893\n");
 }
@@ -257,7 +257,7 @@ BC_AUTO_TEST_CASE(get_nonce__invoke__header__okay_output)
 BC_AUTO_TEST_CASE(get_header__invoke__block__okay_output)
 {
     BX_DECLARE_COMMAND(get_header);
-    command.set_json_argument(block_json());
+    command.set_json_argument({ block_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(header_json() + "\n");
 }
@@ -266,7 +266,7 @@ BC_AUTO_TEST_CASE(get_tx__invoke__block__okay_output)
 {
     BX_DECLARE_COMMAND(get_tx);
     command.set_index_argument(0);
-    command.set_json_argument(block_json());
+    command.set_json_argument({ block_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(tx_json() + "\n");
 }
@@ -274,7 +274,7 @@ BC_AUTO_TEST_CASE(get_tx__invoke__block__okay_output)
 BC_AUTO_TEST_CASE(get_hash__invoke__block__failure_error)
 {
     BX_DECLARE_COMMAND(get_hash);
-    command.set_json_argument(block_json());
+    command.set_json_argument({ block_json() });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_JSON_MISSING "\n");
 }
@@ -284,7 +284,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__block__failure_error)
 BC_AUTO_TEST_CASE(get_checksum__invoke__wrapper__okay_output)
 {
     BX_DECLARE_COMMAND(get_checksum);
-    command.set_json_argument(GET_WRAPPER);
+    command.set_json_argument({ GET_WRAPPER });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("2743498322\n");
 }
@@ -292,7 +292,7 @@ BC_AUTO_TEST_CASE(get_checksum__invoke__wrapper__okay_output)
 BC_AUTO_TEST_CASE(get_payload__invoke__wrapper__okay_output)
 {
     BX_DECLARE_COMMAND(get_payload);
-    command.set_json_argument(GET_WRAPPER);
+    command.set_json_argument({ GET_WRAPPER });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("b472a266d0bd89c13706a4132ccfb16f7c3b9fcb\n");
 }
@@ -300,7 +300,7 @@ BC_AUTO_TEST_CASE(get_payload__invoke__wrapper__okay_output)
 BC_AUTO_TEST_CASE(get_version__invoke__wrapper__okay_output)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument(GET_WRAPPER);
+    command.set_json_argument({ GET_WRAPPER });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("0\n");
 }
@@ -310,7 +310,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__wrapper__okay_output)
 BC_AUTO_TEST_CASE(get_prefix__invoke__bech32__okay_output)
 {
     BX_DECLARE_COMMAND(get_prefix);
-    command.set_json_argument(GET_BECH32);
+    command.set_json_argument({ GET_BECH32 });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("tb\n");
 }
@@ -318,7 +318,7 @@ BC_AUTO_TEST_CASE(get_prefix__invoke__bech32__okay_output)
 BC_AUTO_TEST_CASE(get_program__invoke__bech32__okay_output)
 {
     BX_DECLARE_COMMAND(get_program);
-    command.set_json_argument(GET_BECH32);
+    command.set_json_argument({ GET_BECH32 });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("751e\n");
 }
@@ -326,7 +326,7 @@ BC_AUTO_TEST_CASE(get_program__invoke__bech32__okay_output)
 BC_AUTO_TEST_CASE(get_version__invoke__bech32__okay_output)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument(GET_BECH32);
+    command.set_json_argument({ GET_BECH32 });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("16\n");
 }
@@ -336,7 +336,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__bech32__okay_output)
 BC_AUTO_TEST_CASE(get_address__invoke__uri__okay_output)
 {
     BX_DECLARE_COMMAND(get_address);
-    command.set_json_argument(GET_URI);
+    command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\n");
 }
@@ -344,7 +344,7 @@ BC_AUTO_TEST_CASE(get_address__invoke__uri__okay_output)
 BC_AUTO_TEST_CASE(get_amount__invoke__uri__okay_output)
 {
     BX_DECLARE_COMMAND(get_amount);
-    command.set_json_argument(GET_URI);
+    command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("42\n");
 }
@@ -352,7 +352,7 @@ BC_AUTO_TEST_CASE(get_amount__invoke__uri__okay_output)
 BC_AUTO_TEST_CASE(get_label__invoke__uri__okay_output)
 {
     BX_DECLARE_COMMAND(get_label);
-    command.set_json_argument(GET_URI);
+    command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("l\n");
 }
@@ -360,7 +360,7 @@ BC_AUTO_TEST_CASE(get_label__invoke__uri__okay_output)
 BC_AUTO_TEST_CASE(get_message__invoke__uri__okay_output)
 {
     BX_DECLARE_COMMAND(get_message);
-    command.set_json_argument(GET_URI);
+    command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("m\n");
 }
@@ -368,25 +368,17 @@ BC_AUTO_TEST_CASE(get_message__invoke__uri__okay_output)
 BC_AUTO_TEST_CASE(get_scheme__invoke__uri__okay_output)
 {
     BX_DECLARE_COMMAND(get_scheme);
-    command.set_json_argument(GET_URI);
+    command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("bitcoin\n");
 }
 
 // failures
 
-BC_AUTO_TEST_CASE(get_version__invoke__invalid_json__failure_error)
-{
-    BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument("{\"version\":");
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_JSON_INVALID "\n");
-}
-
 BC_AUTO_TEST_CASE(get_version__invoke__array__failure_error)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument("[{\"version\":1}]");
+    command.set_json_argument({ "[{\"version\":1}]" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_JSON_MISSING "\n");
 }
@@ -394,7 +386,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__array__failure_error)
 BC_AUTO_TEST_CASE(get_input__invoke__not_list__failure_error)
 {
     BX_DECLARE_COMMAND(get_input);
-    command.set_json_argument("{\"inputs\":42}");
+    command.set_json_argument({ "{\"inputs\":42}" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_JSON_NOT_LIST "\n");
 }
@@ -402,7 +394,7 @@ BC_AUTO_TEST_CASE(get_input__invoke__not_list__failure_error)
 BC_AUTO_TEST_CASE(get_version__invoke__surrounding_whitespace__okay_output)
 {
     BX_DECLARE_COMMAND(get_version);
-    command.set_json_argument(" {\"version\":7}\n");
+    command.set_json_argument({ " {\"version\":7}\n" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("7\n");
 }
@@ -410,7 +402,7 @@ BC_AUTO_TEST_CASE(get_version__invoke__surrounding_whitespace__okay_output)
 BC_AUTO_TEST_CASE(get_chain__invoke__top__okay_output)
 {
     BX_DECLARE_COMMAND(get_chain);
-    command.set_json_argument(GET_TOP);
+    command.set_json_argument({ GET_TOP });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("candidate" "\n");
 }
@@ -418,7 +410,7 @@ BC_AUTO_TEST_CASE(get_chain__invoke__top__okay_output)
 BC_AUTO_TEST_CASE(get_coinbase__invoke__tx_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_coinbase);
-    command.set_json_argument(GET_TX_DETAILS);
+    command.set_json_argument({ GET_TX_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("false" "\n");
 }
@@ -426,7 +418,7 @@ BC_AUTO_TEST_CASE(get_coinbase__invoke__tx_details__okay_output)
 BC_AUTO_TEST_CASE(get_confirmed__invoke__tx_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_confirmed);
-    command.set_json_argument(GET_TX_DETAILS);
+    command.set_json_argument({ GET_TX_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_CONFIRMATION "\n");
 }
@@ -434,7 +426,7 @@ BC_AUTO_TEST_CASE(get_confirmed__invoke__tx_details__okay_output)
 BC_AUTO_TEST_CASE(get_confirmed__invoke__state__okay_output)
 {
     BX_DECLARE_COMMAND(get_confirmed);
-    command.set_json_argument(GET_STATE);
+    command.set_json_argument({ GET_STATE });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("true" "\n");
 }
@@ -442,7 +434,7 @@ BC_AUTO_TEST_CASE(get_confirmed__invoke__state__okay_output)
 BC_AUTO_TEST_CASE(get_count__invoke__block_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_count);
-    command.set_json_argument(GET_BLOCK_DETAILS);
+    command.set_json_argument({ GET_BLOCK_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("2" "\n");
 }
@@ -450,7 +442,7 @@ BC_AUTO_TEST_CASE(get_count__invoke__block_details__okay_output)
 BC_AUTO_TEST_CASE(get_count__invoke__fees__okay_output)
 {
     BX_DECLARE_COMMAND(get_count);
-    command.set_json_argument(GET_FEES);
+    command.set_json_argument({ GET_FEES });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("7" "\n");
 }
@@ -458,7 +450,7 @@ BC_AUTO_TEST_CASE(get_count__invoke__fees__okay_output)
 BC_AUTO_TEST_CASE(get_estimates__invoke__fees__okay_output)
 {
     BX_DECLARE_COMMAND(get_estimates);
-    command.set_json_argument(GET_FEES);
+    command.set_json_argument({ GET_FEES });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_ESTIMATES "\n");
 }
@@ -466,7 +458,7 @@ BC_AUTO_TEST_CASE(get_estimates__invoke__fees__okay_output)
 BC_AUTO_TEST_CASE(get_fee__invoke__tx_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_fee);
-    command.set_json_argument(GET_TX_DETAILS);
+    command.set_json_argument({ GET_TX_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("10000" "\n");
 }
@@ -474,7 +466,7 @@ BC_AUTO_TEST_CASE(get_fee__invoke__tx_details__okay_output)
 BC_AUTO_TEST_CASE(get_fee__invoke__fees__okay_output)
 {
     BX_DECLARE_COMMAND(get_fee);
-    command.set_json_argument(GET_FEES);
+    command.set_json_argument({ GET_FEES });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("12345" "\n");
 }
@@ -482,7 +474,7 @@ BC_AUTO_TEST_CASE(get_fee__invoke__fees__okay_output)
 BC_AUTO_TEST_CASE(get_fees__invoke__block_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_fees);
-    command.set_json_argument(GET_BLOCK_DETAILS);
+    command.set_json_argument({ GET_BLOCK_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("10000" "\n");
 }
@@ -490,7 +482,7 @@ BC_AUTO_TEST_CASE(get_fees__invoke__block_details__okay_output)
 BC_AUTO_TEST_CASE(get_hash__invoke__top__okay_output)
 {
     BX_DECLARE_COMMAND(get_hash);
-    command.set_json_argument(GET_TOP);
+    command.set_json_argument({ GET_TOP });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_PREVIOUS "\n");
 }
@@ -498,7 +490,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__top__okay_output)
 BC_AUTO_TEST_CASE(get_header__invoke__top__okay_output)
 {
     BX_DECLARE_COMMAND(get_header);
-    command.set_json_argument(GET_TOP);
+    command.set_json_argument({ GET_TOP });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("{\"version\":1}" "\n");
 }
@@ -506,7 +498,7 @@ BC_AUTO_TEST_CASE(get_header__invoke__top__okay_output)
 BC_AUTO_TEST_CASE(get_height__invoke__top__okay_output)
 {
     BX_DECLARE_COMMAND(get_height);
-    command.set_json_argument(GET_TOP);
+    command.set_json_argument({ GET_TOP });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("42" "\n");
 }
@@ -514,7 +506,7 @@ BC_AUTO_TEST_CASE(get_height__invoke__top__okay_output)
 BC_AUTO_TEST_CASE(get_height__invoke__context__okay_output)
 {
     BX_DECLARE_COMMAND(get_height);
-    command.set_json_argument(GET_CONTEXT);
+    command.set_json_argument({ GET_CONTEXT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("42" "\n");
 }
@@ -522,7 +514,7 @@ BC_AUTO_TEST_CASE(get_height__invoke__context__okay_output)
 BC_AUTO_TEST_CASE(get_height__invoke__confirmation__okay_output)
 {
     BX_DECLARE_COMMAND(get_height);
-    command.set_json_argument(GET_CONFIRMATION);
+    command.set_json_argument({ GET_CONFIRMATION });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("42" "\n");
 }
@@ -530,7 +522,7 @@ BC_AUTO_TEST_CASE(get_height__invoke__confirmation__okay_output)
 BC_AUTO_TEST_CASE(get_histogram__invoke__fees__okay_output)
 {
     BX_DECLARE_COMMAND(get_histogram);
-    command.set_json_argument(GET_FEES);
+    command.set_json_argument({ GET_FEES });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_HISTOGRAM "\n");
 }
@@ -538,7 +530,7 @@ BC_AUTO_TEST_CASE(get_histogram__invoke__fees__okay_output)
 BC_AUTO_TEST_CASE(get_mtp__invoke__context__okay_output)
 {
     BX_DECLARE_COMMAND(get_mtp);
-    command.set_json_argument(GET_CONTEXT);
+    command.set_json_argument({ GET_CONTEXT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1231006505" "\n");
 }
@@ -546,7 +538,7 @@ BC_AUTO_TEST_CASE(get_mtp__invoke__context__okay_output)
 BC_AUTO_TEST_CASE(get_position__invoke__confirmation__okay_output)
 {
     BX_DECLARE_COMMAND(get_position);
-    command.set_json_argument(GET_CONFIRMATION);
+    command.set_json_argument({ GET_CONFIRMATION });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("3" "\n");
 }
@@ -554,7 +546,7 @@ BC_AUTO_TEST_CASE(get_position__invoke__confirmation__okay_output)
 BC_AUTO_TEST_CASE(get_reward__invoke__block_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_reward);
-    command.set_json_argument(GET_BLOCK_DETAILS);
+    command.set_json_argument({ GET_BLOCK_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("625010000" "\n");
 }
@@ -562,7 +554,7 @@ BC_AUTO_TEST_CASE(get_reward__invoke__block_details__okay_output)
 BC_AUTO_TEST_CASE(get_size__invoke__state__okay_output)
 {
     BX_DECLARE_COMMAND(get_size);
-    command.set_json_argument(GET_STATE);
+    command.set_json_argument({ GET_STATE });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("285" "\n");
 }
@@ -570,7 +562,7 @@ BC_AUTO_TEST_CASE(get_size__invoke__state__okay_output)
 BC_AUTO_TEST_CASE(get_spend__invoke__tx_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_spend);
-    command.set_json_argument(GET_TX_DETAILS);
+    command.set_json_argument({ GET_TX_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("99990000" "\n");
 }
@@ -578,7 +570,7 @@ BC_AUTO_TEST_CASE(get_spend__invoke__tx_details__okay_output)
 BC_AUTO_TEST_CASE(get_subsidy__invoke__block_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_subsidy);
-    command.set_json_argument(GET_BLOCK_DETAILS);
+    command.set_json_argument({ GET_BLOCK_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("625000000" "\n");
 }
@@ -586,7 +578,7 @@ BC_AUTO_TEST_CASE(get_subsidy__invoke__block_details__okay_output)
 BC_AUTO_TEST_CASE(get_weight__invoke__tx_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_weight);
-    command.set_json_argument(GET_TX_DETAILS);
+    command.set_json_argument({ GET_TX_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("561" "\n");
 }
@@ -594,7 +586,7 @@ BC_AUTO_TEST_CASE(get_weight__invoke__tx_details__okay_output)
 BC_AUTO_TEST_CASE(get_weight__invoke__block_details__okay_output)
 {
     BX_DECLARE_COMMAND(get_weight);
-    command.set_json_argument(GET_BLOCK_DETAILS);
+    command.set_json_argument({ GET_BLOCK_DETAILS });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("1124" "\n");
 }
@@ -602,7 +594,7 @@ BC_AUTO_TEST_CASE(get_weight__invoke__block_details__okay_output)
 BC_AUTO_TEST_CASE(get_state__invoke__context__okay_output)
 {
     BX_DECLARE_COMMAND(get_state);
-    command.set_json_argument(GET_CONTEXT);
+    command.set_json_argument({ GET_CONTEXT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(GET_STATE "\n");
 }
@@ -610,7 +602,7 @@ BC_AUTO_TEST_CASE(get_state__invoke__context__okay_output)
 BC_AUTO_TEST_CASE(get_size__invoke__context__failure_error)
 {
     BX_DECLARE_COMMAND(get_size);
-    command.set_json_argument(GET_CONTEXT);
+    command.set_json_argument({ GET_CONTEXT });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_JSON_MISSING "\n");
 }

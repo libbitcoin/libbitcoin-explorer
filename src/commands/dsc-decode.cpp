@@ -37,7 +37,7 @@ console_result dsc_decode::invoke(std::ostream& output,
     const auto public_version = get_public_version_option();
     const auto key_version = get_key_version_option();
     const auto script_version = get_script_version_option();
-    const auto& prefix = get_prefix_option();
+    const std::string& prefix = get_prefix_option();
     const auto wif_version = get_wif_version_option();
     const std::string& text = get_descriptor_argument();
 

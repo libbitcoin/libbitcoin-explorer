@@ -32,14 +32,6 @@ namespace explorer {
 namespace commands {
 
 /**
- * Various localizable strings.
- */
-#define BX_BECH32_DECODE_INVALID_CHECKSUM \
-    "The bech32 checksum is invalid."
-#define BX_BECH32_DECODE_INVALID \
-    "The bech32 witness address is invalid."
-
-/**
  * Class to implement the bech32-decode command.
  */
 class BCX_API bech32_decode
@@ -129,7 +121,7 @@ public:
         )
         (
             "ADDRESS",
-            value<std::string>(&argument_.address),
+            value<system::wallet::witness_address>(&argument_.address),
             "The bech32 witness address to decode. If not specified the address is read from STDIN."
         );
 
@@ -158,7 +150,7 @@ public:
     /**
      * Get the value of the ADDRESS argument.
      */
-    virtual std::string& get_address_argument()
+    virtual system::wallet::witness_address& get_address_argument()
     {
         return argument_.address;
     }
@@ -167,7 +159,7 @@ public:
      * Set the value of the ADDRESS argument.
      */
     virtual void set_address_argument(
-        const std::string& value)
+        const system::wallet::witness_address& value)
     {
         argument_.address = value;
     }
@@ -186,7 +178,7 @@ private:
         {
         }
 
-        std::string address;
+        system::wallet::witness_address address;
     } argument_;
 
     /**

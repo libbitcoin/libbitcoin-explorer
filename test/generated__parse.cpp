@@ -273,7 +273,7 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_decode__okay)
     {
         "bech32-decode",
         "--",
-        "string",
+        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
     };
 
     parser metadata(command);
@@ -292,7 +292,7 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_encode__okay)
         "bech32-encode",
         "--version", "42",
         "--",
-        "string",
+        "bc",
         "baadf00d",
     };
 
@@ -501,7 +501,7 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
         "--public_version", "42",
         "--key_version", "42",
         "--script_version", "42",
-        "--prefix", "string",
+        "--prefix", "bc",
         "--wif_version", "42",
         "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
@@ -527,7 +527,7 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
         "--public_version", "42",
         "--key_version", "42",
         "--script_version", "42",
-        "--prefix", "string",
+        "--prefix", "bc",
         "--wif_version", "42",
         "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
@@ -718,7 +718,7 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_taproot__okay)
         "ec-to-taproot",
         "--root", "baadf00d",
         "--",
-        "string",
+        "bc",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
@@ -757,7 +757,7 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_witness__okay)
     {
         "ec-to-witness",
         "--",
-        "string",
+        "bc",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
@@ -1498,7 +1498,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_address__okay)
     {
         "get-address",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1516,7 +1516,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_amount__okay)
     {
         "get-amount",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1534,7 +1534,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_bits__okay)
     {
         "get-bits",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1552,7 +1552,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_chain__okay)
     {
         "get-chain",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1570,7 +1570,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_checksum__okay)
     {
         "get-checksum",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1588,7 +1588,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_coinbase__okay)
     {
         "get-coinbase",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1606,7 +1606,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_confirmed__okay)
     {
         "get-confirmed",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1624,7 +1624,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_count__okay)
     {
         "get-count",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1642,7 +1642,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_estimates__okay)
     {
         "get-estimates",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1660,7 +1660,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_fee__okay)
     {
         "get-fee",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1678,7 +1678,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_fees__okay)
     {
         "get-fees",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1696,7 +1696,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_hash__okay)
     {
         "get-hash",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1714,7 +1714,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_header__okay)
     {
         "get-header",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1732,7 +1732,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_height__okay)
     {
         "get-height",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1750,7 +1750,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_histogram__okay)
     {
         "get-histogram",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1768,7 +1768,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_index__okay)
     {
         "get-index",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1787,7 +1787,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_input__okay)
         "get-input",
         "--",
         "42",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1805,7 +1805,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_label__okay)
     {
         "get-label",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1823,7 +1823,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_locktime__okay)
     {
         "get-locktime",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1841,7 +1841,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_merkle_root__okay)
     {
         "get-merkle-root",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1859,7 +1859,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_message__okay)
     {
         "get-message",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1877,7 +1877,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_mtp__okay)
     {
         "get-mtp",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1895,7 +1895,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_nonce__okay)
     {
         "get-nonce",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1914,7 +1914,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_output__okay)
         "get-output",
         "--",
         "42",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1932,7 +1932,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_payload__okay)
     {
         "get-payload",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1950,7 +1950,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_point__okay)
     {
         "get-point",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1968,7 +1968,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_position__okay)
     {
         "get-position",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -1986,7 +1986,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_prefix__okay)
     {
         "get-prefix",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2004,7 +2004,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_previous__okay)
     {
         "get-previous",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2022,7 +2022,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_program__okay)
     {
         "get-program",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2040,7 +2040,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_reward__okay)
     {
         "get-reward",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2058,7 +2058,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_scheme__okay)
     {
         "get-scheme",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2076,7 +2076,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_script__okay)
     {
         "get-script",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2094,7 +2094,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_sequence__okay)
     {
         "get-sequence",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2112,7 +2112,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_size__okay)
     {
         "get-size",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2130,7 +2130,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_spend__okay)
     {
         "get-spend",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2148,7 +2148,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_state__okay)
     {
         "get-state",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2166,7 +2166,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_subsidy__okay)
     {
         "get-subsidy",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2184,7 +2184,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_timestamp__okay)
     {
         "get-timestamp",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2203,7 +2203,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_tx__okay)
         "get-tx",
         "--",
         "42",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2221,7 +2221,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_value__okay)
     {
         "get-value",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2239,7 +2239,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_version__okay)
     {
         "get-version",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2257,7 +2257,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_weight__okay)
     {
         "get-weight",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2275,7 +2275,7 @@ BC_AUTO_TEST_CASE(generated__parse__get_witness__okay)
     {
         "get-witness",
         "--",
-        "string",
+        "[42]",
     };
 
     parser metadata(command);
@@ -2308,7 +2308,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_convert__okay)
     const char* argv[]
     {
         "hd-convert",
-        "--type", "string",
+        "--type", "p2wpkh",
         "--secret_version", "42",
         "--public_version", "42",
         "--",
@@ -2329,7 +2329,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_derive__okay)
     const char* argv[]
     {
         "hd-derive",
-        "--path", "string",
+        "--path", "m/0h/1",
         "--public_key",
         "--secret_version", "42",
         "--public_version", "42",
@@ -2897,7 +2897,7 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_witness__okay)
     {
         "script-to-witness",
         "--",
-        "string",
+        "bc",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
@@ -3241,12 +3241,12 @@ BC_AUTO_TEST_CASE(generated__parse__tls_cert__okay)
     {
         "tls-cert",
         "--name", "string",
-        "--host", "string",
-        "--ip", "string",
+        "--host", "localhost",
+        "--ip", "127.0.0.1",
         "--not_before", "42",
         "--days", "42",
         "--",
-        "string",
+        "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\nCKV047vP\n-----END PRIVATE KEY-----\n",
     };
 
     parser metadata(command);

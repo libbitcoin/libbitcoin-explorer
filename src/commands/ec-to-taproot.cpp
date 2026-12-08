@@ -32,19 +32,12 @@ console_result ec_to_taproot::invoke(std::ostream& output,
 {
     // Bound parameters.
     const data_chunk& root = get_root_option();
-    const auto& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_argument();
     const auto& point = get_ec_public_key_argument();
 
     if (!root.empty() && root.size() != hash_size)
     {
         error << BX_EC_TO_TAPROOT_INVALID_ROOT << std::endl;
-        return console_result::failure;
-    }
-
-    if (wallet::witness_address::parse_prefix(prefix) !=
-        wallet::witness_address::parse_result::valid)
-    {
-        error << BX_EC_TO_TAPROOT_INVALID_PREFIX << std::endl;
         return console_result::failure;
     }
 

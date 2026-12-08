@@ -32,7 +32,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__bip84_receive_two__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*)#afwvtk2s" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -48,7 +48,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__bip84_change__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/1/*)#vatdkr6g" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -64,7 +64,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__bip86_receive_index1__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr([73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ/0/*)#se42yddx" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -80,7 +80,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__testnet_bip49_receive__okay_output)
     command.set_public_version_option(70617039);
     command.set_key_version_option(111);
     command.set_script_version_option(196);
-    command.set_prefix_option("tb");
+    command.set_prefix_option({ "tb" });
     command.set_wif_version_option(239);
     command.set_descriptor_argument({ "sh(wpkh([73c5da0a/49h/1h/0h]tpubDD7tXK8KeQ3YY83yWq755fHY2JW8Ha8Q765tknUM5rSvjPcGWfUppDFMpQ1ScziKfW3ZNtZvAD7M3u7bSs7HofjTD3KP3YxPK7X6hwV8Rk2/0/*))#k36xjgeu" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -96,7 +96,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__unranged_addr__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "addr(1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa)" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -112,7 +112,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__combo_uncompressed__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "combo(04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f)" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -128,7 +128,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__zero_count__okay_empty)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*)#afwvtk2s" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -144,7 +144,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__hardened_index__failure_error)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*)#afwvtk2s" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
@@ -160,7 +160,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__public_hardened_wildcard__failure_error)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh(xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*')" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
@@ -176,7 +176,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__invalid__failure_error)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "wpkh()" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
@@ -192,7 +192,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_script_tree__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(a34b99f22c790c4e36b2b3c2c35a36db06226e41c692fc82b8b56ac1c540c5bd,{pk(xprvA2JDeKCSNNZky6uBCviVfJSKyQ1mDYahRjijr5idH2WwLsEd4Hsb2Tyh8RfQMuPh7f7RtyzTtdrbdqqsunu5Mm3wDvUAKRHSC34sJ7in334/0),{{pk(xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL),pk(02df12b7035bdac8e3bab862a3a83d06ea6b17b6753d52edecba9be46f5d09e076)},pk(L4rK1yDtCWekvXuE6oXD9jCYfFNV2cWRpVuPLBcCU2z8TrisoyY1)}})" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -208,7 +208,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_ranged_leaf__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(xprvA1RpRA33e1JQ7ifknakTFpgNXPmW2YvmhqLQYMmrj4xJXXWYpDPS3xz7iAxn8L39njGVyuoseXzU6rcxFLJ8HFsTjSyQbLYnMpCqE2VbFWc/0/*,pk(xprvA1RpRA33e1JQ7ifknakTFpgNXPmW2YvmhqLQYMmrj4xJXXWYpDPS3xz7iAxn8L39njGVyuoseXzU6rcxFLJ8HFsTjSyQbLYnMpCqE2VbFWc/1/*))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -224,7 +224,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_single_leaf__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(a34b99f22c790c4e36b2b3c2c35a36db06226e41c692fc82b8b56ac1c540c5bd,pk(669b8afcec803a0d323e9a17f3ea8e68e8abe5a278020a929adbec52421adbd0))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -240,7 +240,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_multi_a__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(a34b99f22c790c4e36b2b3c2c35a36db06226e41c692fc82b8b56ac1c540c5bd,multi_a(1,669b8afcec803a0d323e9a17f3ea8e68e8abe5a278020a929adbec52421adbd0))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -256,7 +256,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_multi_a_wif__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(L4rK1yDtCWekvXuE6oXD9jCYfFNV2cWRpVuPLBcCU2z8TrisoyY1,multi_a(1,KzoAz5CanayRKex3fSLQ2BwJpN7U52gZvxMyk78nDMHuqrUxuSJy))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -272,7 +272,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_multi_a_origin__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0,multi_a(2,[00000000/111'/222]xprvA1RpRA33e1JQ7ifknakTFpgNXPmW2YvmhqLQYMmrj4xJXXWYpDPS3xz7iAxn8L39njGVyuoseXzU6rcxFLJ8HFsTjSyQbLYnMpCqE2VbFWc,xprv9uPDJpEQgRQfDcW7BkF7eTya6RPxXeJCqCJGHuCJ4GiRVLzkTXBAJMu2qaMWPrS7AANYqdq6vcBcBUdJCVVFceUvJFjaPdGZ2y9WACViL4L/0))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -288,7 +288,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_sortedmulti_a_origin__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0,sortedmulti_a(2,[00000000/111'/222]xprvA1RpRA33e1JQ7ifknakTFpgNXPmW2YvmhqLQYMmrj4xJXXWYpDPS3xz7iAxn8L39njGVyuoseXzU6rcxFLJ8HFsTjSyQbLYnMpCqE2VbFWc,xprv9uPDJpEQgRQfDcW7BkF7eTya6RPxXeJCqCJGHuCJ4GiRVLzkTXBAJMu2qaMWPrS7AANYqdq6vcBcBUdJCVVFceUvJFjaPdGZ2y9WACViL4L/0))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -304,7 +304,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_sortedmulti_a_ranged__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0,sortedmulti_a(2,xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL/*,xpub68NZiKmJWnxxS6aaHmn81bvJeTESw724CRDs6HbuccFQN9Ku14VQrADWgqbhhTHBaohPX4CjNLf9fq9MYo6oDaPPLPxSb7gwQN3ih19Zm4Y/0/0/*))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -320,7 +320,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_multi_a_hardened_wildcard__okay_output)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0,multi_a(2,xprv9s21ZrQH143K31xYSDQpPDxsXRTUcvj2iNHm5NUtrGiGG5e2DtALGdso3pGz6ssrdK4PFmM8NSpSBHNqPqm55Qn3LqFtT2emdEXVYsCzC2U/2147483647'/0,xprv9vHkqa6EV4sPZHYqZznhT2NPtPCjKuDKGY38FBWLvgaDx45zo9WQRUT3dKYnjwih2yJD9mkrocEZXo1ex8G81dwSM1fwqWpWkeS3v86pgKt/1/2/*,xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi/10/20/30/40/*'))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -336,7 +336,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__tr_sortedmulti_a_ranged_index2__okay_outpu
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "tr(50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0,sortedmulti_a(2,xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL/*,xpub68NZiKmJWnxxS6aaHmn81bvJeTESw724CRDs6HbuccFQN9Ku14VQrADWgqbhhTHBaohPX4CjNLf9fq9MYo6oDaPPLPxSb7gwQN3ih19Zm4Y/0/0/*))" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -352,7 +352,7 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__multi_a_top_level__failure_error)
     command.set_public_version_option(76067358);
     command.set_key_version_option(0);
     command.set_script_version_option(5);
-    command.set_prefix_option("bc");
+    command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_descriptor_argument({ "multi_a(1,03669b8afcec803a0d323e9a17f3ea8e68e8abe5a278020a929adbec52421adbd0)" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));

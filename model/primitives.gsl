@@ -42,6 +42,7 @@ function global.map_type(type)
     my.type_hash160 = "hash160"
     my.type_hash256 = "hash256"
     my.type_hd_key = "hd_key"
+    my.type_hd_path = "hd_path"
     my.type_hd_private = "hd_private"
     my.type_hd_public = "hd_public"
     my.type_header = "header"
@@ -62,6 +63,12 @@ function global.map_type(type)
     my.type_wif = "wif"
     my.type_witness = "witness"
     my.type_witness_address = "witness_address"
+    my.type_ip_address = "ip_address"
+    my.type_json = "json"
+    my.type_script_type = "script_type"
+    my.type_tls_key = "tls_key"
+    my.type_witness_prefix = "witness_prefix"
+    my.type_dns_name = "dns_name"
     my.type_wrapper = "wrapper"
 
     my.type_address_bx = "explorer::config::address"
@@ -91,6 +98,7 @@ function global.map_type(type)
     my.type_hash160_bx = "system::config::hash160"
     my.type_hash256_bx = "system::config::hash256"
     my.type_hd_key_bx = "explorer::config::hd_key"
+    my.type_hd_path_bx = "explorer::config::hd_path"
     my.type_hd_private_bx = "system::wallet::hd_private"
     my.type_hd_public_bx = "system::wallet::hd_public"
     my.type_header_bx = "system::config::header"
@@ -111,6 +119,12 @@ function global.map_type(type)
     my.type_wif_bx = "system::wallet::ec_private"
     my.type_witness_bx = "system::config::witness"
     my.type_witness_address_bx = "system::wallet::witness_address"
+    my.type_ip_address_bx = "explorer::config::ip_address"
+    my.type_json_bx = "explorer::config::json"
+    my.type_script_type_bx = "explorer::config::script_type"
+    my.type_tls_key_bx = "explorer::config::tls_key"
+    my.type_witness_prefix_bx = "explorer::config::witness_prefix"
+    my.type_dns_name_bx = "explorer::config::dns_name"
     my.type_wrapper_bx = "explorer::config::wrapper"
 
     if my.type = my.type_address
@@ -207,6 +221,20 @@ function global.map_type(type)
         return my.type_witness_bx
     elsif my.type = my.type_witness_address
         return my.type_witness_address_bx
+    elsif my.type = my.type_hd_path
+        return my.type_hd_path_bx
+    elsif my.type = my.type_ip_address
+        return my.type_ip_address_bx
+    elsif my.type = my.type_json
+        return my.type_json_bx
+    elsif my.type = my.type_script_type
+        return my.type_script_type_bx
+    elsif my.type = my.type_tls_key
+        return my.type_tls_key_bx
+    elsif my.type = my.type_witness_prefix
+        return my.type_witness_prefix_bx
+    elsif my.type = my.type_dns_name
+        return my.type_dns_name_bx
     elsif my.type = my.type_wrapper
         return my.type_wrapper_bx
     endif
@@ -243,7 +271,8 @@ function global.is_braced_type(type)
         (my.type = "system::config::curve") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority")
+        (my.type = "system::config::authority") | \
+        (my.type = "explorer::config::witness_prefix")
 endfunction
 
 function global.is_quoted_type(type)
@@ -253,7 +282,8 @@ function global.is_quoted_type(type)
         (my.type = "explorer::config::uri") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority"))
+        (my.type = "system::config::authority") | \
+        (my.type = "explorer::config::witness_prefix"))
 endfunction
 
 ###############################################################################
@@ -352,6 +382,20 @@ function global.sample_value(type)
         return "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
     elsif (my.type = "system::wallet::witness_address")
         return "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"
+    elsif (my.type = "explorer::config::hd_path")
+        return "m/0h/1"
+    elsif (my.type = "explorer::config::ip_address")
+        return "127.0.0.1"
+    elsif (my.type = "explorer::config::json")
+        return "[42]"
+    elsif (my.type = "explorer::config::script_type")
+        return "p2wpkh"
+    elsif (my.type = "explorer::config::tls_key")
+        return "-----BEGIN PRIVATE KEY-----\\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\\nCKV047vP\\n-----END PRIVATE KEY-----\\n"
+    elsif (my.type = "explorer::config::witness_prefix")
+        return "bc"
+    elsif (my.type = "explorer::config::dns_name")
+        return "localhost"
     endif
     abort "No sample value for type '$(my.type)'."
 endfunction

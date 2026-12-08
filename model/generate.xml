@@ -31,7 +31,7 @@
 
   <configuration section="wallet">
     <setting name="witness_version" type="byte" description="The witness version, defaults to 0." />
-    <setting name="witness_address_prefix" type="string" default="bc" description="The witness address prefix, defaults to 'bc'." />
+    <setting name="witness_address_prefix" type="witness_prefix" default="bc" description="The witness address prefix, defaults to 'bc'." />
     <setting name="wif_version" type="byte" default="128" description="The wallet import format (WIF) key version, defaults to 128." />
     <setting name="hd_public_version" type="uint32_t" default="76067358" description="The hierarchical deterministic (HD) public key version, defaults to 76067358." />
     <setting name="hd_secret_version" type="uint32_t" default="76066276" description="The hierarchical deterministic (HD) private key version, defaults to 76066276." />
@@ -97,7 +97,7 @@
     <argument name="PAYMENT_ADDRESS" stdin="true" type="payment_address" description="The payment address. If not specified the address is read from STDIN." />
   </command>
 
-  <command symbol="address-to-script" output="string" category="WALLET" description="Derive the output script of a payment address, as plain text tokens.">
+  <command symbol="address-to-script" output="script" category="WALLET" description="Derive the output script of a payment address, as plain text tokens.">
     <argument name="PAYMENT_ADDRESS" stdin="true" type="payment_address" description="The payment address. If not specified the address is read from STDIN." />
     <define name="BX_ADDRESS_TO_SCRIPT_INVALID_VERSION" value="The address version is not the configured pay-to-public-key-hash or pay-to-script-hash version." />
   </command>
@@ -142,19 +142,16 @@
     <argument name="BASE16" stdin="true" type="base16" description="The Base16 data to hash. If not specified the data is read from STDIN."/>
   </command>
 
-  <command symbol="bech32-decode" output="string" category="ENCODING" description="Validate the checksum of a bech32 witness address and recover its prefix, version and Base16 program.">
-    <argument name="ADDRESS" stdin="true" type="string" description="The bech32 witness address to decode. If not specified the address is read from STDIN." />
-    <define name="BX_BECH32_DECODE_INVALID_CHECKSUM" value="The bech32 checksum is invalid." />
-    <define name="BX_BECH32_DECODE_INVALID" value="The bech32 witness address is invalid." />
+  <command symbol="bech32-decode" output="json" category="ENCODING" description="Validate the checksum of a bech32 witness address and recover its prefix, version and Base16 program.">
+    <argument name="ADDRESS" stdin="true" type="witness_address" description="The bech32 witness address to decode. If not specified the address is read from STDIN." />
   </command>
 
   <command symbol="bech32-encode" output="witness_address" category="ENCODING" description="Encode a Base16 witness program with a prefix and version as a bech32 witness address, bech32m for version 1 and above.">
     <option name="version" type="byte" configuration="wallet.witness_version" description="The desired witness version, between 0 and 16, defaults to 0." />
-    <argument name="prefix" type="string" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
     <argument name="PROGRAM" stdin="true" type="base16" description="The Base16 witness program to encode. If not specified the value is read from STDIN." />
     <define name="BX_BECH32_ENCODE_SHORT_PROGRAM" value="The program is too short." />
     <define name="BX_BECH32_ENCODE_LONG_PROGRAM" value="The program is too long." />
-    <define name="BX_BECH32_ENCODE_INVALID_PREFIX" value="The prefix is invalid." />
     <define name="BX_BECH32_ENCODE_INVALID_VERSION" value="The version is invalid." />
     <define name="BX_BECH32_ENCODE_INVALID_PROGRAM" value="The program is invalid for the version." />
   </command>
@@ -200,7 +197,7 @@
     <define name="BX_DICE_ROLLS_BITS_INVALID" value="The entropy size is not a multiple of 8 from 8 to 512." />
   </command>
 
-  <command symbol="dsc-accounts" output="string" category="WALLET" description="List the watch-only accounts that a BIP39 or Electrum mnemonic, or a HD (BIP32 or SLIP-132) key, may represent, as JSON with the receive and change descriptors of each. A BIP39 mnemonic yields its BIP44, BIP49, BIP84 and BIP86 accounts, an Electrum mnemonic its own account, a SLIP-132 key its own script type and a BIP32 key each single key script type. Account discovery requires the chain and is not performed.">
+  <command symbol="dsc-accounts" output="json" category="WALLET" description="List the watch-only accounts that a BIP39 or Electrum mnemonic, or a HD (BIP32 or SLIP-132) key, may represent, as JSON with the receive and change descriptors of each. A BIP39 mnemonic yields its BIP44, BIP49, BIP84 and BIP86 accounts, an Electrum mnemonic its own account, a SLIP-132 key its own script type and a BIP32 key each single key script type. Account discovery requires the chain and is not performed.">
     <option name="account" type="uint32_t" description="The account index of a BIP39 mnemonic, defaults to 0." />
     <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
     <option name="passphrase" type="string" description="An optional passphrase for a mnemonic." />
@@ -210,25 +207,25 @@
     <define name="BX_DSC_ACCOUNTS_INVALID" value="The input is not a BIP39 mnemonic, an Electrum standard or witness mnemonic, or a single key HD key of the network." />
   </command>
 
-  <command symbol="dsc-decode" output="string" category="WALLET" description="Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties. A checksum, if present, must be valid.">
+  <command symbol="dsc-decode" output="json" category="WALLET" description="Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties. A checksum, if present, must be valid.">
     <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
     <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
     <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="string" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
+    <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
     <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
   </command>
 
-  <command symbol="dsc-derive" output="string" category="WALLET" description="Derive the output scripts of a BIP380 output script descriptor, as JSON with the index, script and address (if any) of each. A ranged descriptor is derived at each of count indexes, an unranged descriptor once.">
+  <command symbol="dsc-derive" output="json" category="WALLET" description="Derive the output scripts of a BIP380 output script descriptor, as JSON with the index, script and address (if any) of each. A ranged descriptor is derived at each of count indexes, an unranged descriptor once.">
     <option name="index" type="uint32_t" description="The first index of a ranged descriptor, defaults to 0." />
     <option name="count" shortcut="n" type="uint32_t" default="1" description="The number of indexes of a ranged descriptor, defaults to 1." />
     <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
     <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
     <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="string" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
+    <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
     <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
@@ -287,9 +284,8 @@
 
   <command symbol="ec-to-taproot" output="witness_address" category="WALLET" description="Create a BIP341 pay-to-taproot address from an EC public key, the internal key, committed to an optional script tree merkle root.">
     <option name="root" shortcut="r" type="base16" description="The script tree merkle root to commit to, if any." />
-    <argument name="prefix" type="string" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the internal key. If not specified the key is read from STDIN." />
-    <define name="BX_EC_TO_TAPROOT_INVALID_PREFIX" value="The witness address prefix is invalid." />
     <define name="BX_EC_TO_TAPROOT_INVALID_ROOT" value="The merkle root is not 32 bytes." />
     <define name="BX_EC_TO_TAPROOT_INVALID_KEY" value="The internal key cannot be tweaked." />
   </command>
@@ -301,9 +297,8 @@
   </command>
 
   <command symbol="ec-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-public-key-hash address from an EC public key.">
-    <argument name="prefix" type="string" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the address. If not specified the key is read from STDIN." />
-    <define name="BX_EC_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command> 
 
   <command symbol="ek-address" output="payment_address" category="KEY_ENCRYPTION" description="Create a payment address derived from an intermediate passphrase token (BIP38).">
@@ -537,7 +532,7 @@
     <define name="BX_FETCH_TX_EXCLUSIVE" value="The details and header options are exclusive." />
   </command>
 
-  <command symbol="fetch-tx-index" formerly="fetch-transaction-index" output="string" multipleX="true" category="ONLINE" network="true" description="Get the block height and index of a transaction. Requires a Libbitcoin server connection.">
+  <command symbol="fetch-tx-index" formerly="fetch-transaction-index" output="json" multipleX="true" category="ONLINE" network="true" description="Get the block height and index of a transaction. Requires a Libbitcoin server connection.">
     <argument name="HASH" stdin="true" type="hash256" description="The Base16 transaction hash of the transaction index to get. If not specified the transaction hash is read from STDIN." />
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
     <define name="BX_FETCH_TX_INDEX_UNCONFIRMED" value="The transaction is not confirmed." />
@@ -568,182 +563,182 @@
   </command>
 
   <command symbol="get-address" property="address" output="string" category="JSON" description="Get the address of a decoded URI.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-amount" property="amount" output="string" category="JSON" description="Get the amount of a decoded URI.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-bits" property="bits" output="string" category="JSON" description="Get the bits of a block header.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-chain" property="chain" output="string" category="JSON" description="Get the chain of a top, confirmed or candidate.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-checksum" property="checksum" output="string" category="JSON" description="Get the checksum of a decoded address or checked value.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-coinbase" property="coinbase" output="string" category="JSON" description="Get the coinbase flag of transaction details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-confirmed" property="confirmed" output="string" category="JSON" description="Get the confirmation of header context state or transaction details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-count" property="count" output="string" category="JSON" description="Get the transaction count of block details, header context state or fees.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-estimates" property="estimates" output="string" category="JSON" description="Get the fee estimates of fees.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-fee" property="fee" output="string" category="JSON" description="Get the fee of transaction details or fees.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-fees" property="fees" output="string" category="JSON" description="Get the fees of block details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-hash" property="hash" output="string" category="JSON" description="Get the hash of a block header, transaction, point, top, header context or block details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-header" property="header" output="string" category="JSON" description="Get the header of a block or top.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-height" property="height" output="string" category="JSON" description="Get the height of a top, header context, block details or confirmation.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-histogram" property="histogram" output="string" category="JSON" description="Get the fee histogram of fees.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-index" property="index" output="string" category="JSON" description="Get the index of a point.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-input" property="inputs" output="string" category="JSON" description="Get an input of a transaction.">
     <argument name="INDEX" type="uint32_t" required="true" description="The zero-based position of the input in the transaction." />
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-label" property="label" output="string" category="JSON" description="Get the label of a decoded URI.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-locktime" property="locktime" output="string" category="JSON" description="Get the locktime of a transaction.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-merkle-root" property="merkle_root" output="string" category="JSON" description="Get the merkle root of a block header.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-message" property="message" output="string" category="JSON" description="Get the message of a decoded URI.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-mtp" property="mtp" output="string" category="JSON" description="Get the median time past of header context.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-nonce" property="nonce" output="string" category="JSON" description="Get the nonce of a block header.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-output" property="outputs" output="string" category="JSON" description="Get an output of a transaction.">
     <argument name="INDEX" type="uint32_t" required="true" description="The zero-based position of the output in the transaction." />
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-payload" property="payload" output="string" category="JSON" description="Get the payload of a decoded address or checked value.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-point" property="point" output="string" category="JSON" description="Get the previous output point of an input.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-position" property="position" output="string" category="JSON" description="Get the position of a confirmation.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-prefix" property="prefix" output="string" category="JSON" description="Get the prefix of a decoded bech32 address.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-previous" property="previous" output="string" category="JSON" description="Get the previous block hash of a block header.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-program" property="program" output="string" category="JSON" description="Get the program of a decoded bech32 address.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-reward" property="reward" output="string" category="JSON" description="Get the reward of block details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-scheme" property="scheme" output="string" category="JSON" description="Get the scheme of a decoded URI.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-script" property="script" output="string" category="JSON" description="Get the script of an input or output.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-sequence" property="sequence" output="string" category="JSON" description="Get the sequence of an input.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-size" property="size" output="string" category="JSON" description="Get the size of header context state.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-spend" property="spend" output="string" category="JSON" description="Get the spend of transaction details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-state" property="state" output="string" category="JSON" description="Get the state of header context.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-subsidy" property="subsidy" output="string" category="JSON" description="Get the subsidy of block details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-timestamp" property="timestamp" output="string" category="JSON" description="Get the timestamp of a block header.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-tx" property="transactions" output="string" category="JSON" description="Get a transaction of a block.">
     <argument name="INDEX" type="uint32_t" required="true" description="The zero-based position of the transaction in the block." />
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-value" property="value" output="string" category="JSON" description="Get the value in satoshi of an output.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-version" property="version" output="string" category="JSON" description="Get the version of a block header, transaction, decoded address, checked value or bech32 address.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-weight" property="weight" output="string" category="JSON" description="Get the weight of header context state, block details or transaction details.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="get-witness" property="witness" output="string" category="JSON" description="Get the witness of an input.">
-    <argument name="JSON" stdin="true" type="string" description="The JSON object. If not specified the object is read from STDIN." />
+    <argument name="JSON" stdin="true" type="json" description="The JSON object. If not specified the object is read from STDIN." />
   </command>
 
   <command symbol="hardware" output="string" category="META" description="Display hardware compatibility.">
@@ -760,23 +755,22 @@
     <define name="BX_HARDWARE_UNSUPPORTED" value="A cuda device is present but unsupported by the compiled acceleration." />
   </command>
 
-  <command symbol="hd-convert" output="string" category="WALLET" description="Convert a HD (BIP32) key to the SLIP-132 version of an output script type, such as an xpub to a zpub. The key is unchanged apart from its version.">
-    <option name="type" type="string" required="true" description="The output script type, 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'. The 'p2pkh' and 'p2tr' types are the BIP32 version." />
+  <command symbol="hd-convert" output="hd_key" category="WALLET" description="Convert a HD (BIP32) key to the SLIP-132 version of an output script type, such as an xpub to a zpub. The key is unchanged apart from its version.">
+    <option name="type" type="script_type" required="true" description="The output script type, 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'. The 'p2pkh' and 'p2tr' types are the BIP32 version." />
     <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
     <define name="BX_HD_CONVERT_INVALID_KEY" value="The key is not a HD key of the network." />
-    <define name="BX_HD_CONVERT_INVALID_TYPE" value="The type is not 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'." />
+    <define name="BX_HD_CONVERT_INVALID_NETWORK" value="The network has no version of the type." />
   </command>
 
-  <command symbol="hd-derive" output="string" category="WALLET" description="Derive a HD (BIP32) key along a path, such as m/84'/0'/0'/0/5, from another HD key. The derived key retains the SLIP-132 version of the key.">
-    <option name="path" type="string" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h." />
+  <command symbol="hd-derive" output="hd_key" category="WALLET" description="Derive a HD (BIP32) key along a path, such as m/84'/0'/0'/0/5, from another HD key. The derived key retains the SLIP-132 version of the key.">
+    <option name="path" type="hd_path" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h." />
     <option name="public_key" shortcut="u" description="Signal to derive the HD public key of a HD private key." />
     <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
     <define name="BX_HD_DERIVE_INVALID_KEY" value="The key is not a HD key of the network." />
-    <define name="BX_HD_DERIVE_INVALID_PATH" value="The path is invalid." />
     <define name="BX_HD_DERIVE_INVALID_DERIVED_KEY" value="The key cannot be derived along the path." />
   </command>
 
@@ -808,7 +802,7 @@
     <define name="BX_HD_PUBLIC_VERSION_MISMATCH" value="The version options are inconsistent." />
   </command>
 
-  <command symbol="hd-to-account" output="string" category="WALLET" description="Derive the BIP44, BIP49, BIP84 or BIP86 account m/purpose'/coin'/account' of a HD (BIP32) master private key, as JSON with its SLIP-132 public key and its receive and change descriptors. The master key of a BIP39 mnemonic is the hd-new key of its mnemonic-to-seed seed.">
+  <command symbol="hd-to-account" output="json" category="WALLET" description="Derive the BIP44, BIP49, BIP84 or BIP86 account m/purpose'/coin'/account' of a HD (BIP32) master private key, as JSON with its SLIP-132 public key and its receive and change descriptors. The master key of a BIP39 mnemonic is the hd-new key of its mnemonic-to-seed seed.">
     <option name="account" type="uint32_t" description="The account index, defaults to 0." />
     <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
     <option name="purpose" type="uint32_t" default="84" description="The purpose, 44 (p2pkh), 49 (p2sh-p2wpkh), 84 (p2wpkh) or 86 (p2tr), defaults to 84." />
@@ -976,9 +970,8 @@
   </command>
 
   <command symbol="script-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-script-hash address from a script.">
-    <argument name="prefix" type="string" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
     <argument name="SCRIPT" stdin="true" type="script" description="The script to use in the address. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
-    <define name="BX_SCRIPT_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
   
   <command symbol="send-tx" formerly="sendtx-obelisk" output="string" category="ONLINE" network="true" description="Broadcast a transaction to the Bitcoin network via a Libbitcoin server.">
@@ -1011,7 +1004,7 @@
     <define name="BX_SLIP39_COMBINE_INVALID" value="The shares are inconsistent or insufficient, or the passphrase is not printable ASCII." />
   </command>
 
-  <command symbol="slip39-decode" output="string" category="WALLET" description="Decode the metadata of a SLIP39 share, as JSON.">
+  <command symbol="slip39-decode" output="json" category="WALLET" description="Decode the metadata of a SLIP39 share, as JSON.">
     <argument name="SHARE" stdin="true" type="share" description="The SLIP39 share. The share is a mnemonic, so its words must be quoted. If not specified the share is read from STDIN." />
   </command>
 
@@ -1090,18 +1083,17 @@
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-384 or P-256 private key, for use with a Libbitcoin server.">
     <option name="name" type="string" description="The subject common name of the certificate." />
-    <option name="host" shortcut="o" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
-    <option name="ip" multiple="true" type="string" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
+    <option name="host" shortcut="o" multiple="true" type="dns_name" description="A DNS host name of the server. Specify once for each name." />
+    <option name="ip" multiple="true" type="ip_address" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
     <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
     <option name="days" type="uint32_t" default="365" description="The length of the validity period in days, defaults to 365." />
-    <argument name="PRIVATE_KEY" stdin="true" type="string" description="The PEM P-384 or P-256 private key of the certificate. If not specified the key is read from STDIN." />
+    <argument name="PRIVATE_KEY" stdin="true" type="tls_key" description="The PEM P-384 or P-256 private key of the certificate. If not specified the key is read from STDIN." />
     <define name="BX_TLS_CERT_INVALID_KEY" value="The private key is not a valid PEM P-384 or P-256 private key." />
-    <define name="BX_TLS_CERT_INVALID_IP" value="An IP address is not valid." />
     <define name="BX_TLS_CERT_UNNAMED" value="The certificate requires a common name, a host name or an IP address." />
     <define name="BX_TLS_CERT_INVALID_VALIDITY" value="The validity period ends after the year 9999." />
   </command>
 
-  <command symbol="tls-new" output="string" category="MATH" description="Create a PEM P-384 or P-256 TLS private key for use with a Libbitcoin server from entropy.">
+  <command symbol="tls-new" output="tls_key" category="MATH" description="Create a PEM P-384 or P-256 TLS private key for use with a Libbitcoin server from entropy.">
     <option name="curve" shortcut="u" type="curve" default="p384" description="The curve of the key, 'p384' or 'p256', defaults to 'p384'." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy for the new key. Must be at least the key length in bits, 384 for P-384 or 256 for P-256 (only the first key length bits are used). If not specified the entropy is read from STDIN." />
     <define name="BX_TLS_NEW_SHORT_ENTROPY" value="The entropy is shorter than the key." />
@@ -1193,7 +1185,7 @@
     <argument name="WITNESS_ADDRESS" stdin="true" type="witness_address" description="The witness address. If not specified the address is read from STDIN." />
   </command>
 
-  <command symbol="witness-to-script" output="string" category="WALLET" description="Derive the output script of a witness address, as plain text tokens.">
+  <command symbol="witness-to-script" output="script" category="WALLET" description="Derive the output script of a witness address, as plain text tokens.">
     <argument name="WITNESS_ADDRESS" stdin="true" type="witness_address" description="The witness address. If not specified the address is read from STDIN." />
   </command>
   

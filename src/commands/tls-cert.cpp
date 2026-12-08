@@ -58,24 +58,27 @@ static bool certify(data_chunk& out, const typename Curve::secret_t& secret,
     return x509::build_self_signed(out, secret, subject);
 }
 
+static bool certify(data_chunk& out, const x509::secret& secret,
+    x509::subject& subject) NOEXCEPT
+{
+    return certify<secp256r1>(out, secret, subject);
+}
+
+static bool certify(data_chunk& out, const x509::secret384& secret,
+    x509::subject& subject) NOEXCEPT
+{
+    return certify<secp384r1>(out, secret, subject);
+}
+
 console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
 {
     // Bound parameters.
-    const auto& key = get_private_key_argument();
+    const explorer::config::tls_key::type& key = get_private_key_argument();
     const auto& name = get_name_option();
     const auto& hosts = get_hosts_option();
     const auto& ips = get_ips_option();
     const auto not_before = get_not_before_option();
     const auto days = get_days_option();
-
-    x509::secret secret{};
-    x509::secret384 secret384{};
-    const auto p256 = x509::decode_private_key(secret, key);
-    if (!p256 && !x509::decode_private_key(secret384, key))
-    {
-        error << BX_TLS_CERT_INVALID_KEY << std::endl;
-        return console_result::failure;
-    }
 
     if (name.empty() && hosts.empty() && ips.empty())
     {
@@ -85,18 +88,11 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
 
     x509::subject subject{};
     subject.common_name = name;
-    subject.dns_names = hosts;
-    for (const auto& text: ips)
-    {
-        ip::address address{};
-        if (!ip::address::from_string(address, text))
-        {
-            error << BX_TLS_CERT_INVALID_IP << std::endl;
-            return console_result::failure;
-        }
+    for (const std::string& host: hosts)
+        subject.dns_names.push_back(host);
 
+    for (const ip::address& address: ips)
         subject.ip_addresses.push_back(to_bytes(address));
-    }
 
     subject.not_before = is_zero(not_before) ? now() : not_before;
     subject.not_after = ceilinged_add(subject.not_before,
@@ -108,8 +104,12 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
     }
 
     data_chunk certificate{};
-    if (p256 ? !certify<secp256r1>(certificate, secret, subject) :
-        !certify<secp384r1>(certificate, secret384, subject))
+    const auto certified = std::visit([&](const auto& secret) NOEXCEPT
+    {
+        return certify(certificate, secret, subject);
+    }, key);
+
+    if (!certified)
     {
         error << BX_TLS_CERT_INVALID_KEY << std::endl;
         return console_result::failure;

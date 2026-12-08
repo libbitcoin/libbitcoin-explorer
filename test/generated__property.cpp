@@ -175,7 +175,7 @@ BC_AUTO_TEST_CASE(generated__property__bech32_decode__round_trips)
 {
     bech32_decode command;
 
-    const std::string address_argument{ "string" };
+    const system::wallet::witness_address address_argument{ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 }
@@ -184,7 +184,7 @@ BC_AUTO_TEST_CASE(generated__property__bech32_encode__round_trips)
 {
     bech32_encode command;
 
-    const std::string prefix_argument{ "string" };
+    const explorer::config::witness_prefix prefix_argument{ "bc" };
     command.set_prefix_argument(prefix_argument);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
 
@@ -343,7 +343,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_decode__round_trips)
     command.set_script_version_option(script_version_option);
     BC_REQUIRE_EQUAL(serial(command.get_script_version_option()), serial(script_version_option));
 
-    const std::string prefix_option{ "string" };
+    const explorer::config::witness_prefix prefix_option{ "bc" };
     command.set_prefix_option(prefix_option);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 
@@ -384,7 +384,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
     command.set_script_version_option(script_version_option);
     BC_REQUIRE_EQUAL(serial(command.get_script_version_option()), serial(script_version_option));
 
-    const std::string prefix_option{ "string" };
+    const explorer::config::witness_prefix prefix_option{ "bc" };
     command.set_prefix_option(prefix_option);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 
@@ -506,7 +506,7 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_taproot__round_trips)
 {
     ec_to_taproot command;
 
-    const std::string prefix_argument{ "string" };
+    const explorer::config::witness_prefix prefix_argument{ "bc" };
     command.set_prefix_argument(prefix_argument);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
 
@@ -540,7 +540,7 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_witness__round_trips)
 {
     ec_to_witness command;
 
-    const std::string prefix_argument{ "string" };
+    const explorer::config::witness_prefix prefix_argument{ "bc" };
     command.set_prefix_argument(prefix_argument);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
 
@@ -1173,7 +1173,7 @@ BC_AUTO_TEST_CASE(generated__property__get_address__round_trips)
 {
     get_address command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1182,7 +1182,7 @@ BC_AUTO_TEST_CASE(generated__property__get_amount__round_trips)
 {
     get_amount command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1191,7 +1191,7 @@ BC_AUTO_TEST_CASE(generated__property__get_bits__round_trips)
 {
     get_bits command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1200,7 +1200,7 @@ BC_AUTO_TEST_CASE(generated__property__get_chain__round_trips)
 {
     get_chain command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1209,7 +1209,7 @@ BC_AUTO_TEST_CASE(generated__property__get_checksum__round_trips)
 {
     get_checksum command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1218,7 +1218,7 @@ BC_AUTO_TEST_CASE(generated__property__get_coinbase__round_trips)
 {
     get_coinbase command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1227,7 +1227,7 @@ BC_AUTO_TEST_CASE(generated__property__get_confirmed__round_trips)
 {
     get_confirmed command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1236,7 +1236,7 @@ BC_AUTO_TEST_CASE(generated__property__get_count__round_trips)
 {
     get_count command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1245,7 +1245,7 @@ BC_AUTO_TEST_CASE(generated__property__get_estimates__round_trips)
 {
     get_estimates command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1254,7 +1254,7 @@ BC_AUTO_TEST_CASE(generated__property__get_fee__round_trips)
 {
     get_fee command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1263,7 +1263,7 @@ BC_AUTO_TEST_CASE(generated__property__get_fees__round_trips)
 {
     get_fees command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1272,7 +1272,7 @@ BC_AUTO_TEST_CASE(generated__property__get_hash__round_trips)
 {
     get_hash command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1281,7 +1281,7 @@ BC_AUTO_TEST_CASE(generated__property__get_header__round_trips)
 {
     get_header command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1290,7 +1290,7 @@ BC_AUTO_TEST_CASE(generated__property__get_height__round_trips)
 {
     get_height command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1299,7 +1299,7 @@ BC_AUTO_TEST_CASE(generated__property__get_histogram__round_trips)
 {
     get_histogram command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1308,7 +1308,7 @@ BC_AUTO_TEST_CASE(generated__property__get_index__round_trips)
 {
     get_index command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1321,7 +1321,7 @@ BC_AUTO_TEST_CASE(generated__property__get_input__round_trips)
     command.set_index_argument(index_argument);
     BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1330,7 +1330,7 @@ BC_AUTO_TEST_CASE(generated__property__get_label__round_trips)
 {
     get_label command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1339,7 +1339,7 @@ BC_AUTO_TEST_CASE(generated__property__get_locktime__round_trips)
 {
     get_locktime command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1348,7 +1348,7 @@ BC_AUTO_TEST_CASE(generated__property__get_merkle_root__round_trips)
 {
     get_merkle_root command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1357,7 +1357,7 @@ BC_AUTO_TEST_CASE(generated__property__get_message__round_trips)
 {
     get_message command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1366,7 +1366,7 @@ BC_AUTO_TEST_CASE(generated__property__get_mtp__round_trips)
 {
     get_mtp command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1375,7 +1375,7 @@ BC_AUTO_TEST_CASE(generated__property__get_nonce__round_trips)
 {
     get_nonce command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1388,7 +1388,7 @@ BC_AUTO_TEST_CASE(generated__property__get_output__round_trips)
     command.set_index_argument(index_argument);
     BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1397,7 +1397,7 @@ BC_AUTO_TEST_CASE(generated__property__get_payload__round_trips)
 {
     get_payload command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1406,7 +1406,7 @@ BC_AUTO_TEST_CASE(generated__property__get_point__round_trips)
 {
     get_point command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1415,7 +1415,7 @@ BC_AUTO_TEST_CASE(generated__property__get_position__round_trips)
 {
     get_position command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1424,7 +1424,7 @@ BC_AUTO_TEST_CASE(generated__property__get_prefix__round_trips)
 {
     get_prefix command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1433,7 +1433,7 @@ BC_AUTO_TEST_CASE(generated__property__get_previous__round_trips)
 {
     get_previous command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1442,7 +1442,7 @@ BC_AUTO_TEST_CASE(generated__property__get_program__round_trips)
 {
     get_program command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1451,7 +1451,7 @@ BC_AUTO_TEST_CASE(generated__property__get_reward__round_trips)
 {
     get_reward command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1460,7 +1460,7 @@ BC_AUTO_TEST_CASE(generated__property__get_scheme__round_trips)
 {
     get_scheme command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1469,7 +1469,7 @@ BC_AUTO_TEST_CASE(generated__property__get_script__round_trips)
 {
     get_script command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1478,7 +1478,7 @@ BC_AUTO_TEST_CASE(generated__property__get_sequence__round_trips)
 {
     get_sequence command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1487,7 +1487,7 @@ BC_AUTO_TEST_CASE(generated__property__get_size__round_trips)
 {
     get_size command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1496,7 +1496,7 @@ BC_AUTO_TEST_CASE(generated__property__get_spend__round_trips)
 {
     get_spend command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1505,7 +1505,7 @@ BC_AUTO_TEST_CASE(generated__property__get_state__round_trips)
 {
     get_state command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1514,7 +1514,7 @@ BC_AUTO_TEST_CASE(generated__property__get_subsidy__round_trips)
 {
     get_subsidy command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1523,7 +1523,7 @@ BC_AUTO_TEST_CASE(generated__property__get_timestamp__round_trips)
 {
     get_timestamp command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1536,7 +1536,7 @@ BC_AUTO_TEST_CASE(generated__property__get_tx__round_trips)
     command.set_index_argument(index_argument);
     BC_REQUIRE_EQUAL(serial(command.get_index_argument()), serial(index_argument));
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1545,7 +1545,7 @@ BC_AUTO_TEST_CASE(generated__property__get_value__round_trips)
 {
     get_value command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1554,7 +1554,7 @@ BC_AUTO_TEST_CASE(generated__property__get_version__round_trips)
 {
     get_version command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1563,7 +1563,7 @@ BC_AUTO_TEST_CASE(generated__property__get_weight__round_trips)
 {
     get_weight command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1572,7 +1572,7 @@ BC_AUTO_TEST_CASE(generated__property__get_witness__round_trips)
 {
     get_witness command;
 
-    const std::string json_argument{ "string" };
+    const explorer::config::json json_argument{ "[42]" };
     command.set_json_argument(json_argument);
     BC_REQUIRE_EQUAL(serial(command.get_json_argument()), serial(json_argument));
 }
@@ -1585,7 +1585,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_convert__round_trips)
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
-    const std::string type_option{ "string" };
+    const explorer::config::script_type type_option{ "p2wpkh" };
     command.set_type_option(type_option);
     BC_REQUIRE_EQUAL(serial(command.get_type_option()), serial(type_option));
 
@@ -1606,7 +1606,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_derive__round_trips)
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
-    const std::string path_option{ "string" };
+    const explorer::config::hd_path path_option{ "m/0h/1" };
     command.set_path_option(path_option);
     BC_REQUIRE_EQUAL(serial(command.get_path_option()), serial(path_option));
 
@@ -2106,7 +2106,7 @@ BC_AUTO_TEST_CASE(generated__property__script_to_witness__round_trips)
 {
     script_to_witness command;
 
-    const std::string prefix_argument{ "string" };
+    const explorer::config::witness_prefix prefix_argument{ "bc" };
     command.set_prefix_argument(prefix_argument);
     BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
 
@@ -2347,7 +2347,7 @@ BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)
 {
     tls_cert command;
 
-    const std::string private_key_argument{ "string" };
+    const explorer::config::tls_key private_key_argument{ "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\nCKV047vP\n-----END PRIVATE KEY-----\n" };
     command.set_private_key_argument(private_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_private_key_argument()), serial(private_key_argument));
 
@@ -2355,11 +2355,11 @@ BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)
     command.set_name_option(name_option);
     BC_REQUIRE_EQUAL(serial(command.get_name_option()), serial(name_option));
 
-    const std::vector<std::string> hosts_option{ { "string" } };
+    const std::vector<explorer::config::dns_name> hosts_option{ { "localhost" } };
     command.set_hosts_option(hosts_option);
     BC_REQUIRE_EQUAL(serial(command.get_hosts_option()), serial(hosts_option));
 
-    const std::vector<std::string> ips_option{ { "string" } };
+    const std::vector<explorer::config::ip_address> ips_option{ { "127.0.0.1" } };
     command.set_ips_option(ips_option);
     BC_REQUIRE_EQUAL(serial(command.get_ips_option()), serial(ips_option));
 

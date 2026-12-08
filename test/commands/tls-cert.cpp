@@ -34,8 +34,8 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__name_host_ip__okay_output)
 {
     BX_DECLARE_COMMAND(tls_cert);
     command.set_name_option({ "server" });
-    command.set_hosts_option({ "localhost" });
-    command.set_ips_option({ "127.0.0.1" });
+    command.set_hosts_option({ { "localhost" } });
+    command.set_ips_option({ { "127.0.0.1" } });
     command.set_not_before_option(1767225600);
     command.set_days_option(365);
     command.set_private_key_argument({ TLS_CERT_KEY });
@@ -47,8 +47,8 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__p384_name_host_ip__okay_output)
 {
     BX_DECLARE_COMMAND(tls_cert);
     command.set_name_option({ "server" });
-    command.set_hosts_option({ "localhost" });
-    command.set_ips_option({ "127.0.0.1" });
+    command.set_hosts_option({ { "localhost" } });
+    command.set_ips_option({ { "127.0.0.1" } });
     command.set_not_before_option(1767225600);
     command.set_days_option(365);
     command.set_private_key_argument({ TLS_CERT_KEY384 });
@@ -60,8 +60,8 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__hosts_ipv6_unnamed__okay_output)
 {
     BX_DECLARE_COMMAND(tls_cert);
     command.set_name_option({ "" });
-    command.set_hosts_option({ "example.com", "www.example.com" });
-    command.set_ips_option({ "::1" });
+    command.set_hosts_option({ { "example.com" }, { "www.example.com" } });
+    command.set_ips_option({ { "::1" } });
     command.set_not_before_option(1767225600);
     command.set_days_option(30);
     command.set_private_key_argument({ TLS_CERT_KEY });
@@ -82,19 +82,6 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__current_time__okay)
     BC_REQUIRE(output.str().starts_with("-----BEGIN CERTIFICATE-----\n"));
 }
 
-BC_AUTO_TEST_CASE(tls_cert__invoke__invalid_key__failure_error)
-{
-    BX_DECLARE_COMMAND(tls_cert);
-    command.set_name_option({ "server" });
-    command.set_hosts_option({});
-    command.set_ips_option({});
-    command.set_not_before_option(1767225600);
-    command.set_days_option(365);
-    command.set_private_key_argument({ "baadf00d" });
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_TLS_CERT_INVALID_KEY "\n");
-}
-
 BC_AUTO_TEST_CASE(tls_cert__invoke__unnamed__failure_error)
 {
     BX_DECLARE_COMMAND(tls_cert);
@@ -106,19 +93,6 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__unnamed__failure_error)
     command.set_private_key_argument({ TLS_CERT_KEY });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_TLS_CERT_UNNAMED "\n");
-}
-
-BC_AUTO_TEST_CASE(tls_cert__invoke__invalid_ip__failure_error)
-{
-    BX_DECLARE_COMMAND(tls_cert);
-    command.set_name_option({ "server" });
-    command.set_hosts_option({});
-    command.set_ips_option({ "127.0.0.256" });
-    command.set_not_before_option(1767225600);
-    command.set_days_option(365);
-    command.set_private_key_argument({ TLS_CERT_KEY });
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_TLS_CERT_INVALID_IP "\n");
 }
 
 BC_AUTO_TEST_CASE(tls_cert__invoke__after_year_9999__failure_error)
