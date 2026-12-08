@@ -17,27 +17,11 @@ on:
         options:
           - apple
           - windows
-      definition-repository:
-        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
-        type: string
-        required: true
-      ref:
-        description: "Branch, tag or commit of the definition repository."
-        type: string
-        required: true
 
   workflow_call:
     inputs:
       sdk:
         description: "SDK kind (apple | windows)"
-        type: string
-        required: true
-      definition-repository:
-        description: "Repository that owns the Guix definition (e.g. libbitcoin-explorer)."
-        type: string
-        required: true
-      ref:
-        description: "Branch, tag or commit of the definition repository."
         type: string
         required: true
 
@@ -63,8 +47,6 @@ jobs:
         with:
           fetch-depth: 1
           path: ".definition"
-          ref: ${{ inputs.ref }}
-          repository: ${{ github.repository_owner }}/${{ inputs.definition-repository }}
           sparse-checkout: |
             .github/guix
 

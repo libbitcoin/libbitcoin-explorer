@@ -252,8 +252,6 @@ jobs:
       host: ${{ inputs.host }}
       toolchain: ${{ inputs.toolchain }}
       runner: ${{ inputs.image-principle }}
-      definition-repository: libbitcoin-explorer
-      ref: ${{ inputs.skip-resolve && inputs.ref-explorer || needs.resolve.outputs.explorer }}
 
   ensure-sdk:
     needs: [resolve]
@@ -261,8 +259,6 @@ jobs:
     uses: ./.github/workflows/guix-ensure-sdk.yml
     with:
       sdk: ${{ inputs.sdk }}
-      definition-repository: libbitcoin-explorer
-      ref: ${{ inputs.skip-resolve && inputs.ref-explorer || needs.resolve.outputs.explorer }}
 
   build:
     needs: [resolve, ensure-toolchain, ensure-sdk]

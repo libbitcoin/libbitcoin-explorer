@@ -7,30 +7,7 @@
 
 name: Guix Cache Prewarm
 
-on:
-  workflow_dispatch:
-    inputs:
-      definition-repository:
-        description: "Repository that owns the Guix definitions."
-        required: true
-        type: string
-
-      ref:
-        description: "Branch, tag or commit of the definition repository."
-        required: true
-        type: string
-
-  workflow_call:
-    inputs:
-      definition-repository:
-        description: "Repository that owns the Guix definitions."
-        required: true
-        type: string
-
-      ref:
-        description: "Branch, tag or commit of the definition repository."
-        required: true
-        type: string
+on: [ workflow_dispatch, workflow_call ]
 
 permissions:
   contents: read
@@ -54,8 +31,6 @@ jobs:
         with:
           fetch-depth: 1
           path: ".definition"
-          ref: ${{ inputs.ref }}
-          repository: ${{ github.repository_owner }}/${{ inputs.definition-repository }}
           sparse-checkout: |
             .github/actions
 
@@ -94,8 +69,6 @@ jobs:
       host: ${{ matrix.host }}
       toolchain: ${{ matrix.toolchain }}
       runner: ${{ matrix.runner }}
-      definition-repository: libbitcoin-explorer
-      ref: ${{ needs.validate-tags.outputs.explorer }}
 
   # ---------------------------------------------------------------------------
   # Pre-warm SDKs
@@ -109,5 +82,3 @@ jobs:
     uses: ./.github/workflows/guix-ensure-sdk.yml
     with:
       sdk: ${{ matrix.sdk }}
-      definition-repository: libbitcoin-explorer
-      ref: ${{ needs.validate-tags.outputs.explorer }}

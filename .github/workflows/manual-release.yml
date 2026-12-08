@@ -95,10 +95,6 @@ jobs:
 
     uses: ./.github/workflows/guix-prewarm.yml
 
-    with:
-      definition-repository: libbitcoin-explorer
-      ref: ${{ needs.validate-tags.outputs.explorer }}
-
   # ---------------------------------------------------------------------------
   # Matrix of verified builds
   # ---------------------------------------------------------------------------
