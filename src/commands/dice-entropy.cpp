@@ -31,30 +31,26 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::config;
 
-// Face values 0 to 15, written as hexadecimal digits.
-static constexpr std::string_view faces{ "0123456789abcdef" };
 static constexpr size_t maximum_bits = 1024;
 
 using number = uintx_t<maximum_bits>;
 
 // The value of the rolls and the size of their range.
-static bool to_number(number& value, number& total, const std::string& rolls,
+static bool to_number(number& value, number& total, const data_chunk& rolls,
     uint8_t sides) NOEXCEPT
 {
     if (rolls.size() * bit_width(sub1(sides)) >= maximum_bits)
         return false;
 
-    const auto digits = faces.substr(zero, sides);
     value = zero;
     total = one;
 
     for (const auto roll: rolls)
     {
-        const auto digit = digits.find(roll);
-        if (digit == std::string_view::npos)
+        if (roll >= sides)
             return false;
 
-        value = value * sides + digit;
+        value = value * sides + roll;
         total *= sides;
     }
 
@@ -66,7 +62,7 @@ console_result dice_entropy::invoke(std::ostream& output,
 {
     // Bound parameters.
     const auto sides = get_sides_option();
-    const auto& rolls = get_rolls_argument();
+    const data_chunk& rolls = get_rolls_argument();
 
     if (is_limited(sides, minimum_dice_sides, maximum_dice_sides))
     {

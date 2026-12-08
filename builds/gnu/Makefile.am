@@ -206,10 +206,12 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/config/btc.cpp \
     ${srcdir}/../../src/config/byte.cpp \
     ${srcdir}/../../src/config/bytes.cpp \
+    ${srcdir}/../../src/config/descriptor.cpp \
     ${srcdir}/../../src/config/ec_private.cpp \
     ${srcdir}/../../src/config/group.cpp \
     ${srcdir}/../../src/config/hd_key.cpp \
     ${srcdir}/../../src/config/language.cpp \
+    ${srcdir}/../../src/config/rolls.cpp \
     ${srcdir}/../../src/config/share.cpp \
     ${srcdir}/../../src/config/signature.cpp
 
@@ -451,11 +453,13 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/byte.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/bytes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/config.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/config/descriptor.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/ec_private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/electrum.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/group.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/hd_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/language.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/config/rolls.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/share.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/sighash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/signature.hpp \
@@ -650,10 +654,12 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/config/address.cpp \
     ${srcdir}/../../test/config/algorithm.cpp \
     ${srcdir}/../../test/config/byte.cpp \
+    ${srcdir}/../../test/config/descriptor.cpp \
     ${srcdir}/../../test/config/ec_private.cpp \
     ${srcdir}/../../test/config/electrum.cpp \
     ${srcdir}/../../test/config/group.cpp \
     ${srcdir}/../../test/config/hd_key.cpp \
+    ${srcdir}/../../test/config/rolls.cpp \
     ${srcdir}/../../test/config/share.cpp \
     ${srcdir}/../../test/config/sighash.cpp \
     ${srcdir}/../../test/fixture/http_server.cpp

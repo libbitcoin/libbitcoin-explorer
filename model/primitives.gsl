@@ -29,6 +29,7 @@ function global.map_type(type)
     my.type_byte = "byte"
     my.type_bytes = "bytes"
     my.type_curve = "curve"
+    my.type_descriptor = "descriptor"
     my.type_ec_private = "ec_private"
     my.type_ec_public = "ec_public"
     my.type_ek_private = "ek_private"
@@ -51,6 +52,7 @@ function global.map_type(type)
     my.type_point = "point"
     my.type_path = "path"
     my.type_sighash = "sighash"
+    my.type_rolls = "rolls"
     my.type_script = "script"
     my.type_share = "share"
     my.type_signature = "signature"
@@ -76,6 +78,7 @@ function global.map_type(type)
     my.type_byte_bx = "explorer::config::byte"
     my.type_bytes_bx = "explorer::config::bytes"
     my.type_curve_bx = "system::config::curve"
+    my.type_descriptor_bx = "explorer::config::descriptor"
     my.type_ec_private_bx = "explorer::config::ec_private"
     my.type_ec_public_bx = "system::wallet::ec_public"
     my.type_ek_private_bx = "system::wallet::ek_private"
@@ -97,6 +100,7 @@ function global.map_type(type)
     my.type_path_std = "std::filesystem::path"
     my.type_payment_address_bx = "system::wallet::payment_address"
     my.type_point_bx = "system::config::point"
+    my.type_rolls_bx = "explorer::config::rolls"
     my.type_script_bx = "system::config::script"
     my.type_share_bx = "explorer::config::share"
     my.type_sighash_bx = "explorer::config::sighash"
@@ -137,6 +141,8 @@ function global.map_type(type)
         return my.type_byte_bx
     elsif my.type = my.type_curve
         return my.type_curve_bx
+    elsif my.type = my.type_descriptor
+        return my.type_descriptor_bx
     elsif my.type = my.type_ec_private
         return my.type_ec_private_bx
     elsif my.type = my.type_ec_public
@@ -179,6 +185,8 @@ function global.map_type(type)
         return my.type_payment_address_bx
     elsif my.type = my.type_point
         return my.type_point_bx
+    elsif my.type = my.type_rolls
+        return my.type_rolls_bx
     elsif my.type = my.type_script
         return my.type_script_bx
     elsif my.type = my.type_share
@@ -278,6 +286,8 @@ function global.sample_value(type)
         return "42.42"
     elsif (my.type = "explorer::config::bytes")
         return "baadf00d"
+    elsif (my.type = "explorer::config::descriptor")
+        return "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)"
     elsif (my.type = "explorer::config::ec_private")
         return "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475"
     elsif (my.type = "explorer::config::electrum")
@@ -288,6 +298,8 @@ function global.sample_value(type)
         return "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi"
     elsif (my.type = "explorer::config::language")
         return "en"
+    elsif (my.type = "explorer::config::rolls")
+        return "012345"
     elsif (my.type = "explorer::config::share")
         return "duckling enlarge academic academic agency result length solution fridge kidney coal piece deal husband erode duke ajar critical decision keyboard"
     elsif (my.type = "explorer::config::sighash")

@@ -471,6 +471,9 @@
     <ClCompile Include="..\..\..\..\src\config\bytes.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\config\descriptor.cpp">
+      <Filter>src\config</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\config\ec_private.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
@@ -481,6 +484,9 @@
       <Filter>src\config</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\src\config\language.cpp">
+      <Filter>src\config</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\config\rolls.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\..\src\config\share.cpp">
@@ -1091,6 +1097,9 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\config.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\descriptor.hpp">
+      <Filter>include\bitcoin\explorer\config</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\ec_private.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
@@ -1104,6 +1113,9 @@
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\language.hpp">
+      <Filter>include\bitcoin\explorer\config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\rolls.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\share.hpp">

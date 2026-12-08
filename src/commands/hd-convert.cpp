@@ -35,7 +35,8 @@ console_result hd_convert::invoke(std::ostream& output, std::ostream& error)
     const auto& name = get_type_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
-    const auto& key = get_hd_key_argument();
+    const hd_key& value = get_hd_key_argument();
+    const auto key = encode_base58(value);
 
     const auto type = to_script_type(name);
     if (type == script_type::invalid)

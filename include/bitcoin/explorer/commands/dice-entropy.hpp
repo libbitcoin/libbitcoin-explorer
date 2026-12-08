@@ -138,7 +138,7 @@ public:
         )
         (
             "rolls",
-            value<std::string>(&argument_.rolls),
+            value<explorer::config::rolls>(&argument_.rolls),
             "The sequence of dice rolls, one character per roll. The number of rolls must be that given by dice-rolls for the sides and entropy size. A sequence that would bias the entropy is rejected and must be rolled again. If not specified the rolls are read from STDIN."
         );
 
@@ -167,7 +167,7 @@ public:
     /**
      * Get the value of the rolls argument.
      */
-    virtual std::string& get_rolls_argument()
+    virtual explorer::config::rolls& get_rolls_argument()
     {
         return argument_.rolls;
     }
@@ -176,7 +176,7 @@ public:
      * Set the value of the rolls argument.
      */
     virtual void set_rolls_argument(
-        const std::string& value)
+        const explorer::config::rolls& value)
     {
         argument_.rolls = value;
     }
@@ -212,7 +212,7 @@ private:
         {
         }
 
-        std::string rolls;
+        explorer::config::rolls rolls;
     } argument_;
 
     /**
