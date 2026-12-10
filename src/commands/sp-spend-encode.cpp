@@ -32,7 +32,7 @@ using namespace bc::system::wallet;
 console_result sp_spend_encode::invoke(std::ostream& output, std::ostream&)
 {
     // Bound parameters.
-    const std::string& prefix = get_silent_prefix_option();
+    const std::string& prefix = get_spend_prefix_option();
     const ec_secret& scan = get_scan_secret_argument();
     const ec_secret& spend = get_spend_secret_argument();
 

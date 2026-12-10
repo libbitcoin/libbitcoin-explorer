@@ -27,7 +27,7 @@ namespace libbitcoin {
 namespace explorer {
 namespace config {
 
-// BIP392 spscan or spspend key reader, of any address prefix.
+// BIP392 scan or spend key reader, of any prefix.
 
 class BCX_API silent_key
 {

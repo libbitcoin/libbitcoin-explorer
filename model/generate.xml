@@ -32,6 +32,8 @@
     <setting name="witness_version" type="byte" description="The witness version, defaults to 0." />
     <setting name="witness_address_prefix" type="witness_prefix" default="bc" description="The witness address prefix, defaults to 'bc'." />
     <setting name="silent_payment_prefix" type="witness_prefix" default="sp" description="The silent payment address prefix, defaults to 'sp'." />
+    <setting name="silent_payment_scan_prefix" type="witness_prefix" default="spscan" description="The silent payment scan key prefix, defaults to 'spscan'." />
+    <setting name="silent_payment_spend_prefix" type="witness_prefix" default="spspend" description="The silent payment spend key prefix, defaults to 'spspend'." />
     <setting name="wif_version" type="byte" default="128" description="The wallet import format (WIF) key version, defaults to 128." />
     <setting name="hd_public_version" type="uint32_t" default="76067358" description="The hierarchical deterministic (HD) public key version, defaults to 76067358." />
     <setting name="hd_secret_version" type="uint32_t" default="76066276" description="The hierarchical deterministic (HD) private key version, defaults to 76066276." />
@@ -215,6 +217,8 @@
     <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
     <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
     <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_prefix" description="The silent payment address prefix of the network, defaults to 'sp'." />
+    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="wallet.silent_payment_scan_prefix" description="The silent payment scan key prefix of the network, defaults to 'spscan'." />
+    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="wallet.silent_payment_spend_prefix" description="The silent payment spend key prefix of the network, defaults to 'spspend'." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
   </command>
@@ -229,6 +233,8 @@
     <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
     <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
     <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_prefix" description="The silent payment address prefix of the network, defaults to 'sp'." />
+    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="wallet.silent_payment_scan_prefix" description="The silent payment scan key prefix of the network, defaults to 'spscan'." />
+    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="wallet.silent_payment_spend_prefix" description="The silent payment spend key prefix of the network, defaults to 'spspend'." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
     <define name="BX_DSC_DERIVE_FAILED" value="The descriptor cannot be derived at the index." />
@@ -1051,8 +1057,9 @@
     <define name="BX_SP_INPUT_HASH_OUT_OF_RANGE" value="Hash exceeds valid range." />
   </command>
 
-  <command symbol="sp-key-decode" output="json" category="SILENT_PAYMENT" description="Decode a BIP392 spscan or spspend silent payment key, as JSON with its address prefix, scan secret, spend key, spend secret (spspend only) and silent payment address.">
-    <argument name="KEY" stdin="true" type="silent_key" description="The spscan or spspend key. If not specified the key is read from STDIN." />
+  <command symbol="sp-key-decode" output="json" category="SILENT_PAYMENT" description="Decode a BIP392 silent payment scan or spend key, as JSON with its key prefix, scan secret, spend key, spend secret (spend key only) and silent payment address.">
+    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_prefix" description="The silent payment address prefix of the network, defaults to 'sp'." />
+    <argument name="KEY" stdin="true" type="silent_key" description="The scan or spend key. If not specified the key is read from STDIN." />
   </command>
 
   <command symbol="sp-label" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 spend key tweak of a silent payment label. Adding the tweak to the spend key yields the labeled spend key.">
@@ -1062,7 +1069,7 @@
   </command>
 
   <command symbol="sp-scan-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode a silent payment scan secret and spend public key as a BIP392 spscan key, which detects but cannot spend payments.">
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_prefix" description="The silent payment address prefix of the network, defaults to 'sp'." />
+    <option name="scan_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_scan_prefix" description="The silent payment scan key prefix of the network, defaults to 'spscan'." />
     <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
     <argument name="SPEND_KEY" stdin="true" type="ec_public" description="The compressed spend public key. If not specified the key is read from STDIN." />
     <define name="BX_SP_SCAN_ENCODE_UNCOMPRESSED" value="The spend key is not compressed." />
@@ -1076,7 +1083,7 @@
   </command>
 
   <command symbol="sp-spend-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode silent payment scan and spend secrets as a BIP392 spspend key, which detects and spends payments.">
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_prefix" description="The silent payment address prefix of the network, defaults to 'sp'." />
+    <option name="spend_prefix" shortcut="l" type="witness_prefix" configuration="wallet.silent_payment_spend_prefix" description="The silent payment spend key prefix of the network, defaults to 'spspend'." />
     <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
     <argument name="SPEND_SECRET" stdin="true" type="ec_private" description="The Base16 spend secret. If not specified the secret is read from STDIN." />
   </command>

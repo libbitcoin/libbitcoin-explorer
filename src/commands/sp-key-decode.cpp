@@ -32,6 +32,7 @@ using namespace bc::system::wallet;
 console_result sp_key_decode::invoke(std::ostream& output, std::ostream&)
 {
     // Bound parameters.
+    const std::string& prefix = get_silent_prefix_option();
     const explorer::config::silent_key::type& key = get_key_argument();
 
     ec_compressed scan{};
@@ -47,8 +48,7 @@ console_result sp_key_decode::invoke(std::ostream& output, std::ostream&)
     if (key.secret.has_value())
         silent["secret"] = encode_base16(key.secret.value());
 
-    silent["address"] = silent_payment::to_address(scan, key.spend,
-        key.prefix);
+    silent["address"] = silent_payment::to_address(scan, key.spend, prefix);
 
     write_stream(output, json::object{ { "silent", silent } });
     return console_result::okay;

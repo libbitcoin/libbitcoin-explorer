@@ -127,9 +127,9 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "silent_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.silent_prefix)->default_value({ "sp" }),
-            "The silent payment address prefix of the network, defaults to 'sp'."
+            "scan_prefix,l",
+            value<explorer::config::witness_prefix>(&option_.scan_prefix)->default_value({ "spscan" }),
+            "The silent payment scan key prefix of the network, defaults to 'spscan'."
         )
         (
             "SCAN_SECRET",
@@ -151,11 +151,11 @@ public:
      */
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
-        const auto& option_silent_prefix = variables["silent_prefix"];
-        const auto& option_silent_prefix_config = variables["wallet.silent_payment_prefix"];
-        if (option_silent_prefix.defaulted() && !option_silent_prefix_config.defaulted())
+        const auto& option_scan_prefix = variables["scan_prefix"];
+        const auto& option_scan_prefix_config = variables["wallet.silent_payment_scan_prefix"];
+        if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
         {
-            option_.silent_prefix = option_silent_prefix_config.as<explorer::config::witness_prefix>();
+            option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();
         }
     }
 
@@ -205,20 +205,20 @@ public:
     }
 
     /**
-     * Get the value of the silent_prefix option.
+     * Get the value of the scan_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_silent_prefix_option()
+    virtual explorer::config::witness_prefix& get_scan_prefix_option()
     {
-        return option_.silent_prefix;
+        return option_.scan_prefix;
     }
 
     /**
-     * Set the value of the silent_prefix option.
+     * Set the value of the scan_prefix option.
      */
-    virtual void set_silent_prefix_option(
+    virtual void set_scan_prefix_option(
         const explorer::config::witness_prefix& value)
     {
-        option_.silent_prefix = value;
+        option_.scan_prefix = value;
     }
 
 private:
@@ -248,11 +248,11 @@ private:
     struct option
     {
         option()
-          : silent_prefix()
+          : scan_prefix()
         {
         }
 
-        explorer::config::witness_prefix silent_prefix;
+        explorer::config::witness_prefix scan_prefix;
     } option_;
 };
 

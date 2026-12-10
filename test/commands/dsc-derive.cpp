@@ -371,6 +371,8 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__sp_scan_key__failure_error)
     command.set_prefix_option({ "bc" });
     command.set_wif_version_option(128);
     command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
     command.set_descriptor_argument({ "sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm)" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_DSC_DERIVE_SILENT "\n");

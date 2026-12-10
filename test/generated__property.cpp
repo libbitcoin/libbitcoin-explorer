@@ -354,6 +354,14 @@ BC_AUTO_TEST_CASE(generated__property__dsc_decode__round_trips)
     const explorer::config::witness_prefix silent_prefix_option{ "bc" };
     command.set_silent_prefix_option(silent_prefix_option);
     BC_REQUIRE_EQUAL(serial(command.get_silent_prefix_option()), serial(silent_prefix_option));
+
+    const explorer::config::witness_prefix scan_prefix_option{ "bc" };
+    command.set_scan_prefix_option(scan_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_scan_prefix_option()), serial(scan_prefix_option));
+
+    const explorer::config::witness_prefix spend_prefix_option{ "bc" };
+    command.set_spend_prefix_option(spend_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_spend_prefix_option()), serial(spend_prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
@@ -399,6 +407,14 @@ BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
     const explorer::config::witness_prefix silent_prefix_option{ "bc" };
     command.set_silent_prefix_option(silent_prefix_option);
     BC_REQUIRE_EQUAL(serial(command.get_silent_prefix_option()), serial(silent_prefix_option));
+
+    const explorer::config::witness_prefix scan_prefix_option{ "bc" };
+    command.set_scan_prefix_option(scan_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_scan_prefix_option()), serial(scan_prefix_option));
+
+    const explorer::config::witness_prefix spend_prefix_option{ "bc" };
+    command.set_spend_prefix_option(spend_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_spend_prefix_option()), serial(spend_prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__ec_add__round_trips)
@@ -2277,6 +2293,10 @@ BC_AUTO_TEST_CASE(generated__property__sp_key_decode__round_trips)
     const explorer::config::silent_key key_argument{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" };
     command.set_key_argument(key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_key_argument()), serial(key_argument));
+
+    const explorer::config::witness_prefix silent_prefix_option{ "bc" };
+    command.set_silent_prefix_option(silent_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_silent_prefix_option()), serial(silent_prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__sp_label__round_trips)
@@ -2304,9 +2324,9 @@ BC_AUTO_TEST_CASE(generated__property__sp_scan_encode__round_trips)
     command.set_spend_key_argument(spend_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_spend_key_argument()), serial(spend_key_argument));
 
-    const explorer::config::witness_prefix silent_prefix_option{ "bc" };
-    command.set_silent_prefix_option(silent_prefix_option);
-    BC_REQUIRE_EQUAL(serial(command.get_silent_prefix_option()), serial(silent_prefix_option));
+    const explorer::config::witness_prefix scan_prefix_option{ "bc" };
+    command.set_scan_prefix_option(scan_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_scan_prefix_option()), serial(scan_prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__sp_shared__round_trips)
@@ -2338,9 +2358,9 @@ BC_AUTO_TEST_CASE(generated__property__sp_spend_encode__round_trips)
     command.set_spend_secret_argument(spend_secret_argument);
     BC_REQUIRE_EQUAL(serial(command.get_spend_secret_argument()), serial(spend_secret_argument));
 
-    const explorer::config::witness_prefix silent_prefix_option{ "bc" };
-    command.set_silent_prefix_option(silent_prefix_option);
-    BC_REQUIRE_EQUAL(serial(command.get_silent_prefix_option()), serial(silent_prefix_option));
+    const explorer::config::witness_prefix spend_prefix_option{ "bc" };
+    command.set_spend_prefix_option(spend_prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_spend_prefix_option()), serial(spend_prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__stealth_public__round_trips)

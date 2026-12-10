@@ -33,7 +33,7 @@ console_result sp_scan_encode::invoke(std::ostream& output,
     std::ostream& error)
 {
     // Bound parameters.
-    const std::string& prefix = get_silent_prefix_option();
+    const std::string& prefix = get_scan_prefix_option();
     const ec_secret& scan = get_scan_secret_argument();
     const auto& spend = get_spend_key_argument();
 

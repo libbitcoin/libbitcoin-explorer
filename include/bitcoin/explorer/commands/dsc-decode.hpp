@@ -161,6 +161,16 @@ public:
             "The silent payment address prefix of the network, defaults to 'sp'."
         )
         (
+            "scan_prefix,a",
+            value<explorer::config::witness_prefix>(&option_.scan_prefix)->default_value({ "spscan" }),
+            "The silent payment scan key prefix of the network, defaults to 'spscan'."
+        )
+        (
+            "spend_prefix,d",
+            value<explorer::config::witness_prefix>(&option_.spend_prefix)->default_value({ "spspend" }),
+            "The silent payment spend key prefix of the network, defaults to 'spspend'."
+        )
+        (
             "DESCRIPTOR",
             value<explorer::config::descriptor>(&argument_.descriptor),
             "The descriptor. If not specified the descriptor is read from STDIN."
@@ -222,6 +232,20 @@ public:
         if (option_silent_prefix.defaulted() && !option_silent_prefix_config.defaulted())
         {
             option_.silent_prefix = option_silent_prefix_config.as<explorer::config::witness_prefix>();
+        }
+
+        const auto& option_scan_prefix = variables["scan_prefix"];
+        const auto& option_scan_prefix_config = variables["wallet.silent_payment_scan_prefix"];
+        if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
+        {
+            option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();
+        }
+
+        const auto& option_spend_prefix = variables["spend_prefix"];
+        const auto& option_spend_prefix_config = variables["wallet.silent_payment_spend_prefix"];
+        if (option_spend_prefix.defaulted() && !option_spend_prefix_config.defaulted())
+        {
+            option_.spend_prefix = option_spend_prefix_config.as<explorer::config::witness_prefix>();
         }
     }
 
@@ -372,6 +396,40 @@ public:
         option_.silent_prefix = value;
     }
 
+    /**
+     * Get the value of the scan_prefix option.
+     */
+    virtual explorer::config::witness_prefix& get_scan_prefix_option()
+    {
+        return option_.scan_prefix;
+    }
+
+    /**
+     * Set the value of the scan_prefix option.
+     */
+    virtual void set_scan_prefix_option(
+        const explorer::config::witness_prefix& value)
+    {
+        option_.scan_prefix = value;
+    }
+
+    /**
+     * Get the value of the spend_prefix option.
+     */
+    virtual explorer::config::witness_prefix& get_spend_prefix_option()
+    {
+        return option_.spend_prefix;
+    }
+
+    /**
+     * Set the value of the spend_prefix option.
+     */
+    virtual void set_spend_prefix_option(
+        const explorer::config::witness_prefix& value)
+    {
+        option_.spend_prefix = value;
+    }
+
 private:
 
     /**
@@ -403,7 +461,9 @@ private:
             script_version(),
             prefix(),
             wif_version(),
-            silent_prefix()
+            silent_prefix(),
+            scan_prefix(),
+            spend_prefix()
         {
         }
 
@@ -414,6 +474,8 @@ private:
         explorer::config::witness_prefix prefix;
         explorer::config::byte wif_version;
         explorer::config::witness_prefix silent_prefix;
+        explorer::config::witness_prefix scan_prefix;
+        explorer::config::witness_prefix spend_prefix;
     } option_;
 };
 

@@ -28,9 +28,6 @@ namespace config {
 
 using namespace bc::system;
 
-constexpr std::string_view scan_suffix{ "scan" };
-constexpr std::string_view spend_suffix{ "spend" };
-
 silent_key::silent_key()
   : value_{}
 {
@@ -53,29 +50,25 @@ std::istream& operator>>(std::istream& input, silent_key& argument)
 
     using silent = wallet::silent_payment;
     const auto separator = text.rfind('1');
-    const auto hrp = ascii_to_lower(text.substr(zero, separator));
+    if (separator == std::string::npos)
+        throw istream_exception(text);
 
     silent_key::type value{};
-    auto valid = false;
-    if (hrp.ends_with(spend_suffix))
+    value.prefix = ascii_to_lower(text.substr(zero, separator));
+
+    ec_secret secret{};
+    if (silent::from_spend_key(value.scan, secret, text, value.prefix))
     {
-        ec_secret secret{};
-        value.prefix = hrp.substr(zero, hrp.size() - spend_suffix.size());
-        valid = !value.prefix.empty() && silent::from_spend_key(value.scan,
-            secret, text, value.prefix) &&
-            secret_to_public(value.spend, secret);
+        if (!secret_to_public(value.spend, secret))
+            throw istream_exception(text);
 
         value.secret = secret;
     }
-    else if (hrp.ends_with(scan_suffix))
+    else if (!silent::from_scan_key(value.scan, value.spend, text,
+        value.prefix))
     {
-        value.prefix = hrp.substr(zero, hrp.size() - scan_suffix.size());
-        valid = !value.prefix.empty() && silent::from_scan_key(value.scan,
-            value.spend, text, value.prefix);
-    }
-
-    if (separator == std::string::npos || !valid)
         throw istream_exception(text);
+    }
 
     argument.value_ = std::move(value);
     return input;

@@ -234,10 +234,10 @@ _bx()
             options="--account -a --coin -o --passphrase -p --secret_version -s --public_version -v"
             ;;
         dsc-decode)
-            options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l"
+            options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l --scan_prefix -a --spend_prefix -d"
             ;;
         dsc-derive)
-            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l"
+            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l --scan_prefix -a --spend_prefix -d"
             ;;
         ec-to-address)
             options="--version -v"
@@ -395,17 +395,20 @@ _bx()
         sp-input-hash)
             options="--point -p"
             ;;
+        sp-key-decode)
+            options="--silent_prefix -l"
+            ;;
         sp-label)
             options="--label -m"
             ;;
         sp-scan-encode)
-            options="--silent_prefix -l"
+            options="--scan_prefix -l"
             ;;
         sp-shared)
             options="--index -n"
             ;;
         sp-spend-encode)
-            options="--silent_prefix -l"
+            options="--spend_prefix -l"
             ;;
         subscribe-block)
             options="--duration -d"

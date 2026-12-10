@@ -26,7 +26,7 @@ BC_AUTO_TEST_SUITE(sp_scan_encode__invoke)
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__mainnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -36,7 +36,7 @@ BC_AUTO_TEST_CASE(sp_scan_encode__invoke__mainnet__okay_output)
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__testnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_silent_prefix_option({ "tsp" });
+    command.set_scan_prefix_option({ "tspscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
@@ -46,7 +46,7 @@ BC_AUTO_TEST_CASE(sp_scan_encode__invoke__testnet__okay_output)
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__uncompressed_spend_key__failure_error)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "045cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36de94eae05bf9b0487bcb518adebce6fb6d1c8798358f7ae6ccfdf91fe305d7e0" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));

@@ -61,12 +61,15 @@ console_result dsc_derive::invoke(std::ostream& output,
     const std::string& prefix = get_prefix_option();
     const auto wif_version = get_wif_version_option();
     const std::string& silent_prefix = get_silent_prefix_option();
+    const std::string& scan_prefix = get_scan_prefix_option();
+    const std::string& spend_prefix = get_spend_prefix_option();
     const std::string& text = get_descriptor_argument();
 
     const context network
     {
         { secret_version, public_version }, prefix, key_version,
-        script_version, wif_version, silent_prefix, btc_mainnet.coin
+        script_version, wif_version, silent_prefix, scan_prefix, spend_prefix,
+        btc_mainnet.coin
     };
 
     const descriptor instance(text, network);

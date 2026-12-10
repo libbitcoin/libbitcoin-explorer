@@ -196,6 +196,16 @@ public:
             "The silent payment address prefix, defaults to 'sp'."
         )
         (
+            "wallet.silent_payment_scan_prefix",
+            po::setting(&setting_.wallet.silent_payment_scan_prefix)->default_value({ "spscan" }),
+            "The silent payment scan key prefix, defaults to 'spscan'."
+        )
+        (
+            "wallet.silent_payment_spend_prefix",
+            po::setting(&setting_.wallet.silent_payment_spend_prefix)->default_value({ "spspend" }),
+            "The silent payment spend key prefix, defaults to 'spspend'."
+        )
+        (
             "wallet.wif_version",
             po::setting(&setting_.wallet.wif_version)->default_value(128),
             "The wallet import format (WIF) key version, defaults to 128."
@@ -393,6 +403,38 @@ public:
     virtual void set_wallet_silent_payment_prefix_setting(explorer::config::witness_prefix value)
     {
         setting_.wallet.silent_payment_prefix = value;
+    }
+
+    /**
+     * Get the value of the wallet.silent_payment_scan_prefix setting.
+     */
+    virtual explorer::config::witness_prefix get_wallet_silent_payment_scan_prefix_setting() const
+    {
+        return setting_.wallet.silent_payment_scan_prefix;
+    }
+
+    /**
+     * Set the value of the wallet.silent_payment_scan_prefix setting.
+     */
+    virtual void set_wallet_silent_payment_scan_prefix_setting(explorer::config::witness_prefix value)
+    {
+        setting_.wallet.silent_payment_scan_prefix = value;
+    }
+
+    /**
+     * Get the value of the wallet.silent_payment_spend_prefix setting.
+     */
+    virtual explorer::config::witness_prefix get_wallet_silent_payment_spend_prefix_setting() const
+    {
+        return setting_.wallet.silent_payment_spend_prefix;
+    }
+
+    /**
+     * Set the value of the wallet.silent_payment_spend_prefix setting.
+     */
+    virtual void set_wallet_silent_payment_spend_prefix_setting(explorer::config::witness_prefix value)
+    {
+        setting_.wallet.silent_payment_spend_prefix = value;
     }
 
     /**
@@ -704,6 +746,8 @@ private:
               : witness_version(),
                 witness_address_prefix(),
                 silent_payment_prefix(),
+                silent_payment_scan_prefix(),
+                silent_payment_spend_prefix(),
                 wif_version(),
                 hd_public_version(),
                 hd_secret_version(),
@@ -718,6 +762,8 @@ private:
             explorer::config::byte witness_version;
             explorer::config::witness_prefix witness_address_prefix;
             explorer::config::witness_prefix silent_payment_prefix;
+            explorer::config::witness_prefix silent_payment_scan_prefix;
+            explorer::config::witness_prefix silent_payment_spend_prefix;
             explorer::config::byte wif_version;
             uint32_t hd_public_version;
             uint32_t hd_secret_version;
