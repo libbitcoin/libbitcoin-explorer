@@ -2269,9 +2269,9 @@ BC_AUTO_TEST_CASE(generated__property__stealth_public__round_trips)
 {
     stealth_public command;
 
-    const system::wallet::ec_public spend_pubkey_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
-    command.set_spend_pubkey_argument(spend_pubkey_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_spend_pubkey_argument()), serial(spend_pubkey_argument));
+    const system::wallet::ec_public spend_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_spend_key_argument(spend_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_spend_key_argument()), serial(spend_key_argument));
 
     const explorer::config::ec_private shared_secret_argument{ "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
     command.set_shared_secret_argument(shared_secret_argument);
@@ -2299,9 +2299,9 @@ BC_AUTO_TEST_CASE(generated__property__stealth_shared__round_trips)
     command.set_secret_argument(secret_argument);
     BC_REQUIRE_EQUAL(serial(command.get_secret_argument()), serial(secret_argument));
 
-    const system::wallet::ec_public pubkey_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
-    command.set_pubkey_argument(pubkey_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_pubkey_argument()), serial(pubkey_argument));
+    const system::wallet::ec_public public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
+    command.set_public_key_argument(public_key_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_public_key_argument()), serial(public_key_argument));
 }
 
 BC_AUTO_TEST_CASE(generated__property__subscribe_block__round_trips)

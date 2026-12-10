@@ -81,7 +81,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Derive the secret shared between an ephemeral key pair and a scan key pair. Provide scan SECRET and ephemeral PUBKEY, or ephemeral SECRET and scan PUBKEY.";
+        return "Derive the secret shared between an ephemeral key pair and a scan key pair. Provide scan SECRET and ephemeral PUBLIC_KEY, or ephemeral SECRET and scan PUBLIC_KEY.";
     }
 
     /**
@@ -93,7 +93,7 @@ public:
     {
         return get_argument_metadata()
             .add("SECRET", 1)
-            .add("PUBKEY", 1);
+            .add("PUBLIC_KEY", 1);
     }
 
     /**
@@ -104,7 +104,7 @@ public:
     virtual void load_fallbacks(std::istream& input,
         po::variables_map& variables)
     {
-        load_input(get_pubkey_argument(), "PUBKEY", variables, input);
+        load_input(get_public_key_argument(), "PUBLIC_KEY", variables, input);
     }
 
     /**
@@ -132,8 +132,8 @@ public:
             "A Base16 EC private key. Either the scan or ephemeral secret."
         )
         (
-            "PUBKEY",
-            value<system::wallet::ec_public>(&argument_.pubkey),
+            "PUBLIC_KEY",
+            value<system::wallet::ec_public>(&argument_.public_key),
             "A Base16 EC public key. Either the scan or ephemeral public key. If not specified the key is read from STDIN."
         );
 
@@ -177,20 +177,20 @@ public:
     }
 
     /**
-     * Get the value of the PUBKEY argument.
+     * Get the value of the PUBLIC_KEY argument.
      */
-    virtual system::wallet::ec_public& get_pubkey_argument()
+    virtual system::wallet::ec_public& get_public_key_argument()
     {
-        return argument_.pubkey;
+        return argument_.public_key;
     }
 
     /**
-     * Set the value of the PUBKEY argument.
+     * Set the value of the PUBLIC_KEY argument.
      */
-    virtual void set_pubkey_argument(
+    virtual void set_public_key_argument(
         const system::wallet::ec_public& value)
     {
-        argument_.pubkey = value;
+        argument_.public_key = value;
     }
 
 private:
@@ -204,12 +204,12 @@ private:
     {
         argument()
           : secret(),
-            pubkey()
+            public_key()
         {
         }
 
         explorer::config::ec_private secret;
-        system::wallet::ec_public pubkey;
+        system::wallet::ec_public public_key;
     } argument_;
 
     /**

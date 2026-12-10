@@ -142,7 +142,7 @@ public:
         (
             "SHARED_SECRET",
             value<explorer::config::ec_private>(&argument_.shared_secret),
-            "The Base16 EC shared secret corresponding to the SPEND_PUBKEY. If not specified the key is read from STDIN."
+            "The Base16 EC shared secret corresponding to the SPEND_SECRET. If not specified the key is read from STDIN."
         );
 
         return options;
