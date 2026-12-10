@@ -30,6 +30,7 @@ namespace explorer {
 #define BX_PROGRAM_NAME "bx"
 #define BX_HELP_VARIABLE "help"
 #define BX_CONFIG_VARIABLE "config"
+#define BX_NETWORK_VARIABLE "network"
 /**
  * Base class for definition of each Bitcoin Explorer command.
  */

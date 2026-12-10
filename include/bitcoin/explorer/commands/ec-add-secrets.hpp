@@ -134,6 +134,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "SECRET",
             value<std::vector<explorer::config::ec_private>>(&argument_.secrets),
             "The set of Base16 secrets to add. If not specified the secrets are read from STDIN."

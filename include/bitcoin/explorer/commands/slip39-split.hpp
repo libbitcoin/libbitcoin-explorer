@@ -136,6 +136,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "exponent,e",
             value<uint8_t>(&option_.exponent)->default_value(1),
             "The exponent of the passphrase iteration count, 0 to 15, defaults to 1."

@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "POINT",
             value<std::vector<system::wallet::ec_public>>(&argument_.points),
             "The set of Base16 EC points to add. If not specified the points are read from STDIN."

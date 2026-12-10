@@ -127,7 +127,12 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "index,n",
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
+            "index,i",
             value<uint32_t>(&option_.index),
             "The index of the output among those paying the receiver, defaults to zero."
         )

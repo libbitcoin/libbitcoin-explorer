@@ -130,7 +130,12 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "name,n",
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
+            "name,m",
             value<std::string>(&option_.name),
             "The subject common name of the certificate."
         )

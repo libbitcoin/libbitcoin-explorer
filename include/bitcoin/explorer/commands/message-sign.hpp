@@ -130,6 +130,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "WIF",
             value<system::wallet::ec_private>(&argument_.wif)->required(),
             "The WIF private key to use for signing."

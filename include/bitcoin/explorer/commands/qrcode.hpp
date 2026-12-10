@@ -139,6 +139,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "margin,m",
             value<uint16_t>(&option_.margin)->default_value(2),
             "The pixel width of the QRCODE margin, defaults to 2."

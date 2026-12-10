@@ -237,7 +237,7 @@ _bx()
             options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l --scan_prefix -a --spend_prefix -d"
             ;;
         dsc-derive)
-            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l --scan_prefix -a --spend_prefix -d"
+            options="--index -i --count -t --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l --scan_prefix -a --spend_prefix -d"
             ;;
         ec-to-address)
             options="--version -v"
@@ -405,7 +405,7 @@ _bx()
             options="--scan_prefix -l"
             ;;
         sp-shared)
-            options="--index -n"
+            options="--index -i"
             ;;
         sp-spend-encode)
             options="--spend_prefix -l"
@@ -429,7 +429,7 @@ _bx()
             options="--path -p --version -v"
             ;;
         tls-cert)
-            options="--name -n --host -o --ip -i --not_before -b --days -d"
+            options="--name -m --host -o --ip -i --not_before -b --days -d"
             ;;
         tls-new)
             options="--curve -u"

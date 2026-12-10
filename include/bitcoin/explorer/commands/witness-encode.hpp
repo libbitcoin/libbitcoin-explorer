@@ -120,6 +120,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "prefix,p",
             value<bool>(&option_.prefix)->zero_tokens(),
             "Encode the witness with an element count prefix."

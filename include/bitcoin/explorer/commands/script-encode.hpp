@@ -128,6 +128,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "SCRIPT",
             value<system::config::script>(&argument_.script),
             "The plain text script tokens that make up the script. Multiple tokens must be quoted. If not specified the tokens are read from STDIN."

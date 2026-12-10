@@ -134,6 +134,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "PRIVATE_KEY",
             value<system::config::base85>(&argument_.private_key),
             "The private key from which to derive the public key."

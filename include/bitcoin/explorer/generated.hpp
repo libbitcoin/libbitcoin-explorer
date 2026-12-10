@@ -241,6 +241,8 @@ namespace explorer {
     "'{}' is not a bx command. Enter 'bx help' for a list of commands."
 #define BX_INVALID_PARAMETER \
     "Error: {}"
+#define BX_NETWORK_DESCRIPTION \
+    "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
 #define BX_PRINTER_ARGUMENT_TABLE_HEADER \
     "Arguments (positional):"
 #define BX_PRINTER_DESCRIPTION_FORMAT \

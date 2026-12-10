@@ -136,6 +136,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "ENTROPY",
             value<system::config::base16>(&argument_.entropy),
             "The Base16 entropy for the new key. Must be at least 128 bits in length. If not specified the entropy is read from STDIN."

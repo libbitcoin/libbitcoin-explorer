@@ -131,6 +131,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "path,p",
             value<std::vector<system::config::base16>>(&option_.paths),
             "A 32 byte hash of the leaf path, from leaf to root, multiple allowed."

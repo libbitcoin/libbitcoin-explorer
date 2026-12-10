@@ -33,6 +33,7 @@ namespace explorer {
 #define BX_PROGRAM_NAME "bx"
 #define BX_HELP_VARIABLE "help"
 #define BX_CONFIG_VARIABLE "config"
+#define BX_NETWORK_VARIABLE "network"
 /**
  * Base class for definition of each Bitcoin Explorer command.
  */
@@ -181,49 +182,54 @@ public:
         using namespace po;
         definitions.add_options()
         (
+            "bitcoin.network",
+            po::setting(&setting_.bitcoin.network),
+            "The network of the defaults (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to {}."
+        )
+        (
             "prefix.p2kh",
-            po::setting(&setting_.prefix.p2kh)->default_value(0),
-            "The pay-to-public-key-hash address prefix, defaults to 0 (use 111 for testnet)."
+            po::setting(&setting_.prefix.p2kh),
+            "The pay-to-public-key-hash address prefix, defaults to {}."
         )
         (
             "prefix.p2sh",
-            po::setting(&setting_.prefix.p2sh)->default_value(5),
-            "The pay-to-script-hash address prefix, defaults to 5 (use 196 for testnet)."
+            po::setting(&setting_.prefix.p2sh),
+            "The pay-to-script-hash address prefix, defaults to {}."
         )
         (
             "prefix.wif",
-            po::setting(&setting_.prefix.wif)->default_value(128),
-            "The wallet import format prefix, defaults to 128 (use 239 for testnet)."
+            po::setting(&setting_.prefix.wif),
+            "The wallet import format prefix, defaults to {}."
         )
         (
             "prefix.witness",
-            po::setting(&setting_.prefix.witness)->default_value({ "bc" }),
-            "The witness address prefix, defaults to 'bc' (use 'tb' for testnet)."
+            po::setting(&setting_.prefix.witness),
+            "The witness address prefix, defaults to {}."
         )
         (
             "prefix.silent",
-            po::setting(&setting_.prefix.silent)->default_value({ "sp" }),
-            "The silent payment address prefix, defaults to 'sp' (use 'tsp' for testnet)."
+            po::setting(&setting_.prefix.silent),
+            "The silent payment address prefix, defaults to {}."
         )
         (
             "prefix.silent_scan",
-            po::setting(&setting_.prefix.silent_scan)->default_value({ "spscan" }),
-            "The silent payment scan key prefix, defaults to 'spscan' (use 'tspscan' for testnet)."
+            po::setting(&setting_.prefix.silent_scan),
+            "The silent payment scan key prefix, defaults to {}."
         )
         (
             "prefix.silent_spend",
-            po::setting(&setting_.prefix.silent_spend)->default_value({ "spspend" }),
-            "The silent payment spend key prefix, defaults to 'spspend' (use 'tspspend' for testnet)."
+            po::setting(&setting_.prefix.silent_spend),
+            "The silent payment spend key prefix, defaults to {}."
         )
         (
             "prefix.hd_private",
-            po::setting(&setting_.prefix.hd_private)->default_value(76066276),
-            "The extended private key prefix, defaults to 76066276 (use 70615956 for testnet)."
+            po::setting(&setting_.prefix.hd_private),
+            "The extended private key prefix, defaults to {}."
         )
         (
             "prefix.hd_public",
-            po::setting(&setting_.prefix.hd_public)->default_value(76067358),
-            "The extended public key prefix, defaults to 76067358 (use 70617039 for testnet)."
+            po::setting(&setting_.prefix.hd_public),
+            "The extended public key prefix, defaults to {}."
         )
         (
             "wallet.witness_version",
@@ -232,8 +238,8 @@ public:
         )
         (
             "wallet.coin_type",
-            po::setting(&setting_.wallet.coin_type)->default_value(0),
-            "The BIP44 coin type, defaults to 0."
+            po::setting(&setting_.wallet.coin_type),
+            "The BIP44 coin type, defaults to {}."
         )
         (
             "wallet.transaction_version",
@@ -355,6 +361,22 @@ public:
     virtual void set_variables(const po::variables_map& variables)
     {
         variables_ = variables;
+    }
+
+    /**
+     * Get the value of the bitcoin.network setting.
+     */
+    virtual system::config::selection get_bitcoin_network_setting() const
+    {
+        return setting_.bitcoin.network;
+    }
+
+    /**
+     * Set the value of the bitcoin.network setting.
+     */
+    virtual void set_bitcoin_network_setting(system::config::selection value)
+    {
+        setting_.bitcoin.network = value;
     }
 
     /**
@@ -740,6 +762,16 @@ private:
      */
     struct setting
     {
+        struct bitcoin
+        {
+            bitcoin()
+              : network()
+            {
+            }
+
+            system::config::selection network;
+        } bitcoin;
+
         struct prefix
         {
             prefix()
@@ -807,7 +839,8 @@ private:
         } server;
 
         setting()
-          : prefix(),
+          : bitcoin(),
+            prefix(),
             wallet(),
             server()
         {

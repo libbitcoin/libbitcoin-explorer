@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "PRIVATE_KEY",
             value<system::config::base58check>(&argument_.private_key),
             "The Base58Check Noise private key. If not specified the key is read from STDIN."

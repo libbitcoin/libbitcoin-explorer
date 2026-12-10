@@ -21,18 +21,33 @@
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/parser.hpp>
 
 namespace libbitcoin {
 namespace explorer {
 namespace commands {
 
+using namespace bc::system;
+
 console_result commands::settings::invoke(std::ostream& output,
     std::ostream&)
 {
+    chain::selection network = get_bitcoin_network_setting();
+    if (network == chain::selection::none)
+        network = chain::selection::mainnet;
+
+    commands::settings defaults{};
+    defaults.set_bitcoin_network_setting(network);
+    explorer::parser::set_network_defaults(defaults, network,
+        [](const std::string&) { return false; });
+
+    options_metadata initial("defaults");
+    defaults.load_settings(initial);
+
     options_metadata definitions("settings");
     load_settings(definitions);
 
-    system::options::printer print(definitions, get_variables(),
+    system::options::printer print(definitions, initial, get_variables(),
         BX_PROGRAM_NAME, BX_SETTINGS_MESSAGE);
     print.initialize();
     print.settings(output);

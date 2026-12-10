@@ -120,14 +120,19 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "uncompressed,u",
             value<bool>(&option_.uncompressed)->zero_tokens(),
             "Associate the result with the uncompressed public key format."
         )
         (
             "version,v",
-            value<explorer::config::byte>(&option_.version)->default_value(128),
-            "The desired WIF version, defaults to 128."
+            value<explorer::config::byte>(&option_.version),
+            "The desired WIF version, defaults to that of the network."
         )
         (
             "EC_PRIVATE_KEY",
@@ -145,10 +150,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_version = variables["version"];
-        const auto& option_version_config = variables["prefix.wif"];
-        if (option_version.defaulted() && !option_version_config.defaulted())
+        if (option_version.empty() || option_version.defaulted())
         {
-            option_.version = option_version_config.as<explorer::config::byte>();
+            option_.version = get_prefix_wif_setting();
         }
     }
 

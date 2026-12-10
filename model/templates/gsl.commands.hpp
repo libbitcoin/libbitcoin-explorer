@@ -206,6 +206,11 @@ public:
             BX_CONFIG_VARIABLE ",c",
             value<system::config::path>(),
             "$(config_description)"
+        )
+        (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "$(network_description)"
         )$((!has_arguments & !has_options) ?? ";")
 .for option
 .   define default_value = get_option_default(option, generate)?
@@ -262,10 +267,9 @@ public:
 .   option_variable = "$(pluralized_name:lower,c)"
 .   option_name = "option_$(option_variable)"
         const auto& $(option_name) = variables["$(name)"];
-        const auto& $(option_name)_config = variables["$(configuration)"];
-        if ($(option_name).defaulted() && !$(option_name)_config.defaulted())
+        if ($(option_name).empty() || $(option_name).defaulted())
         {
-            option_.$(option_variable) = $(option_name)_config.as<$(vtype)>();
+            option_.$(option_variable) = get_$(left_token(configuration):c)_$(right_token(configuration):c)_setting();
         }
 .endfor
 .for argument where defined(argument.configuration)
@@ -279,10 +283,9 @@ public:
 .   argument_variable = "$(name:lower,c)"
 .   argument_name = "argument_$(argument_variable)"
         const auto& $(argument_name) = variables["$(name)"];
-        const auto& $(argument_name)_config = variables["$(configuration)"];
-        if ($(argument_name).defaulted() && !$(argument_name)_config.defaulted())
+        if ($(argument_name).empty() || $(argument_name).defaulted())
         {
-            argument_.$(argument_variable) = $(argument_name)_config.as<$(vtype)>();
+            argument_.$(argument_variable) = get_$(left_token(configuration):c)_$(right_token(configuration):c)_setting();
         }
 .endfor
     }

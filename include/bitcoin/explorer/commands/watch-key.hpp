@@ -129,6 +129,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "duration,d",
             value<uint32_t>(&option_.duration)->default_value(600),
             "The duration of the watch in seconds, defaults to 600."

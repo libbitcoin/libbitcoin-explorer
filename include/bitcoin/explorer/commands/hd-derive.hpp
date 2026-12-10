@@ -128,6 +128,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "path,p",
             value<explorer::config::hd_path>(&option_.path)->required(),
             "The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h."
@@ -139,13 +144,13 @@ public:
         )
         (
             "secret_version,s",
-            value<uint32_t>(&option_.secret_version)->default_value(76066276),
-            "The HD private key version of the network, defaults to 76066276."
+            value<uint32_t>(&option_.secret_version),
+            "The HD private key version, defaults to that of the network."
         )
         (
             "public_version,v",
-            value<uint32_t>(&option_.public_version)->default_value(76067358),
-            "The HD public key version of the network, defaults to 76067358."
+            value<uint32_t>(&option_.public_version),
+            "The HD public key version, defaults to that of the network."
         )
         (
             "HD_KEY",
@@ -163,17 +168,15 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_secret_version = variables["secret_version"];
-        const auto& option_secret_version_config = variables["prefix.hd_private"];
-        if (option_secret_version.defaulted() && !option_secret_version_config.defaulted())
+        if (option_secret_version.empty() || option_secret_version.defaulted())
         {
-            option_.secret_version = option_secret_version_config.as<uint32_t>();
+            option_.secret_version = get_prefix_hd_private_setting();
         }
 
         const auto& option_public_version = variables["public_version"];
-        const auto& option_public_version_config = variables["prefix.hd_public"];
-        if (option_public_version.defaulted() && !option_public_version_config.defaulted())
+        if (option_public_version.empty() || option_public_version.defaulted())
         {
-            option_.public_version = option_public_version_config.as<uint32_t>();
+            option_.public_version = get_prefix_hd_public_setting();
         }
     }
 

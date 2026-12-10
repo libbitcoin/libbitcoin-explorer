@@ -53,7 +53,15 @@ public:
     /// Load environment variable settings.
     virtual options_metadata load_environment();
 
+    /// Set the network defaults of the instance settings not configured.
+    static void set_network_defaults(command& instance,
+        system::chain::selection network,
+        const std::function<bool(const std::string&)>& configured);
+
 protected:
+    /// Specified network governs, otherwise configuration.
+    virtual void select_network();
+
     virtual void load_command_variables(std::istream& input, int argc,
         const char* argv[]);
 

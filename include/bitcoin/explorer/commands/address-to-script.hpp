@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "PAYMENT_ADDRESS",
             value<system::wallet::payment_address>(&argument_.payment_address),
             "The payment address. If not specified the address is read from STDIN."

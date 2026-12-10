@@ -129,6 +129,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "BASE64",
             value<system::config::base64>(&argument_.base64),
             "The Base64 value to decode as binary data. If not specified the value is read from STDIN."

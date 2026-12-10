@@ -126,49 +126,54 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "secret_version,s",
-            value<uint32_t>(&option_.secret_version)->default_value(76066276),
-            "The HD private key version of the network, defaults to 76066276."
+            value<uint32_t>(&option_.secret_version),
+            "The HD private key version, defaults to that of the network."
         )
         (
             "public_version,v",
-            value<uint32_t>(&option_.public_version)->default_value(76067358),
-            "The HD public key version of the network, defaults to 76067358."
+            value<uint32_t>(&option_.public_version),
+            "The HD public key version, defaults to that of the network."
         )
         (
             "key_version,k",
-            value<explorer::config::byte>(&option_.key_version)->default_value(0),
+            value<explorer::config::byte>(&option_.key_version),
             "The pay-to-public-key-hash address version of the network, defaults to 0."
         )
         (
             "script_version,r",
-            value<explorer::config::byte>(&option_.script_version)->default_value(5),
+            value<explorer::config::byte>(&option_.script_version),
             "The pay-to-script-hash address version of the network, defaults to 5."
         )
         (
             "prefix,x",
-            value<explorer::config::witness_prefix>(&option_.prefix)->default_value({ "bc" }),
-            "The witness address prefix of the network, defaults to 'bc'."
+            value<explorer::config::witness_prefix>(&option_.prefix),
+            "The witness address prefix, defaults to that of the network."
         )
         (
             "wif_version,w",
-            value<explorer::config::byte>(&option_.wif_version)->default_value(128),
-            "The WIF key version of the network, defaults to 128."
+            value<explorer::config::byte>(&option_.wif_version),
+            "The WIF key version, defaults to that of the network."
         )
         (
             "silent_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.silent_prefix)->default_value({ "sp" }),
-            "The silent payment address prefix of the network, defaults to 'sp'."
+            value<explorer::config::witness_prefix>(&option_.silent_prefix),
+            "The silent payment address prefix, defaults to that of the network."
         )
         (
             "scan_prefix,a",
-            value<explorer::config::witness_prefix>(&option_.scan_prefix)->default_value({ "spscan" }),
-            "The silent payment scan key prefix of the network, defaults to 'spscan'."
+            value<explorer::config::witness_prefix>(&option_.scan_prefix),
+            "The silent payment scan key prefix, defaults to that of the network."
         )
         (
             "spend_prefix,d",
-            value<explorer::config::witness_prefix>(&option_.spend_prefix)->default_value({ "spspend" }),
-            "The silent payment spend key prefix of the network, defaults to 'spspend'."
+            value<explorer::config::witness_prefix>(&option_.spend_prefix),
+            "The silent payment spend key prefix, defaults to that of the network."
         )
         (
             "DESCRIPTOR",
@@ -186,66 +191,57 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_secret_version = variables["secret_version"];
-        const auto& option_secret_version_config = variables["prefix.hd_private"];
-        if (option_secret_version.defaulted() && !option_secret_version_config.defaulted())
+        if (option_secret_version.empty() || option_secret_version.defaulted())
         {
-            option_.secret_version = option_secret_version_config.as<uint32_t>();
+            option_.secret_version = get_prefix_hd_private_setting();
         }
 
         const auto& option_public_version = variables["public_version"];
-        const auto& option_public_version_config = variables["prefix.hd_public"];
-        if (option_public_version.defaulted() && !option_public_version_config.defaulted())
+        if (option_public_version.empty() || option_public_version.defaulted())
         {
-            option_.public_version = option_public_version_config.as<uint32_t>();
+            option_.public_version = get_prefix_hd_public_setting();
         }
 
         const auto& option_key_version = variables["key_version"];
-        const auto& option_key_version_config = variables["prefix.p2kh"];
-        if (option_key_version.defaulted() && !option_key_version_config.defaulted())
+        if (option_key_version.empty() || option_key_version.defaulted())
         {
-            option_.key_version = option_key_version_config.as<explorer::config::byte>();
+            option_.key_version = get_prefix_p2kh_setting();
         }
 
         const auto& option_script_version = variables["script_version"];
-        const auto& option_script_version_config = variables["prefix.p2sh"];
-        if (option_script_version.defaulted() && !option_script_version_config.defaulted())
+        if (option_script_version.empty() || option_script_version.defaulted())
         {
-            option_.script_version = option_script_version_config.as<explorer::config::byte>();
+            option_.script_version = get_prefix_p2sh_setting();
         }
 
         const auto& option_prefix = variables["prefix"];
-        const auto& option_prefix_config = variables["prefix.witness"];
-        if (option_prefix.defaulted() && !option_prefix_config.defaulted())
+        if (option_prefix.empty() || option_prefix.defaulted())
         {
-            option_.prefix = option_prefix_config.as<explorer::config::witness_prefix>();
+            option_.prefix = get_prefix_witness_setting();
         }
 
         const auto& option_wif_version = variables["wif_version"];
-        const auto& option_wif_version_config = variables["prefix.wif"];
-        if (option_wif_version.defaulted() && !option_wif_version_config.defaulted())
+        if (option_wif_version.empty() || option_wif_version.defaulted())
         {
-            option_.wif_version = option_wif_version_config.as<explorer::config::byte>();
+            option_.wif_version = get_prefix_wif_setting();
         }
 
         const auto& option_silent_prefix = variables["silent_prefix"];
-        const auto& option_silent_prefix_config = variables["prefix.silent"];
-        if (option_silent_prefix.defaulted() && !option_silent_prefix_config.defaulted())
+        if (option_silent_prefix.empty() || option_silent_prefix.defaulted())
         {
-            option_.silent_prefix = option_silent_prefix_config.as<explorer::config::witness_prefix>();
+            option_.silent_prefix = get_prefix_silent_setting();
         }
 
         const auto& option_scan_prefix = variables["scan_prefix"];
-        const auto& option_scan_prefix_config = variables["prefix.silent_scan"];
-        if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
+        if (option_scan_prefix.empty() || option_scan_prefix.defaulted())
         {
-            option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();
+            option_.scan_prefix = get_prefix_silent_scan_setting();
         }
 
         const auto& option_spend_prefix = variables["spend_prefix"];
-        const auto& option_spend_prefix_config = variables["prefix.silent_spend"];
-        if (option_spend_prefix.defaulted() && !option_spend_prefix_config.defaulted())
+        if (option_spend_prefix.empty() || option_spend_prefix.defaulted())
         {
-            option_.spend_prefix = option_spend_prefix_config.as<explorer::config::witness_prefix>();
+            option_.spend_prefix = get_prefix_silent_spend_setting();
         }
     }
 

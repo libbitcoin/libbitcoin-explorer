@@ -93,6 +93,64 @@ void parser::root_paths()
         relative(instance_.get_server_key_path_setting()));
 }
 
+void parser::set_network_defaults(command& instance,
+    chain::selection network,
+    const std::function<bool(const std::string&)>& configured)
+{
+    using explorer::config::byte;
+    using explorer::config::witness_prefix;
+    const auto prefix = system::settings{ network }.prefix;
+
+    if (!configured("prefix.p2kh"))
+        instance.set_prefix_p2kh_setting(byte{ prefix.p2kh });
+
+    if (!configured("prefix.p2sh"))
+        instance.set_prefix_p2sh_setting(byte{ prefix.p2sh });
+
+    if (!configured("prefix.wif"))
+        instance.set_prefix_wif_setting(byte{ prefix.wif });
+
+    if (!configured("prefix.witness"))
+        instance.set_prefix_witness_setting(witness_prefix{ prefix.p2w });
+
+    if (!configured("prefix.silent"))
+        instance.set_prefix_silent_setting(witness_prefix{ prefix.sp });
+
+    if (!configured("prefix.silent_scan"))
+        instance.set_prefix_silent_scan_setting(
+            witness_prefix{ prefix.sp_scan });
+
+    if (!configured("prefix.silent_spend"))
+        instance.set_prefix_silent_spend_setting(
+            witness_prefix{ prefix.sp_spend });
+
+    if (!configured("prefix.hd_private"))
+        instance.set_prefix_hd_private_setting(prefix.hd.prv);
+
+    if (!configured("prefix.hd_public"))
+        instance.set_prefix_hd_public_setting(prefix.hd.pub);
+
+    if (!configured("wallet.coin_type"))
+        instance.set_wallet_coin_type_setting(prefix.coin);
+}
+
+void parser::select_network()
+{
+    chain::selection network = instance_.get_bitcoin_network_setting();
+    const auto& specified = variables_[BX_NETWORK_VARIABLE];
+    if (!specified.empty())
+        network = specified.as<system::config::selection>();
+
+    if (network == chain::selection::none)
+        network = chain::selection::mainnet;
+
+    instance_.set_bitcoin_network_setting(network);
+    set_network_defaults(instance_, network, [this](const std::string& name)
+    {
+        return is_configured(name);
+    });
+}
+
 bool parser::parse(std::string& out_error, std::istream& input,
     int argc, const char* argv[])
 {
@@ -114,6 +172,7 @@ bool parser::parse(std::string& out_error, std::istream& input,
             // Set variable defaults, send notifications and update bound vars.
             notify(variables_);
             root_paths();
+            select_network();
 
             // Set the instance defaults from config values.
             instance_.set_defaults_from_config(variables_);

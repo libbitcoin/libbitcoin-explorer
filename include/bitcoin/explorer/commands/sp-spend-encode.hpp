@@ -121,9 +121,14 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "spend_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.spend_prefix)->default_value({ "spspend" }),
-            "The silent payment spend key prefix of the network, defaults to 'spspend'."
+            value<explorer::config::witness_prefix>(&option_.spend_prefix),
+            "The silent payment spend key prefix, defaults to that of the network."
         )
         (
             "SCAN_SECRET",
@@ -146,10 +151,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_spend_prefix = variables["spend_prefix"];
-        const auto& option_spend_prefix_config = variables["prefix.silent_spend"];
-        if (option_spend_prefix.defaulted() && !option_spend_prefix_config.defaulted())
+        if (option_spend_prefix.empty() || option_spend_prefix.defaulted())
         {
-            option_.spend_prefix = option_spend_prefix_config.as<explorer::config::witness_prefix>();
+            option_.spend_prefix = get_prefix_silent_spend_setting();
         }
     }
 

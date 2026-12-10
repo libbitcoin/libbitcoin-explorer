@@ -128,6 +128,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "flags,f",
             value<uint32_t>(&option_.flags)->default_value(4294967295),
             "The rule fork flags, defaults to all (4294967295)."
@@ -148,10 +153,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_flags = variables["flags"];
-        const auto& option_flags_config = variables["wallet.rule_fork_flags"];
-        if (option_flags.defaulted() && !option_flags_config.defaulted())
+        if (option_flags.empty() || option_flags.defaulted())
         {
-            option_.flags = option_flags_config.as<uint32_t>();
+            option_.flags = get_wallet_rule_fork_flags_setting();
         }
     }
 

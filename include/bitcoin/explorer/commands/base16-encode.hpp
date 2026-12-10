@@ -129,6 +129,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "DATA",
             value<explorer::config::bytes>(&argument_.data),
             "The binary data to encode as Base16. This can be text or any other data. If not specified the data is read from STDIN."

@@ -128,6 +128,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "curve,u",
             value<system::config::curve>(&option_.curve)->default_value({ "p384" }),
             "The curve of the key, 'p384' or 'p256', defaults to 'p384'."

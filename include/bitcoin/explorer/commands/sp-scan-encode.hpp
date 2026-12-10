@@ -127,9 +127,14 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "scan_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.scan_prefix)->default_value({ "spscan" }),
-            "The silent payment scan key prefix of the network, defaults to 'spscan'."
+            value<explorer::config::witness_prefix>(&option_.scan_prefix),
+            "The silent payment scan key prefix, defaults to that of the network."
         )
         (
             "SCAN_SECRET",
@@ -152,10 +157,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_scan_prefix = variables["scan_prefix"];
-        const auto& option_scan_prefix_config = variables["prefix.silent_scan"];
-        if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
+        if (option_scan_prefix.empty() || option_scan_prefix.defaulted())
         {
-            option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();
+            option_.scan_prefix = get_prefix_silent_scan_setting();
         }
     }
 
