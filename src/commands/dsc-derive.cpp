@@ -60,18 +60,27 @@ console_result dsc_derive::invoke(std::ostream& output,
     const auto script_version = get_script_version_option();
     const std::string& prefix = get_prefix_option();
     const auto wif_version = get_wif_version_option();
+    const std::string& silent_prefix = get_silent_prefix_option();
     const std::string& text = get_descriptor_argument();
 
     const context network
     {
         { secret_version, public_version }, prefix, key_version,
-        script_version, wif_version, {}, btc_mainnet.coin
+        script_version, wif_version, silent_prefix, btc_mainnet.coin
     };
 
     const descriptor instance(text, network);
     if (!instance)
     {
         error << BX_DSC_DERIVE_INVALID << std::endl;
+        return console_result::failure;
+    }
+
+    ec_secret scan{};
+    ec_compressed spend{};
+    if (instance.silent_keys(scan, spend))
+    {
+        error << BX_DSC_DERIVE_SILENT << std::endl;
         return console_result::failure;
     }
 

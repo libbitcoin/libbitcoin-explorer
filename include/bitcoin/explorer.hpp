@@ -183,6 +183,9 @@
 #include <bitcoin/explorer/commands/slip39-combine.hpp>
 #include <bitcoin/explorer/commands/slip39-decode.hpp>
 #include <bitcoin/explorer/commands/slip39-split.hpp>
+#include <bitcoin/explorer/commands/sp-key-decode.hpp>
+#include <bitcoin/explorer/commands/sp-scan-encode.hpp>
+#include <bitcoin/explorer/commands/sp-spend-encode.hpp>
 #include <bitcoin/explorer/commands/stealth-public.hpp>
 #include <bitcoin/explorer/commands/stealth-secret.hpp>
 #include <bitcoin/explorer/commands/stealth-shared.hpp>
@@ -230,6 +233,7 @@
 #include <bitcoin/explorer/config/share.hpp>
 #include <bitcoin/explorer/config/sighash.hpp>
 #include <bitcoin/explorer/config/signature.hpp>
+#include <bitcoin/explorer/config/silent_key.hpp>
 #include <bitcoin/explorer/config/tls_key.hpp>
 #include <bitcoin/explorer/config/witness_prefix.hpp>
 #include <bitcoin/explorer/config/wrapper.hpp>

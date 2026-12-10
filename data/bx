@@ -165,6 +165,9 @@ _bx()
         slip39-combine
         slip39-decode
         slip39-split
+        sp-key-decode
+        sp-scan-encode
+        sp-spend-encode
         stealth-public
         stealth-secret
         stealth-shared
@@ -225,10 +228,10 @@ _bx()
             options="--account -a --coin -o --passphrase -p --secret_version -s --public_version -v"
             ;;
         dsc-decode)
-            options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w"
+            options="--secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l"
             ;;
         dsc-derive)
-            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w"
+            options="--index -i --count -n --secret_version -s --public_version -v --key_version -k --script_version -r --prefix -x --wif_version -w --silent_prefix -l"
             ;;
         ec-to-address)
             options="--version -v"
@@ -379,6 +382,12 @@ _bx()
             ;;
         slip39-split)
             options="--exponent -e --group -g --identifier -i --passphrase -p --secret -s --threshold -t --unextendable -u"
+            ;;
+        sp-scan-encode)
+            options="--prefix -x"
+            ;;
+        sp-spend-encode)
+            options="--prefix -x"
             ;;
         subscribe-block)
             options="--duration -d"

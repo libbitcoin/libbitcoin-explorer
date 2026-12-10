@@ -817,6 +817,21 @@ BC_AUTO_TEST_CASE(generated__symbol__slip39_split__returns_expected_value)
     BC_REQUIRE_EQUAL(slip39_split::symbol(), "slip39-split");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__sp_key_decode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_key_decode::symbol(), "sp-key-decode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__sp_scan_encode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_scan_encode::symbol(), "sp-scan-encode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__sp_spend_encode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_spend_encode::symbol(), "sp-spend-encode");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__stealth_public__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(stealth_public::symbol(), "stealth-public");

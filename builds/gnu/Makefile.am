@@ -176,6 +176,9 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/slip39-combine.cpp \
     ${srcdir}/../../src/commands/slip39-decode.cpp \
     ${srcdir}/../../src/commands/slip39-split.cpp \
+    ${srcdir}/../../src/commands/sp-key-decode.cpp \
+    ${srcdir}/../../src/commands/sp-scan-encode.cpp \
+    ${srcdir}/../../src/commands/sp-spend-encode.cpp \
     ${srcdir}/../../src/commands/stealth-public.cpp \
     ${srcdir}/../../src/commands/stealth-secret.cpp \
     ${srcdir}/../../src/commands/stealth-shared.cpp \
@@ -219,6 +222,7 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/config/script_type.cpp \
     ${srcdir}/../../src/config/share.cpp \
     ${srcdir}/../../src/config/signature.cpp \
+    ${srcdir}/../../src/config/silent_key.cpp \
     ${srcdir}/../../src/config/tls_key.cpp \
     ${srcdir}/../../src/config/witness_prefix.cpp
 
@@ -423,6 +427,9 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-combine.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-decode.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-split.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/sp-key-decode.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/sp-scan-encode.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/sp-spend-encode.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-public.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-secret.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/stealth-shared.hpp \
@@ -475,6 +482,7 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/share.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/sighash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/signature.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/config/silent_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/tls_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/witness_prefix.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/wrapper.hpp
@@ -639,6 +647,9 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/slip39-combine.cpp \
     ${srcdir}/../../test/commands/slip39-decode.cpp \
     ${srcdir}/../../test/commands/slip39-split.cpp \
+    ${srcdir}/../../test/commands/sp-key-decode.cpp \
+    ${srcdir}/../../test/commands/sp-scan-encode.cpp \
+    ${srcdir}/../../test/commands/sp-spend-encode.cpp \
     ${srcdir}/../../test/commands/stealth-public.cpp \
     ${srcdir}/../../test/commands/stealth-secret.cpp \
     ${srcdir}/../../test/commands/stealth-shared.cpp \
@@ -681,6 +692,7 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/config/script_type.cpp \
     ${srcdir}/../../test/config/share.cpp \
     ${srcdir}/../../test/config/sighash.cpp \
+    ${srcdir}/../../test/config/silent_key.cpp \
     ${srcdir}/../../test/config/tls_key.cpp \
     ${srcdir}/../../test/config/witness_prefix.cpp \
     ${srcdir}/../../test/fixture/http_server.cpp

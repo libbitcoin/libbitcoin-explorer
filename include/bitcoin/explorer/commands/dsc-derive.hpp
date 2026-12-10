@@ -38,6 +38,8 @@ namespace commands {
     "The descriptor is invalid."
 #define BX_DSC_DERIVE_FAILED \
     "The descriptor cannot be derived at the index."
+#define BX_DSC_DERIVE_SILENT \
+    "A silent payment descriptor has no output scripts."
 
 /**
  * Class to implement the dsc-derive command.
@@ -168,6 +170,11 @@ public:
             "The WIF key version of the network, defaults to 128."
         )
         (
+            "silent_prefix,l",
+            value<explorer::config::witness_prefix>(&option_.silent_prefix)->default_value({ "sp" }),
+            "The silent payment address prefix of the network, defaults to 'sp'."
+        )
+        (
             "DESCRIPTOR",
             value<explorer::config::descriptor>(&argument_.descriptor),
             "The descriptor. If not specified the descriptor is read from STDIN."
@@ -222,6 +229,13 @@ public:
         if (option_wif_version.defaulted() && !option_wif_version_config.defaulted())
         {
             option_.wif_version = option_wif_version_config.as<explorer::config::byte>();
+        }
+
+        const auto& option_silent_prefix = variables["silent_prefix"];
+        const auto& option_silent_prefix_config = variables["wallet.silent_payment_prefix"];
+        if (option_silent_prefix.defaulted() && !option_silent_prefix_config.defaulted())
+        {
+            option_.silent_prefix = option_silent_prefix_config.as<explorer::config::witness_prefix>();
         }
     }
 
@@ -389,6 +403,23 @@ public:
         option_.wif_version = value;
     }
 
+    /**
+     * Get the value of the silent_prefix option.
+     */
+    virtual explorer::config::witness_prefix& get_silent_prefix_option()
+    {
+        return option_.silent_prefix;
+    }
+
+    /**
+     * Set the value of the silent_prefix option.
+     */
+    virtual void set_silent_prefix_option(
+        const explorer::config::witness_prefix& value)
+    {
+        option_.silent_prefix = value;
+    }
+
 private:
 
     /**
@@ -421,7 +452,8 @@ private:
             key_version(),
             script_version(),
             prefix(),
-            wif_version()
+            wif_version(),
+            silent_prefix()
         {
         }
 
@@ -433,6 +465,7 @@ private:
         explorer::config::byte script_version;
         explorer::config::witness_prefix prefix;
         explorer::config::byte wif_version;
+        explorer::config::witness_prefix silent_prefix;
     } option_;
 };
 

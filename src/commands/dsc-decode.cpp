@@ -39,12 +39,13 @@ console_result dsc_decode::invoke(std::ostream& output,
     const auto script_version = get_script_version_option();
     const std::string& prefix = get_prefix_option();
     const auto wif_version = get_wif_version_option();
+    const std::string& silent_prefix = get_silent_prefix_option();
     const std::string& text = get_descriptor_argument();
 
     const context network
     {
         { secret_version, public_version }, prefix, key_version,
-        script_version, wif_version, {}, btc_mainnet.coin
+        script_version, wif_version, silent_prefix, btc_mainnet.coin
     };
 
     const descriptor instance(text, network);
@@ -54,7 +55,7 @@ console_result dsc_decode::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    const json::object out
+    json::object out
     {
         { "descriptor", instance.encoded() },
         { "checksum", instance.checksum() },
@@ -62,6 +63,19 @@ console_result dsc_decode::invoke(std::ostream& output,
         { "solvable", instance.solvable() },
         { "private", instance.has_private_keys() }
     };
+
+    ec_secret scan{};
+    ec_compressed spend{};
+    if (instance.silent_keys(scan, spend))
+    {
+        out["silent"] = json::object
+        {
+            { "address", instance.silent_address() },
+            { "scan", encode_base16(scan) },
+            { "spend", encode_base16(spend) },
+            { "height", instance.silent_height() }
+        };
+    }
 
     write_stream(output, out);
     return console_result::okay;

@@ -817,6 +817,21 @@ BC_AUTO_TEST_CASE(generated__find__slip39_split__returns_object)
     BC_REQUIRE(find("slip39-split") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__sp_key_decode__returns_object)
+{
+    BC_REQUIRE(find("sp-key-decode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__sp_scan_encode__returns_object)
+{
+    BC_REQUIRE(find("sp-scan-encode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__sp_spend_encode__returns_object)
+{
+    BC_REQUIRE(find("sp-spend-encode") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__stealth_public__returns_object)
 {
     BC_REQUIRE(find("stealth-public") != nullptr);

@@ -503,12 +503,13 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
         "--script_version", "42",
         "--prefix", "bc",
         "--wif_version", "42",
+        "--silent_prefix", "bc",
         "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 15, argv));
+    BC_REQUIRE(metadata.parse(message, input, 17, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -529,12 +530,13 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
         "--script_version", "42",
         "--prefix", "bc",
         "--wif_version", "42",
+        "--silent_prefix", "bc",
         "--",
         "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 19, argv));
+    BC_REQUIRE(metadata.parse(message, input, 21, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -3054,6 +3056,64 @@ BC_AUTO_TEST_CASE(generated__parse__slip39_split__okay)
 
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 16, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_key_decode__okay)
+{
+    sp_key_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-key-decode",
+        "--",
+        "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_scan_encode__okay)
+{
+    sp_scan_encode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-scan-encode",
+        "--prefix", "bc",
+        "--",
+        "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_spend_encode__okay)
+{
+    sp_spend_encode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-spend-encode",
+        "--prefix", "bc",
+        "--",
+        "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
+        "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

@@ -359,5 +359,22 @@ BC_AUTO_TEST_CASE(dsc_derive__invoke__multi_a_top_level__failure_error)
     BX_REQUIRE_ERROR(BX_DSC_DERIVE_INVALID "\n");
 }
 
+BC_AUTO_TEST_CASE(dsc_derive__invoke__sp_scan_key__failure_error)
+{
+    BX_DECLARE_COMMAND(dsc_derive);
+    command.set_index_option(0);
+    command.set_count_option(1);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_descriptor_argument({ "sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm)" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_DSC_DERIVE_SILENT "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

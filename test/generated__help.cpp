@@ -2239,6 +2239,48 @@ BC_AUTO_TEST_CASE(generated__help__slip39_split__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__sp_key_decode__okay_output)
+{
+    sp_key_decode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-key-decode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__sp_scan_encode__okay_output)
+{
+    sp_scan_encode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-scan-encode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__sp_spend_encode__okay_output)
+{
+    sp_spend_encode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-spend-encode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__stealth_public__okay_output)
 {
     stealth_public command;

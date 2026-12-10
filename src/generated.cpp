@@ -189,6 +189,9 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<slip39_combine>());
     func(make_shared<slip39_decode>());
     func(make_shared<slip39_split>());
+    func(make_shared<sp_key_decode>());
+    func(make_shared<sp_scan_encode>());
+    func(make_shared<sp_spend_encode>());
     func(make_shared<stealth_public>());
     func(make_shared<stealth_secret>());
     func(make_shared<stealth_shared>());
@@ -535,6 +538,12 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<slip39_decode>();
     if (symbol == slip39_split::symbol())
         return make_shared<slip39_split>();
+    if (symbol == sp_key_decode::symbol())
+        return make_shared<sp_key_decode>();
+    if (symbol == sp_scan_encode::symbol())
+        return make_shared<sp_scan_encode>();
+    if (symbol == sp_spend_encode::symbol())
+        return make_shared<sp_spend_encode>();
     if (symbol == stealth_public::symbol())
         return make_shared<stealth_public>();
     if (symbol == stealth_secret::symbol())
