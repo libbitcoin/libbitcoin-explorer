@@ -98,7 +98,7 @@ on:
         description: "Whether to retain and upload debug symbols."
         required: false
         type: boolean
-        default: true
+        default: false
 
       ref-explorer:
         description: "libbitcoin-explorer branch, tag, or commit."
@@ -156,7 +156,7 @@ on:
       include-symbols:
         type: boolean
         required: false
-        default: true
+        default: false
       ref-explorer:
         type: string
         required: true

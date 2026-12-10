@@ -41,7 +41,7 @@ on:
       trust-cache:
         description: "Execute with hard failure on any cache miss."
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
