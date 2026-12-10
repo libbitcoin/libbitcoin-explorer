@@ -172,7 +172,6 @@ void parser::set_network_defaults(command& instance,
     const std::function<bool(const std::string&)>& configured)
 {
     using explorer::config::byte;
-    using explorer::config::witness_prefix;
     const auto prefix = system::settings{ network }.prefix;
 
     if (!configured("prefix.p2kh"))
@@ -185,18 +184,16 @@ void parser::set_network_defaults(command& instance,
         instance.set_prefix_wif_setting(byte{ prefix.wif });
 
     if (!configured("prefix.witness"))
-        instance.set_prefix_witness_setting(witness_prefix{ prefix.p2w });
+        instance.set_prefix_witness_setting(prefix.p2w);
 
     if (!configured("prefix.silent"))
-        instance.set_prefix_silent_setting(witness_prefix{ prefix.sp });
+        instance.set_prefix_silent_setting(prefix.sp);
 
     if (!configured("prefix.silent_scan"))
-        instance.set_prefix_silent_scan_setting(
-            witness_prefix{ prefix.sp_scan });
+        instance.set_prefix_silent_scan_setting(prefix.sp_scan);
 
     if (!configured("prefix.silent_spend"))
-        instance.set_prefix_silent_spend_setting(
-            witness_prefix{ prefix.sp_spend });
+        instance.set_prefix_silent_spend_setting(prefix.sp_spend);
 
     if (!configured("prefix.hd_private"))
         instance.set_prefix_hd_private_setting(prefix.hd.prv);

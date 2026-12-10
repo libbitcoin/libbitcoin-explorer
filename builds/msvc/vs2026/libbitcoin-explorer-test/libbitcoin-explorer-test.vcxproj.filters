@@ -516,9 +516,6 @@
     <ClCompile Include="..\..\..\..\test\config\tls_key.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\test\config\witness_prefix.cpp">
-      <Filter>src\config</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\..\test\define.cpp">
       <Filter>src</Filter>
     </ClCompile>

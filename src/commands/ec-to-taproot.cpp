@@ -52,7 +52,14 @@ console_result ec_to_taproot::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    output << wallet::witness_address(key, 1, prefix) << std::endl;
+    const wallet::witness_address address(key, 1, prefix);
+    if (!address)
+    {
+        error << BX_EC_TO_TAPROOT_INVALID_PREFIX << std::endl;
+        return console_result::failure;
+    }
+
+    output << address << std::endl;
     return console_result::okay;
 }
 

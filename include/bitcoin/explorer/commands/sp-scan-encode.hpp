@@ -36,6 +36,8 @@ namespace commands {
  */
 #define BX_SP_SCAN_ENCODE_UNCOMPRESSED \
     "The spend key is not compressed."
+#define BX_SP_SCAN_ENCODE_INVALID \
+    "The scan secret or the prefix is invalid."
 
 /**
  * Class to implement the sp-scan-encode command.
@@ -133,7 +135,7 @@ public:
         )
         (
             "scan_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.scan_prefix),
+            value<std::string>(&option_.scan_prefix),
             "The silent payment scan key prefix, defaults to that of the network."
         )
         (
@@ -211,7 +213,7 @@ public:
     /**
      * Get the value of the scan_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_scan_prefix_option()
+    virtual std::string& get_scan_prefix_option()
     {
         return option_.scan_prefix;
     }
@@ -220,7 +222,7 @@ public:
      * Set the value of the scan_prefix option.
      */
     virtual void set_scan_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.scan_prefix = value;
     }
@@ -256,7 +258,7 @@ private:
         {
         }
 
-        explorer::config::witness_prefix scan_prefix;
+        std::string scan_prefix;
     } option_;
 };
 

@@ -29,14 +29,22 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::wallet;
 
-console_result sp_spend_encode::invoke(std::ostream& output, std::ostream&)
+console_result sp_spend_encode::invoke(std::ostream& output,
+    std::ostream& error)
 {
     // Bound parameters.
     const std::string& prefix = get_spend_prefix_option();
     const ec_secret& scan = get_scan_secret_argument();
     const ec_secret& spend = get_spend_secret_argument();
 
-    output << silent_key{ scan, spend, prefix }.encoded() << std::endl;
+    const silent_key key{ scan, spend, prefix };
+    if (!key)
+    {
+        error << BX_SP_SPEND_ENCODE_INVALID << std::endl;
+        return console_result::failure;
+    }
+
+    output << key.encoded() << std::endl;
     return console_result::okay;
 }
 

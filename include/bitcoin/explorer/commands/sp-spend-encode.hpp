@@ -32,6 +32,12 @@ namespace explorer {
 namespace commands {
 
 /**
+ * Various localizable strings.
+ */
+#define BX_SP_SPEND_ENCODE_INVALID \
+    "A secret or the prefix is invalid."
+
+/**
  * Class to implement the sp-spend-encode command.
  */
 class BCX_API sp_spend_encode
@@ -127,7 +133,7 @@ public:
         )
         (
             "spend_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.spend_prefix),
+            value<std::string>(&option_.spend_prefix),
             "The silent payment spend key prefix, defaults to that of the network."
         )
         (
@@ -205,7 +211,7 @@ public:
     /**
      * Get the value of the spend_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_spend_prefix_option()
+    virtual std::string& get_spend_prefix_option()
     {
         return option_.spend_prefix;
     }
@@ -214,7 +220,7 @@ public:
      * Set the value of the spend_prefix option.
      */
     virtual void set_spend_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.spend_prefix = value;
     }
@@ -250,7 +256,7 @@ private:
         {
         }
 
-        explorer::config::witness_prefix spend_prefix;
+        std::string spend_prefix;
     } option_;
 };
 

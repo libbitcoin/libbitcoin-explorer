@@ -59,5 +59,14 @@ BC_AUTO_TEST_CASE(sp_key_decode__invoke__scan_key_testnet_address__okay_output)
     BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"spscan\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"address\":\"tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh\"}}\n");
 }
 
+BC_AUTO_TEST_CASE(sp_key_decode__invoke__invalid_prefix__failure_error)
+{
+    BX_DECLARE_COMMAND(sp_key_decode);
+    command.set_silent_prefix_option({ "" });
+    command.set_key_argument({ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_SP_KEY_DECODE_INVALID_PREFIX "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

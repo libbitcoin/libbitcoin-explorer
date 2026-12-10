@@ -531,9 +531,6 @@
     <ClCompile Include="..\..\..\..\src\config\tls_key.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\src\config\witness_prefix.cpp">
-      <Filter>src\config</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\..\src\define.cpp">
       <Filter>src</Filter>
     </ClCompile>
@@ -1200,9 +1197,6 @@
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\tls_key.hpp">
-      <Filter>include\bitcoin\explorer\config</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\witness_prefix.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\wrapper.hpp">

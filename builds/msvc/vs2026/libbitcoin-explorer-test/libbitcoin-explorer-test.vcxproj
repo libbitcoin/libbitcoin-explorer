@@ -261,7 +261,6 @@
     <ClCompile Include="..\..\..\..\test\config\share.cpp" />
     <ClCompile Include="..\..\..\..\test\config\sighash.cpp" />
     <ClCompile Include="..\..\..\..\test\config\tls_key.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\test\define.cpp" />
     <ClCompile Include="..\..\..\..\test\dispatch.cpp" />
     <ClCompile Include="..\..\..\..\test\display.cpp" />

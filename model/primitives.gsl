@@ -66,7 +66,6 @@ function global.map_type(type)
     my.type_json = "json"
     my.type_script_type = "script_type"
     my.type_tls_key = "tls_key"
-    my.type_witness_prefix = "witness_prefix"
     my.type_credential = "credential"
     my.type_silent_address = "silent_address"
     my.type_silent_key = "silent_key"
@@ -124,7 +123,6 @@ function global.map_type(type)
     my.type_json_bx = "explorer::config::json"
     my.type_script_type_bx = "explorer::config::script_type"
     my.type_tls_key_bx = "explorer::config::tls_key"
-    my.type_witness_prefix_bx = "explorer::config::witness_prefix"
     my.type_credential_bx = "network::config::credential"
     my.type_silent_address_bx = "system::wallet::silent_address"
     my.type_silent_key_bx = "system::wallet::silent_key"
@@ -233,8 +231,6 @@ function global.map_type(type)
         return my.type_script_type_bx
     elsif my.type = my.type_tls_key
         return my.type_tls_key_bx
-    elsif my.type = my.type_witness_prefix
-        return my.type_witness_prefix_bx
     elsif my.type = my.type_credential
         return my.type_credential_bx
     elsif my.type = my.type_silent_address
@@ -279,8 +275,7 @@ function global.is_braced_type(type)
         (my.type = "system::config::curve") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority") | \
-        (my.type = "explorer::config::witness_prefix")
+        (my.type = "system::config::authority")
 endfunction
 
 function global.is_quoted_type(type)
@@ -290,8 +285,7 @@ function global.is_quoted_type(type)
         (my.type = "explorer::config::uri") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority") | \
-        (my.type = "explorer::config::witness_prefix"))
+        (my.type = "system::config::authority"))
 endfunction
 
 ###############################################################################
@@ -398,8 +392,6 @@ function global.sample_value(type)
         return "p2wpkh"
     elsif (my.type = "explorer::config::tls_key")
         return "-----BEGIN PRIVATE KEY-----\\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\\nCKV047vP\\n-----END PRIVATE KEY-----\\n"
-    elsif (my.type = "explorer::config::witness_prefix")
-        return "bc"
     elsif (my.type = "system::config::endpoint")
         return "localhost"
     elsif (my.type = "network::config::credential")

@@ -38,6 +38,13 @@ console_result bech32_encode::invoke(std::ostream& output,
     const std::string& prefix = get_prefix_argument();
     const data_chunk& program = get_program_argument();
 
+    if (witness_address::parse_prefix(prefix) !=
+        witness_address::parse_result::valid)
+    {
+        error << BX_BECH32_ENCODE_INVALID_PREFIX << std::endl;
+        return console_result::failure;
+    }
+
     if (version > version_maximum)
     {
         error << BX_BECH32_ENCODE_INVALID_VERSION << std::endl;

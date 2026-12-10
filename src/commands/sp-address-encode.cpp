@@ -43,8 +43,14 @@ console_result sp_address_encode::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    output << silent_address{ scan.point(), spend.point(), prefix }.encoded()
-        << std::endl;
+    const silent_address address{ scan.point(), spend.point(), prefix };
+    if (!address)
+    {
+        error << BX_SP_ADDRESS_ENCODE_INVALID_PREFIX << std::endl;
+        return console_result::failure;
+    }
+
+    output << address.encoded() << std::endl;
     return console_result::okay;
 }
 
