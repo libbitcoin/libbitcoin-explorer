@@ -107,62 +107,34 @@ struct fork_setting
 
 static const std::array<fork_setting, 28> fork_settings
 { {
-    FORK_SETTING(difficult
-),
-    FORK_SETTING(retarget
-),
-    FORK_SETTING(bip16
-),
-    FORK_SETTING(bip30
-),
-    FORK_SETTING(bip34
-),
-    FORK_SETTING(bip42
-),
-    FORK_SETTING(bip66
-),
-    FORK_SETTING(bip65
-),
-    FORK_SETTING(bip90
-),
-    FORK_SETTING(bip68
-),
-    FORK_SETTING(bip112
-),
-    FORK_SETTING(bip113
-),
-    FORK_SETTING(bip141
-),
-    FORK_SETTING(bip143
-),
-    FORK_SETTING(bip147
-),
-    FORK_SETTING(bip341
-),
-    FORK_SETTING(bip342
-),
-    FORK_SETTING(bip54_timewarp
-),
-    FORK_SETTING(bip54_timespan
-),
-    FORK_SETTING(bip54_sigops
-),
-    FORK_SETTING(bip54_txsize
-),
-    FORK_SETTING(bip54_coinbase
-),
-    FORK_SETTING(time_warp_patch
-),
-    FORK_SETTING(block_storm_patch
-),
-    FORK_SETTING(signet
-),
-    FORK_SETTING(ltc_time_warp_patch
-),
-    FORK_SETTING(ltc_retarget_overflow_patch
-),
-    FORK_SETTING(ltc_scrypt_proof_of_work
-)
+    FORK_SETTING(difficult),
+    FORK_SETTING(retarget),
+    FORK_SETTING(bip16),
+    FORK_SETTING(bip30),
+    FORK_SETTING(bip34),
+    FORK_SETTING(bip42),
+    FORK_SETTING(bip66),
+    FORK_SETTING(bip65),
+    FORK_SETTING(bip90),
+    FORK_SETTING(bip68),
+    FORK_SETTING(bip112),
+    FORK_SETTING(bip113),
+    FORK_SETTING(bip141),
+    FORK_SETTING(bip143),
+    FORK_SETTING(bip147),
+    FORK_SETTING(bip341),
+    FORK_SETTING(bip342),
+    FORK_SETTING(bip54_timewarp),
+    FORK_SETTING(bip54_timespan),
+    FORK_SETTING(bip54_sigops),
+    FORK_SETTING(bip54_txsize),
+    FORK_SETTING(bip54_coinbase),
+    FORK_SETTING(time_warp_patch),
+    FORK_SETTING(block_storm_patch),
+    FORK_SETTING(signet),
+    FORK_SETTING(ltc_time_warp_patch),
+    FORK_SETTING(ltc_retarget_overflow_patch),
+    FORK_SETTING(ltc_scrypt_proof_of_work)
 } };
 
 #undef FORK_SETTING
