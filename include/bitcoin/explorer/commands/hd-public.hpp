@@ -165,14 +165,14 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_secret_version = variables["secret_version"];
-        const auto& option_secret_version_config = variables["wallet.hd_secret_version"];
+        const auto& option_secret_version_config = variables["prefix.hd_private"];
         if (option_secret_version.defaulted() && !option_secret_version_config.defaulted())
         {
             option_.secret_version = option_secret_version_config.as<uint32_t>();
         }
 
         const auto& option_public_version = variables["public_version"];
-        const auto& option_public_version_config = variables["wallet.hd_public_version"];
+        const auto& option_public_version_config = variables["prefix.hd_public"];
         if (option_public_version.defaulted() && !option_public_version_config.defaulted())
         {
             option_.public_version = option_public_version_config.as<uint32_t>();

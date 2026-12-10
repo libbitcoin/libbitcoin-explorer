@@ -37,7 +37,7 @@ console_result script_to_key::invoke(std::ostream& output, std::ostream&)
 
     const auto address = payment_address(script, version);
     const auto key = sha256_hash(address.output_script(
-        get_wallet_pay_to_public_key_hash_version_setting(),
+        get_prefix_p2kh_setting(),
         version).to_data(false));
 
     output << base16(key) << std::endl;

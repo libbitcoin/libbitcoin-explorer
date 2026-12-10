@@ -181,59 +181,59 @@ public:
         using namespace po;
         definitions.add_options()
         (
+            "prefix.p2kh",
+            po::setting(&setting_.prefix.p2kh)->default_value(0),
+            "The pay-to-public-key-hash address prefix, defaults to 0 (use 111 for testnet)."
+        )
+        (
+            "prefix.p2sh",
+            po::setting(&setting_.prefix.p2sh)->default_value(5),
+            "The pay-to-script-hash address prefix, defaults to 5 (use 196 for testnet)."
+        )
+        (
+            "prefix.wif",
+            po::setting(&setting_.prefix.wif)->default_value(128),
+            "The wallet import format prefix, defaults to 128 (use 239 for testnet)."
+        )
+        (
+            "prefix.witness",
+            po::setting(&setting_.prefix.witness)->default_value({ "bc" }),
+            "The witness address prefix, defaults to 'bc' (use 'tb' for testnet)."
+        )
+        (
+            "prefix.silent",
+            po::setting(&setting_.prefix.silent)->default_value({ "sp" }),
+            "The silent payment address prefix, defaults to 'sp' (use 'tsp' for testnet)."
+        )
+        (
+            "prefix.silent_scan",
+            po::setting(&setting_.prefix.silent_scan)->default_value({ "spscan" }),
+            "The silent payment scan key prefix, defaults to 'spscan' (use 'tspscan' for testnet)."
+        )
+        (
+            "prefix.silent_spend",
+            po::setting(&setting_.prefix.silent_spend)->default_value({ "spspend" }),
+            "The silent payment spend key prefix, defaults to 'spspend' (use 'tspspend' for testnet)."
+        )
+        (
+            "prefix.hd_private",
+            po::setting(&setting_.prefix.hd_private)->default_value(76066276),
+            "The extended private key prefix, defaults to 76066276 (use 70615956 for testnet)."
+        )
+        (
+            "prefix.hd_public",
+            po::setting(&setting_.prefix.hd_public)->default_value(76067358),
+            "The extended public key prefix, defaults to 76067358 (use 70617039 for testnet)."
+        )
+        (
             "wallet.witness_version",
             po::setting(&setting_.wallet.witness_version),
             "The witness version, defaults to 0."
         )
         (
-            "wallet.witness_address_prefix",
-            po::setting(&setting_.wallet.witness_address_prefix)->default_value({ "bc" }),
-            "The witness address prefix, defaults to 'bc'."
-        )
-        (
-            "wallet.silent_payment_prefix",
-            po::setting(&setting_.wallet.silent_payment_prefix)->default_value({ "sp" }),
-            "The silent payment address prefix, defaults to 'sp'."
-        )
-        (
-            "wallet.silent_payment_scan_prefix",
-            po::setting(&setting_.wallet.silent_payment_scan_prefix)->default_value({ "spscan" }),
-            "The silent payment scan key prefix, defaults to 'spscan'."
-        )
-        (
-            "wallet.silent_payment_spend_prefix",
-            po::setting(&setting_.wallet.silent_payment_spend_prefix)->default_value({ "spspend" }),
-            "The silent payment spend key prefix, defaults to 'spspend'."
-        )
-        (
-            "wallet.wif_version",
-            po::setting(&setting_.wallet.wif_version)->default_value(128),
-            "The wallet import format (WIF) key version, defaults to 128."
-        )
-        (
-            "wallet.hd_public_version",
-            po::setting(&setting_.wallet.hd_public_version)->default_value(76067358),
-            "The hierarchical deterministic (HD) public key version, defaults to 76067358."
-        )
-        (
-            "wallet.hd_secret_version",
-            po::setting(&setting_.wallet.hd_secret_version)->default_value(76066276),
-            "The hierarchical deterministic (HD) private key version, defaults to 76066276."
-        )
-        (
             "wallet.coin_type",
             po::setting(&setting_.wallet.coin_type)->default_value(0),
             "The BIP44 coin type, defaults to 0."
-        )
-        (
-            "wallet.pay_to_public_key_hash_version",
-            po::setting(&setting_.wallet.pay_to_public_key_hash_version)->default_value(0),
-            "The pay-to-public-key-hash address version, defaults to 0."
-        )
-        (
-            "wallet.pay_to_script_hash_version",
-            po::setting(&setting_.wallet.pay_to_script_hash_version)->default_value(5),
-            "The pay-to-script-hash address version, defaults to 5."
         )
         (
             "wallet.transaction_version",
@@ -358,6 +358,150 @@ public:
     }
 
     /**
+     * Get the value of the prefix.p2kh setting.
+     */
+    virtual explorer::config::byte get_prefix_p2kh_setting() const
+    {
+        return setting_.prefix.p2kh;
+    }
+
+    /**
+     * Set the value of the prefix.p2kh setting.
+     */
+    virtual void set_prefix_p2kh_setting(explorer::config::byte value)
+    {
+        setting_.prefix.p2kh = value;
+    }
+
+    /**
+     * Get the value of the prefix.p2sh setting.
+     */
+    virtual explorer::config::byte get_prefix_p2sh_setting() const
+    {
+        return setting_.prefix.p2sh;
+    }
+
+    /**
+     * Set the value of the prefix.p2sh setting.
+     */
+    virtual void set_prefix_p2sh_setting(explorer::config::byte value)
+    {
+        setting_.prefix.p2sh = value;
+    }
+
+    /**
+     * Get the value of the prefix.wif setting.
+     */
+    virtual explorer::config::byte get_prefix_wif_setting() const
+    {
+        return setting_.prefix.wif;
+    }
+
+    /**
+     * Set the value of the prefix.wif setting.
+     */
+    virtual void set_prefix_wif_setting(explorer::config::byte value)
+    {
+        setting_.prefix.wif = value;
+    }
+
+    /**
+     * Get the value of the prefix.witness setting.
+     */
+    virtual explorer::config::witness_prefix get_prefix_witness_setting() const
+    {
+        return setting_.prefix.witness;
+    }
+
+    /**
+     * Set the value of the prefix.witness setting.
+     */
+    virtual void set_prefix_witness_setting(explorer::config::witness_prefix value)
+    {
+        setting_.prefix.witness = value;
+    }
+
+    /**
+     * Get the value of the prefix.silent setting.
+     */
+    virtual explorer::config::witness_prefix get_prefix_silent_setting() const
+    {
+        return setting_.prefix.silent;
+    }
+
+    /**
+     * Set the value of the prefix.silent setting.
+     */
+    virtual void set_prefix_silent_setting(explorer::config::witness_prefix value)
+    {
+        setting_.prefix.silent = value;
+    }
+
+    /**
+     * Get the value of the prefix.silent_scan setting.
+     */
+    virtual explorer::config::witness_prefix get_prefix_silent_scan_setting() const
+    {
+        return setting_.prefix.silent_scan;
+    }
+
+    /**
+     * Set the value of the prefix.silent_scan setting.
+     */
+    virtual void set_prefix_silent_scan_setting(explorer::config::witness_prefix value)
+    {
+        setting_.prefix.silent_scan = value;
+    }
+
+    /**
+     * Get the value of the prefix.silent_spend setting.
+     */
+    virtual explorer::config::witness_prefix get_prefix_silent_spend_setting() const
+    {
+        return setting_.prefix.silent_spend;
+    }
+
+    /**
+     * Set the value of the prefix.silent_spend setting.
+     */
+    virtual void set_prefix_silent_spend_setting(explorer::config::witness_prefix value)
+    {
+        setting_.prefix.silent_spend = value;
+    }
+
+    /**
+     * Get the value of the prefix.hd_private setting.
+     */
+    virtual uint32_t get_prefix_hd_private_setting() const
+    {
+        return setting_.prefix.hd_private;
+    }
+
+    /**
+     * Set the value of the prefix.hd_private setting.
+     */
+    virtual void set_prefix_hd_private_setting(uint32_t value)
+    {
+        setting_.prefix.hd_private = value;
+    }
+
+    /**
+     * Get the value of the prefix.hd_public setting.
+     */
+    virtual uint32_t get_prefix_hd_public_setting() const
+    {
+        return setting_.prefix.hd_public;
+    }
+
+    /**
+     * Set the value of the prefix.hd_public setting.
+     */
+    virtual void set_prefix_hd_public_setting(uint32_t value)
+    {
+        setting_.prefix.hd_public = value;
+    }
+
+    /**
      * Get the value of the wallet.witness_version setting.
      */
     virtual explorer::config::byte get_wallet_witness_version_setting() const
@@ -374,118 +518,6 @@ public:
     }
 
     /**
-     * Get the value of the wallet.witness_address_prefix setting.
-     */
-    virtual explorer::config::witness_prefix get_wallet_witness_address_prefix_setting() const
-    {
-        return setting_.wallet.witness_address_prefix;
-    }
-
-    /**
-     * Set the value of the wallet.witness_address_prefix setting.
-     */
-    virtual void set_wallet_witness_address_prefix_setting(explorer::config::witness_prefix value)
-    {
-        setting_.wallet.witness_address_prefix = value;
-    }
-
-    /**
-     * Get the value of the wallet.silent_payment_prefix setting.
-     */
-    virtual explorer::config::witness_prefix get_wallet_silent_payment_prefix_setting() const
-    {
-        return setting_.wallet.silent_payment_prefix;
-    }
-
-    /**
-     * Set the value of the wallet.silent_payment_prefix setting.
-     */
-    virtual void set_wallet_silent_payment_prefix_setting(explorer::config::witness_prefix value)
-    {
-        setting_.wallet.silent_payment_prefix = value;
-    }
-
-    /**
-     * Get the value of the wallet.silent_payment_scan_prefix setting.
-     */
-    virtual explorer::config::witness_prefix get_wallet_silent_payment_scan_prefix_setting() const
-    {
-        return setting_.wallet.silent_payment_scan_prefix;
-    }
-
-    /**
-     * Set the value of the wallet.silent_payment_scan_prefix setting.
-     */
-    virtual void set_wallet_silent_payment_scan_prefix_setting(explorer::config::witness_prefix value)
-    {
-        setting_.wallet.silent_payment_scan_prefix = value;
-    }
-
-    /**
-     * Get the value of the wallet.silent_payment_spend_prefix setting.
-     */
-    virtual explorer::config::witness_prefix get_wallet_silent_payment_spend_prefix_setting() const
-    {
-        return setting_.wallet.silent_payment_spend_prefix;
-    }
-
-    /**
-     * Set the value of the wallet.silent_payment_spend_prefix setting.
-     */
-    virtual void set_wallet_silent_payment_spend_prefix_setting(explorer::config::witness_prefix value)
-    {
-        setting_.wallet.silent_payment_spend_prefix = value;
-    }
-
-    /**
-     * Get the value of the wallet.wif_version setting.
-     */
-    virtual explorer::config::byte get_wallet_wif_version_setting() const
-    {
-        return setting_.wallet.wif_version;
-    }
-
-    /**
-     * Set the value of the wallet.wif_version setting.
-     */
-    virtual void set_wallet_wif_version_setting(explorer::config::byte value)
-    {
-        setting_.wallet.wif_version = value;
-    }
-
-    /**
-     * Get the value of the wallet.hd_public_version setting.
-     */
-    virtual uint32_t get_wallet_hd_public_version_setting() const
-    {
-        return setting_.wallet.hd_public_version;
-    }
-
-    /**
-     * Set the value of the wallet.hd_public_version setting.
-     */
-    virtual void set_wallet_hd_public_version_setting(uint32_t value)
-    {
-        setting_.wallet.hd_public_version = value;
-    }
-
-    /**
-     * Get the value of the wallet.hd_secret_version setting.
-     */
-    virtual uint32_t get_wallet_hd_secret_version_setting() const
-    {
-        return setting_.wallet.hd_secret_version;
-    }
-
-    /**
-     * Set the value of the wallet.hd_secret_version setting.
-     */
-    virtual void set_wallet_hd_secret_version_setting(uint32_t value)
-    {
-        setting_.wallet.hd_secret_version = value;
-    }
-
-    /**
      * Get the value of the wallet.coin_type setting.
      */
     virtual uint32_t get_wallet_coin_type_setting() const
@@ -499,38 +531,6 @@ public:
     virtual void set_wallet_coin_type_setting(uint32_t value)
     {
         setting_.wallet.coin_type = value;
-    }
-
-    /**
-     * Get the value of the wallet.pay_to_public_key_hash_version setting.
-     */
-    virtual explorer::config::byte get_wallet_pay_to_public_key_hash_version_setting() const
-    {
-        return setting_.wallet.pay_to_public_key_hash_version;
-    }
-
-    /**
-     * Set the value of the wallet.pay_to_public_key_hash_version setting.
-     */
-    virtual void set_wallet_pay_to_public_key_hash_version_setting(explorer::config::byte value)
-    {
-        setting_.wallet.pay_to_public_key_hash_version = value;
-    }
-
-    /**
-     * Get the value of the wallet.pay_to_script_hash_version setting.
-     */
-    virtual explorer::config::byte get_wallet_pay_to_script_hash_version_setting() const
-    {
-        return setting_.wallet.pay_to_script_hash_version;
-    }
-
-    /**
-     * Set the value of the wallet.pay_to_script_hash_version setting.
-     */
-    virtual void set_wallet_pay_to_script_hash_version_setting(explorer::config::byte value)
-    {
-        setting_.wallet.pay_to_script_hash_version = value;
     }
 
     /**
@@ -740,36 +740,44 @@ private:
      */
     struct setting
     {
+        struct prefix
+        {
+            prefix()
+              : p2kh(),
+                p2sh(),
+                wif(),
+                witness(),
+                silent(),
+                silent_scan(),
+                silent_spend(),
+                hd_private(),
+                hd_public()
+            {
+            }
+
+            explorer::config::byte p2kh;
+            explorer::config::byte p2sh;
+            explorer::config::byte wif;
+            explorer::config::witness_prefix witness;
+            explorer::config::witness_prefix silent;
+            explorer::config::witness_prefix silent_scan;
+            explorer::config::witness_prefix silent_spend;
+            uint32_t hd_private;
+            uint32_t hd_public;
+        } prefix;
+
         struct wallet
         {
             wallet()
               : witness_version(),
-                witness_address_prefix(),
-                silent_payment_prefix(),
-                silent_payment_scan_prefix(),
-                silent_payment_spend_prefix(),
-                wif_version(),
-                hd_public_version(),
-                hd_secret_version(),
                 coin_type(),
-                pay_to_public_key_hash_version(),
-                pay_to_script_hash_version(),
                 transaction_version(),
                 rule_fork_flags()
             {
             }
 
             explorer::config::byte witness_version;
-            explorer::config::witness_prefix witness_address_prefix;
-            explorer::config::witness_prefix silent_payment_prefix;
-            explorer::config::witness_prefix silent_payment_scan_prefix;
-            explorer::config::witness_prefix silent_payment_spend_prefix;
-            explorer::config::byte wif_version;
-            uint32_t hd_public_version;
-            uint32_t hd_secret_version;
             uint32_t coin_type;
-            explorer::config::byte pay_to_public_key_hash_version;
-            explorer::config::byte pay_to_script_hash_version;
             uint32_t transaction_version;
             uint32_t rule_fork_flags;
         } wallet;
@@ -799,7 +807,8 @@ private:
         } server;
 
         setting()
-          : wallet(),
+          : prefix(),
+            wallet(),
             server()
         {
         }

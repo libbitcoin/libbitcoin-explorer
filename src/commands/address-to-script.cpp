@@ -34,8 +34,8 @@ console_result address_to_script::invoke(std::ostream& output,
     const auto& address = get_payment_address_argument();
 
     const auto contract = address.output_script(
-        get_wallet_pay_to_public_key_hash_version_setting(),
-        get_wallet_pay_to_script_hash_version_setting());
+        get_prefix_p2kh_setting(),
+        get_prefix_p2sh_setting());
 
     if (contract.ops().empty())
     {

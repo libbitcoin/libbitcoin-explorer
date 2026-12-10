@@ -152,7 +152,7 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_scan_prefix = variables["scan_prefix"];
-        const auto& option_scan_prefix_config = variables["wallet.silent_payment_scan_prefix"];
+        const auto& option_scan_prefix_config = variables["prefix.silent_scan"];
         if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
         {
             option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();

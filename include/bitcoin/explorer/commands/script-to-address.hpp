@@ -148,7 +148,7 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_version = variables["version"];
-        const auto& option_version_config = variables["wallet.pay_to_script_hash_version"];
+        const auto& option_version_config = variables["prefix.p2sh"];
         if (option_version.defaulted() && !option_version_config.defaulted())
         {
             option_.version = option_version_config.as<explorer::config::byte>();

@@ -186,63 +186,63 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_secret_version = variables["secret_version"];
-        const auto& option_secret_version_config = variables["wallet.hd_secret_version"];
+        const auto& option_secret_version_config = variables["prefix.hd_private"];
         if (option_secret_version.defaulted() && !option_secret_version_config.defaulted())
         {
             option_.secret_version = option_secret_version_config.as<uint32_t>();
         }
 
         const auto& option_public_version = variables["public_version"];
-        const auto& option_public_version_config = variables["wallet.hd_public_version"];
+        const auto& option_public_version_config = variables["prefix.hd_public"];
         if (option_public_version.defaulted() && !option_public_version_config.defaulted())
         {
             option_.public_version = option_public_version_config.as<uint32_t>();
         }
 
         const auto& option_key_version = variables["key_version"];
-        const auto& option_key_version_config = variables["wallet.pay_to_public_key_hash_version"];
+        const auto& option_key_version_config = variables["prefix.p2kh"];
         if (option_key_version.defaulted() && !option_key_version_config.defaulted())
         {
             option_.key_version = option_key_version_config.as<explorer::config::byte>();
         }
 
         const auto& option_script_version = variables["script_version"];
-        const auto& option_script_version_config = variables["wallet.pay_to_script_hash_version"];
+        const auto& option_script_version_config = variables["prefix.p2sh"];
         if (option_script_version.defaulted() && !option_script_version_config.defaulted())
         {
             option_.script_version = option_script_version_config.as<explorer::config::byte>();
         }
 
         const auto& option_prefix = variables["prefix"];
-        const auto& option_prefix_config = variables["wallet.witness_address_prefix"];
+        const auto& option_prefix_config = variables["prefix.witness"];
         if (option_prefix.defaulted() && !option_prefix_config.defaulted())
         {
             option_.prefix = option_prefix_config.as<explorer::config::witness_prefix>();
         }
 
         const auto& option_wif_version = variables["wif_version"];
-        const auto& option_wif_version_config = variables["wallet.wif_version"];
+        const auto& option_wif_version_config = variables["prefix.wif"];
         if (option_wif_version.defaulted() && !option_wif_version_config.defaulted())
         {
             option_.wif_version = option_wif_version_config.as<explorer::config::byte>();
         }
 
         const auto& option_silent_prefix = variables["silent_prefix"];
-        const auto& option_silent_prefix_config = variables["wallet.silent_payment_prefix"];
+        const auto& option_silent_prefix_config = variables["prefix.silent"];
         if (option_silent_prefix.defaulted() && !option_silent_prefix_config.defaulted())
         {
             option_.silent_prefix = option_silent_prefix_config.as<explorer::config::witness_prefix>();
         }
 
         const auto& option_scan_prefix = variables["scan_prefix"];
-        const auto& option_scan_prefix_config = variables["wallet.silent_payment_scan_prefix"];
+        const auto& option_scan_prefix_config = variables["prefix.silent_scan"];
         if (option_scan_prefix.defaulted() && !option_scan_prefix_config.defaulted())
         {
             option_.scan_prefix = option_scan_prefix_config.as<explorer::config::witness_prefix>();
         }
 
         const auto& option_spend_prefix = variables["spend_prefix"];
-        const auto& option_spend_prefix_config = variables["wallet.silent_payment_spend_prefix"];
+        const auto& option_spend_prefix_config = variables["prefix.silent_spend"];
         if (option_spend_prefix.defaulted() && !option_spend_prefix_config.defaulted())
         {
             option_.spend_prefix = option_spend_prefix_config.as<explorer::config::witness_prefix>();

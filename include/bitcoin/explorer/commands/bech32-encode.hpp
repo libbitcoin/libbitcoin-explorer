@@ -165,7 +165,7 @@ public:
         }
 
         const auto& argument_prefix = variables["prefix"];
-        const auto& argument_prefix_config = variables["wallet.witness_address_prefix"];
+        const auto& argument_prefix_config = variables["prefix.witness"];
         if (argument_prefix.defaulted() && !argument_prefix_config.defaulted())
         {
             argument_.prefix = argument_prefix_config.as<explorer::config::witness_prefix>();
