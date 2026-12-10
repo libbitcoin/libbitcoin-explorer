@@ -3420,7 +3420,7 @@ BC_AUTO_TEST_CASE(generated__parse__tls_cert__okay)
     {
         "tls-cert",
         "--name", "string",
-        "--host", "localhost",
+        "--host", "string",
         "--ip", "127.0.0.1",
         "--not_before", "42",
         "--days", "42",

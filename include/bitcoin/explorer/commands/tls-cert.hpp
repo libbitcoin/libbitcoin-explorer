@@ -38,6 +38,8 @@ namespace commands {
     "The private key is not a valid PEM P-384 or P-256 private key."
 #define BX_TLS_CERT_UNNAMED \
     "The certificate requires a common name, a host name or an IP address."
+#define BX_TLS_CERT_INVALID_HOST \
+    "The host is not a valid DNS name."
 #define BX_TLS_CERT_INVALID_VALIDITY \
     "The validity period ends after the year 9999."
 
@@ -141,7 +143,7 @@ public:
         )
         (
             "host,o",
-            value<system::config::endpoints>(&option_.hosts),
+            value<std::vector<std::string>>(&option_.hosts),
             "A DNS host name of the server. Specify once for each name."
         )
         (
@@ -224,7 +226,7 @@ public:
     /**
      * Get the value of the host options.
      */
-    virtual system::config::endpoints& get_hosts_option()
+    virtual std::vector<std::string>& get_hosts_option()
     {
         return option_.hosts;
     }
@@ -233,7 +235,7 @@ public:
      * Set the value of the host options.
      */
     virtual void set_hosts_option(
-        const system::config::endpoints& value)
+        const std::vector<std::string>& value)
     {
         option_.hosts = value;
     }
@@ -323,7 +325,7 @@ private:
         }
 
         std::string name;
-        system::config::endpoints hosts;
+        std::vector<std::string> hosts;
         std::vector<explorer::config::ip_address> ips;
         uint64_t not_before;
         uint32_t days;

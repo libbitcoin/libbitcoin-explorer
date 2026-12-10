@@ -392,8 +392,6 @@ function global.sample_value(type)
         return "p2wpkh"
     elsif (my.type = "explorer::config::tls_key")
         return "-----BEGIN PRIVATE KEY-----\\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\\nCKV047vP\\n-----END PRIVATE KEY-----\\n"
-    elsif (my.type = "system::config::endpoint")
-        return "localhost"
     elsif (my.type = "network::config::credential")
         return "alice:secret"
     elsif (my.type = "system::config::point")

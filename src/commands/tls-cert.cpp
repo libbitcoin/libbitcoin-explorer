@@ -89,7 +89,15 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
     x509::subject subject{};
     subject.common_name = name;
     for (const auto& host: hosts)
-        subject.dns_names.push_back(host.host());
+    {
+        if (!x509::is_dns_name(host))
+        {
+            error << BX_TLS_CERT_INVALID_HOST << std::endl;
+            return console_result::failure;
+        }
+
+        subject.dns_names.push_back(host);
+    }
 
     for (const ip::address& address: ips)
         subject.ip_addresses.push_back(to_bytes(address));

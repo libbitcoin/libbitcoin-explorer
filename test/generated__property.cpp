@@ -2504,7 +2504,7 @@ BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)
     command.set_name_option(name_option);
     BC_REQUIRE_EQUAL(serial(command.get_name_option()), serial(name_option));
 
-    const system::config::endpoints hosts_option{ { "localhost" } };
+    const std::vector<std::string> hosts_option{ { "string" } };
     command.set_hosts_option(hosts_option);
     BC_REQUIRE_EQUAL(serial(command.get_hosts_option()), serial(hosts_option));
 
