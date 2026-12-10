@@ -36,7 +36,7 @@ BC_AUTO_TEST_CASE(sp_spend_encode__invoke__mainnet__okay_output)
 BC_AUTO_TEST_CASE(sp_spend_encode__invoke__invalid_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(sp_spend_encode);
-    command.set_spend_prefix_option({ "" });
+    command.set_spend_prefix_option({ "bC" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_secret_argument({ "9d6ad855ce3417ef84e836892e5a56392bfba05fa5d97ccea30e266f540e08b3" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));

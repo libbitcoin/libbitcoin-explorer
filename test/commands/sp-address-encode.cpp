@@ -66,7 +66,7 @@ BC_AUTO_TEST_CASE(sp_address_encode__invoke__uncompressed_spend_key__failure_err
 BC_AUTO_TEST_CASE(sp_address_encode__invoke__invalid_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(sp_address_encode);
-    command.set_silent_prefix_option({ "" });
+    command.set_silent_prefix_option({ "bC" });
     command.set_scan_key_argument({ "0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4" });
     command.set_spend_key_argument({ "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
