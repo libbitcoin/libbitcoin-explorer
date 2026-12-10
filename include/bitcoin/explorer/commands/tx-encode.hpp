@@ -158,13 +158,8 @@ public:
      * Set variable defaults from configuration variable values.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void set_defaults_from_config(po::variables_map& variables)
+    virtual void set_defaults_from_config(po::variables_map&)
     {
-        const auto& option_version = variables["version"];
-        if (option_version.empty() || option_version.defaulted())
-        {
-            option_.version = get_wallet_transaction_version_setting();
-        }
     }
 
     /**

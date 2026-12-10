@@ -58,6 +58,9 @@ public:
         system::chain::selection network,
         const std::function<bool(const std::string&)>& configured);
 
+    /// The rule fork flags of the instance forks settings.
+    static uint32_t configured_flags(const command& instance);
+
 protected:
     /// Specified network governs, otherwise configuration.
     virtual void select_network();

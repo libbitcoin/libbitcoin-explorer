@@ -93,6 +93,80 @@ void parser::root_paths()
         relative(instance_.get_server_key_path_setting()));
 }
 
+struct fork_setting
+{
+    const char* name;
+    bool system::forks::* member;
+    bool (command::* get)() const;
+    void (command::* set)(bool);
+};
+
+#define FORK_SETTING(name) \
+{ "forks." #name, &system::forks::name, &command::get_forks_##name##_setting, \
+    &command::set_forks_##name##_setting }
+
+static const std::array<fork_setting, 28> fork_settings
+{ {
+    FORK_SETTING(difficult
+),
+    FORK_SETTING(retarget
+),
+    FORK_SETTING(bip16
+),
+    FORK_SETTING(bip30
+),
+    FORK_SETTING(bip34
+),
+    FORK_SETTING(bip42
+),
+    FORK_SETTING(bip66
+),
+    FORK_SETTING(bip65
+),
+    FORK_SETTING(bip90
+),
+    FORK_SETTING(bip68
+),
+    FORK_SETTING(bip112
+),
+    FORK_SETTING(bip113
+),
+    FORK_SETTING(bip141
+),
+    FORK_SETTING(bip143
+),
+    FORK_SETTING(bip147
+),
+    FORK_SETTING(bip341
+),
+    FORK_SETTING(bip342
+),
+    FORK_SETTING(bip54_timewarp
+),
+    FORK_SETTING(bip54_timespan
+),
+    FORK_SETTING(bip54_sigops
+),
+    FORK_SETTING(bip54_txsize
+),
+    FORK_SETTING(bip54_coinbase
+),
+    FORK_SETTING(time_warp_patch
+),
+    FORK_SETTING(block_storm_patch
+),
+    FORK_SETTING(signet
+),
+    FORK_SETTING(ltc_time_warp_patch
+),
+    FORK_SETTING(ltc_retarget_overflow_patch
+),
+    FORK_SETTING(ltc_scrypt_proof_of_work
+)
+} };
+
+#undef FORK_SETTING
+
 void parser::set_network_defaults(command& instance,
     chain::selection network,
     const std::function<bool(const std::string&)>& configured)
@@ -130,8 +204,22 @@ void parser::set_network_defaults(command& instance,
     if (!configured("prefix.hd_public"))
         instance.set_prefix_hd_public_setting(prefix.hd.pub);
 
-    if (!configured("wallet.coin_type"))
-        instance.set_wallet_coin_type_setting(prefix.coin);
+    if (!configured("prefix.coin"))
+        instance.set_prefix_coin_setting(prefix.coin);
+
+    const auto forks = system::settings{ network }.forks;
+    for (const auto& fork: fork_settings)
+        if (!configured(fork.name))
+            (instance.*fork.set)(forks.*fork.member);
+}
+
+uint32_t parser::configured_flags(const command& instance)
+{
+    system::forks forks{};
+    for (const auto& fork: fork_settings)
+        forks.*fork.member = (instance.*fork.get)();
+
+    return chain::chain_state::configured_flags(forks);
 }
 
 void parser::select_network()

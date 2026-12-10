@@ -20,6 +20,7 @@
 
 #include <bitcoin/system.hpp>
 #include <bitcoin/explorer/define.hpp>
+#include <bitcoin/explorer/parser.hpp>
 
 namespace libbitcoin {
 namespace explorer {
@@ -32,7 +33,9 @@ console_result script_decode::invoke(std::ostream& output, std::ostream&)
 {
     // Bound parameters.
     const auto& base16 = get_base16_argument();
-    const auto& rule_fork_flags = get_flags_option();
+    const auto& option = get_variables()["flags"];
+    const auto rule_fork_flags = option.empty() ?
+        explorer::parser::configured_flags(*this) : get_flags_option();
 
     // Any array of bytes produces a valid script.
     output << script(base16).to_string(rule_fork_flags) << std::endl;

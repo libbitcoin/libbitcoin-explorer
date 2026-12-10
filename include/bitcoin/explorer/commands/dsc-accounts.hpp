@@ -173,7 +173,7 @@ public:
         const auto& option_coin = variables["coin"];
         if (option_coin.empty() || option_coin.defaulted())
         {
-            option_.coin = get_wallet_coin_type_setting();
+            option_.coin = get_prefix_coin_setting();
         }
 
         const auto& option_secret_version = variables["secret_version"];

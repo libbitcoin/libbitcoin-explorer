@@ -32,6 +32,37 @@
     <setting name="network" type="selection" description="The network of the defaults (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to {}." />
   </configuration>
 
+  <configuration section="forks">
+    <setting name="difficult" type="bool" description="Require difficult blocks, defaults to {}." />
+    <setting name="retarget" type="bool" description="Retarget difficulty, defaults to {}." />
+    <setting name="bip16" type="bool" description="Add pay-to-script-hash processing, defaults to {} (soft fork)." />
+    <setting name="bip30" type="bool" description="Disallow collision of unspent transaction hashes, defaults to {} (soft fork)." />
+    <setting name="bip34" type="bool" description="Require coinbase input includes block height, defaults to {} (soft fork)." />
+    <setting name="bip42" type="bool" description="Finite monetary supply, defaults to {} (soft fork)." />
+    <setting name="bip66" type="bool" description="Require strict signature encoding, defaults to {} (soft fork)." />
+    <setting name="bip65" type="bool" description="Add check-locktime-verify op code, defaults to {} (soft fork)." />
+    <setting name="bip90" type="bool" description="Freeze bip34, bip65, and bip66 activation at the bip90 heights, defaults to {} (hard fork)." />
+    <setting name="bip68" type="bool" description="Add relative locktime enforcement, defaults to {} (soft fork)." />
+    <setting name="bip112" type="bool" description="Add check-sequence-verify op code, defaults to {} (soft fork)." />
+    <setting name="bip113" type="bool" description="Use median time past for locktime, defaults to {} (soft fork)." />
+    <setting name="bip141" type="bool" description="Segregated witness consensus layer, defaults to {} (soft fork)." />
+    <setting name="bip143" type="bool" description="Witness version 0 (segwit), defaults to {} (soft fork)." />
+    <setting name="bip147" type="bool" description="Prevent dummy value malleability, defaults to {} (soft fork)." />
+    <setting name="bip341" type="bool" description="Witness version 1 (taproot), defaults to {} (soft fork)." />
+    <setting name="bip342" type="bool" description="Validation of taproot script, defaults to {} (soft fork)." />
+    <setting name="bip54_timewarp" type="bool" description="Limit timestamp regression on retarget blocks, defaults to {} (soft fork)." />
+    <setting name="bip54_timespan" type="bool" description="Require non-negative retarget timespans, defaults to {} (soft fork)." />
+    <setting name="bip54_sigops" type="bool" description="Limit legacy signature operations per transaction, defaults to {} (soft fork)." />
+    <setting name="bip54_txsize" type="bool" description="Disallow 64 byte witness-stripped transactions, defaults to {} (soft fork)." />
+    <setting name="bip54_coinbase" type="bool" description="Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)." />
+    <setting name="time_warp_patch" type="bool" description="Assume time_warp_patch activation if enabled, defaults to {} (testnet4)." />
+    <setting name="block_storm_patch" type="bool" description="Assume block_storm_patch activation if enabled, defaults to {} (testnet4)." />
+    <setting name="signet" type="bool" description="Require signet block solutions, defaults to {} (signet)." />
+    <setting name="ltc_time_warp_patch" type="bool" description="Fix time warp bug, defaults to {} (litecoin)." />
+    <setting name="ltc_retarget_overflow_patch" type="bool" description="Fix target overflow for very low difficulty, defaults to {} (litecoin)." />
+    <setting name="ltc_scrypt_proof_of_work" type="bool" description="Use scrypt hashing for proof of work, defaults to {} (litecoin)." />
+  </configuration>
+
   <configuration section="prefix">
     <setting name="p2kh" type="byte" description="The pay-to-public-key-hash address prefix, defaults to {}." />
     <setting name="p2sh" type="byte" description="The pay-to-script-hash address prefix, defaults to {}." />
@@ -42,13 +73,7 @@
     <setting name="silent_spend" type="witness_prefix" description="The silent payment spend key prefix, defaults to {}." />
     <setting name="hd_private" type="uint32_t" description="The extended private key prefix, defaults to {}." />
     <setting name="hd_public" type="uint32_t" description="The extended public key prefix, defaults to {}." />
-  </configuration>
-
-  <configuration section="wallet">
-    <setting name="witness_version" type="byte" description="The witness version, defaults to 0." />
-    <setting name="coin_type" type="uint32_t" description="The BIP44 coin type, defaults to {}." />
-    <setting name="transaction_version" type="uint32_t" default="1" description="The transaction version, defaults to 1." />
-    <setting name="rule_fork_flags" type="uint32_t" default="4294967295" description="The rule fork flags, defaults to all (4294967295)." />
+    <setting name="coin" type="uint32_t" description="The BIP44 coin type, defaults to {}." />
   </configuration>
 
   <configuration section="server">
@@ -157,7 +182,7 @@
   </command>
 
   <command symbol="bech32-encode" output="witness_address" category="ENCODING" description="Encode a Base16 witness program with a prefix and version as a bech32 witness address, bech32m for version 1 and above.">
-    <option name="version" type="byte" configuration="wallet.witness_version" description="The desired witness version, between 0 and 16, defaults to 0." />
+    <option name="version" type="byte" default="0" description="The desired witness version, between 0 and 16, defaults to 0." />
     <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="PROGRAM" stdin="true" type="base16" description="The Base16 witness program to encode. If not specified the value is read from STDIN." />
     <define name="BX_BECH32_ENCODE_SHORT_PROGRAM" value="The program is too short." />
@@ -209,7 +234,7 @@
 
   <command symbol="dsc-accounts" output="json" category="WALLET" description="List the watch-only accounts that a BIP39 or Electrum mnemonic, or a HD (BIP32 or SLIP-132) key, may represent, as JSON with the receive and change descriptors of each. A BIP39 mnemonic yields its BIP44, BIP49, BIP84 and BIP86 accounts, an Electrum mnemonic its own account, a SLIP-132 key its own script type and a BIP32 key each single key script type. Account discovery requires the chain and is not performed.">
     <option name="account" type="uint32_t" description="The account index of a BIP39 mnemonic, defaults to 0." />
-    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to that of the network." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="prefix.coin" description="The BIP44 coin type, defaults to that of the network." />
     <option name="passphrase" type="string" description="An optional passphrase for a mnemonic." />
     <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
@@ -826,7 +851,7 @@
 
   <command symbol="hd-to-account" output="json" category="WALLET" description="Derive the BIP44, BIP49, BIP84 or BIP86 account m/purpose'/coin'/account' of a HD (BIP32) master private key, as JSON with its SLIP-132 public key and its receive and change descriptors. The master key of a BIP39 mnemonic is the hd-new key of its mnemonic-to-seed seed.">
     <option name="account" type="uint32_t" description="The account index, defaults to 0." />
-    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to that of the network." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="prefix.coin" description="The BIP44 coin type, defaults to that of the network." />
     <option name="purpose" type="uint32_t" default="84" description="The purpose, 44 (p2pkh), 49 (p2sh-p2wpkh), 84 (p2wpkh) or 86 (p2tr), defaults to 84." />
     <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
     <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
@@ -974,7 +999,7 @@
 
   <command symbol="script-decode" formerly="showscript" output="string" multipleX="true" category="TRANSACTION" description="Decode a script to plain text tokens.">
     <argument name="BASE16" fileX="true" stdin="true" type="base16" description="The Base16 script. If not specified the script is read from STDIN."/>
-    <option name="flags" type="uint32_t" configuration="wallet.rule_fork_flags" description="The rule fork flags, defaults to all (4294967295)." />
+    <option name="flags" type="uint32_t" description="The rule fork flags, defaults to those of the configured forks." />
   </command>
 
   <command symbol="script-encode" formerly="rawscript" output="base16" category="TRANSACTION" description="Base16 encode a plain text script.">
@@ -1189,7 +1214,7 @@
 
   <command symbol="tx-encode" output="transaction" category="TRANSACTION" description="Encode an unsigned transaction as Base16.">
     <option name="lock_time" type="uint32_t" description="The transaction lock time." />
-    <option name="version" type="uint32_t" configuration="wallet.transaction_version" description="The transaction version, defaults to 1." />
+    <option name="version" type="uint32_t" default="1" description="The transaction version, defaults to 1." />
     <option name="input" multiple="true" type="input" description="The set of transaction inputs encoded as TXHASH:INDEX:SEQUENCE. TXHASH is a Base16 transaction hash. INDEX is the 32 bit index of the output being spent. SEQUENCE is the optional 32 bit input sequence and defaults to the maximum value." />
     <option name="output" multiple="true" type="output" description="The set of transaction outputs encoded as SCRIPT:SATOSHI. SCRIPT is the output script. SATOSHI is the 64 bit spend amount in satoshi." />
     <define name="BX_TX_ENCODE_INVALID_OUTPUT" value="An output is not valid." />

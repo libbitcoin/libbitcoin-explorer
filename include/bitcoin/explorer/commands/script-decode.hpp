@@ -134,8 +134,8 @@ public:
         )
         (
             "flags,f",
-            value<uint32_t>(&option_.flags)->default_value(4294967295),
-            "The rule fork flags, defaults to all (4294967295)."
+            value<uint32_t>(&option_.flags),
+            "The rule fork flags, defaults to those of the configured forks."
         )
         (
             "BASE16",
@@ -150,13 +150,8 @@ public:
      * Set variable defaults from configuration variable values.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void set_defaults_from_config(po::variables_map& variables)
+    virtual void set_defaults_from_config(po::variables_map&)
     {
-        const auto& option_flags = variables["flags"];
-        if (option_flags.empty() || option_flags.defaulted())
-        {
-            option_.flags = get_wallet_rule_fork_flags_setting();
-        }
     }
 
     /**

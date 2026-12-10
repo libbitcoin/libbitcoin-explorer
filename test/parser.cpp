@@ -210,7 +210,7 @@ BC_AUTO_TEST_CASE(parser__parse__no_network__mainnet_defaults)
     BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bc");
     BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "spscan");
     BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 76067358u);
-    BC_REQUIRE_EQUAL(command.get_wallet_coin_type_setting(), 0u);
+    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 0u);
 }
 
 BC_AUTO_TEST_CASE(parser__parse__network_option__network_defaults)
@@ -231,7 +231,7 @@ BC_AUTO_TEST_CASE(parser__parse__network_option__network_defaults)
     BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_spend_setting() }, "tspspend");
     BC_REQUIRE_EQUAL(command.get_prefix_hd_private_setting(), 70615956u);
     BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 70617039u);
-    BC_REQUIRE_EQUAL(command.get_wallet_coin_type_setting(), 1u);
+    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 1u);
 }
 
 BC_AUTO_TEST_CASE(parser__parse__network_shortcut__network_defaults)

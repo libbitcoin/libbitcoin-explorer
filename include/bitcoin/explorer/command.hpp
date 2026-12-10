@@ -187,6 +187,146 @@ public:
             "The network of the defaults (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to {}."
         )
         (
+            "forks.difficult",
+            po::setting(&setting_.forks.difficult),
+            "Require difficult blocks, defaults to {}."
+        )
+        (
+            "forks.retarget",
+            po::setting(&setting_.forks.retarget),
+            "Retarget difficulty, defaults to {}."
+        )
+        (
+            "forks.bip16",
+            po::setting(&setting_.forks.bip16),
+            "Add pay-to-script-hash processing, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip30",
+            po::setting(&setting_.forks.bip30),
+            "Disallow collision of unspent transaction hashes, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip34",
+            po::setting(&setting_.forks.bip34),
+            "Require coinbase input includes block height, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip42",
+            po::setting(&setting_.forks.bip42),
+            "Finite monetary supply, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip66",
+            po::setting(&setting_.forks.bip66),
+            "Require strict signature encoding, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip65",
+            po::setting(&setting_.forks.bip65),
+            "Add check-locktime-verify op code, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip90",
+            po::setting(&setting_.forks.bip90),
+            "Freeze bip34, bip65, and bip66 activation at the bip90 heights, defaults to {} (hard fork)."
+        )
+        (
+            "forks.bip68",
+            po::setting(&setting_.forks.bip68),
+            "Add relative locktime enforcement, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip112",
+            po::setting(&setting_.forks.bip112),
+            "Add check-sequence-verify op code, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip113",
+            po::setting(&setting_.forks.bip113),
+            "Use median time past for locktime, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip141",
+            po::setting(&setting_.forks.bip141),
+            "Segregated witness consensus layer, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip143",
+            po::setting(&setting_.forks.bip143),
+            "Witness version 0 (segwit), defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip147",
+            po::setting(&setting_.forks.bip147),
+            "Prevent dummy value malleability, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip341",
+            po::setting(&setting_.forks.bip341),
+            "Witness version 1 (taproot), defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip342",
+            po::setting(&setting_.forks.bip342),
+            "Validation of taproot script, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip54_timewarp",
+            po::setting(&setting_.forks.bip54_timewarp),
+            "Limit timestamp regression on retarget blocks, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip54_timespan",
+            po::setting(&setting_.forks.bip54_timespan),
+            "Require non-negative retarget timespans, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip54_sigops",
+            po::setting(&setting_.forks.bip54_sigops),
+            "Limit legacy signature operations per transaction, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip54_txsize",
+            po::setting(&setting_.forks.bip54_txsize),
+            "Disallow 64 byte witness-stripped transactions, defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip54_coinbase",
+            po::setting(&setting_.forks.bip54_coinbase),
+            "Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)."
+        )
+        (
+            "forks.time_warp_patch",
+            po::setting(&setting_.forks.time_warp_patch),
+            "Assume time_warp_patch activation if enabled, defaults to {} (testnet4)."
+        )
+        (
+            "forks.block_storm_patch",
+            po::setting(&setting_.forks.block_storm_patch),
+            "Assume block_storm_patch activation if enabled, defaults to {} (testnet4)."
+        )
+        (
+            "forks.signet",
+            po::setting(&setting_.forks.signet),
+            "Require signet block solutions, defaults to {} (signet)."
+        )
+        (
+            "forks.ltc_time_warp_patch",
+            po::setting(&setting_.forks.ltc_time_warp_patch),
+            "Fix time warp bug, defaults to {} (litecoin)."
+        )
+        (
+            "forks.ltc_retarget_overflow_patch",
+            po::setting(&setting_.forks.ltc_retarget_overflow_patch),
+            "Fix target overflow for very low difficulty, defaults to {} (litecoin)."
+        )
+        (
+            "forks.ltc_scrypt_proof_of_work",
+            po::setting(&setting_.forks.ltc_scrypt_proof_of_work),
+            "Use scrypt hashing for proof of work, defaults to {} (litecoin)."
+        )
+        (
             "prefix.p2kh",
             po::setting(&setting_.prefix.p2kh),
             "The pay-to-public-key-hash address prefix, defaults to {}."
@@ -232,24 +372,9 @@ public:
             "The extended public key prefix, defaults to {}."
         )
         (
-            "wallet.witness_version",
-            po::setting(&setting_.wallet.witness_version),
-            "The witness version, defaults to 0."
-        )
-        (
-            "wallet.coin_type",
-            po::setting(&setting_.wallet.coin_type),
+            "prefix.coin",
+            po::setting(&setting_.prefix.coin),
             "The BIP44 coin type, defaults to {}."
-        )
-        (
-            "wallet.transaction_version",
-            po::setting(&setting_.wallet.transaction_version)->default_value(1),
-            "The transaction version, defaults to 1."
-        )
-        (
-            "wallet.rule_fork_flags",
-            po::setting(&setting_.wallet.rule_fork_flags)->default_value(4294967295),
-            "The rule fork flags, defaults to all (4294967295)."
         )
         (
             "server.url",
@@ -377,6 +502,454 @@ public:
     virtual void set_bitcoin_network_setting(system::config::selection value)
     {
         setting_.bitcoin.network = value;
+    }
+
+    /**
+     * Get the value of the forks.difficult setting.
+     */
+    virtual bool get_forks_difficult_setting() const
+    {
+        return setting_.forks.difficult;
+    }
+
+    /**
+     * Set the value of the forks.difficult setting.
+     */
+    virtual void set_forks_difficult_setting(bool value)
+    {
+        setting_.forks.difficult = value;
+    }
+
+    /**
+     * Get the value of the forks.retarget setting.
+     */
+    virtual bool get_forks_retarget_setting() const
+    {
+        return setting_.forks.retarget;
+    }
+
+    /**
+     * Set the value of the forks.retarget setting.
+     */
+    virtual void set_forks_retarget_setting(bool value)
+    {
+        setting_.forks.retarget = value;
+    }
+
+    /**
+     * Get the value of the forks.bip16 setting.
+     */
+    virtual bool get_forks_bip16_setting() const
+    {
+        return setting_.forks.bip16;
+    }
+
+    /**
+     * Set the value of the forks.bip16 setting.
+     */
+    virtual void set_forks_bip16_setting(bool value)
+    {
+        setting_.forks.bip16 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip30 setting.
+     */
+    virtual bool get_forks_bip30_setting() const
+    {
+        return setting_.forks.bip30;
+    }
+
+    /**
+     * Set the value of the forks.bip30 setting.
+     */
+    virtual void set_forks_bip30_setting(bool value)
+    {
+        setting_.forks.bip30 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip34 setting.
+     */
+    virtual bool get_forks_bip34_setting() const
+    {
+        return setting_.forks.bip34;
+    }
+
+    /**
+     * Set the value of the forks.bip34 setting.
+     */
+    virtual void set_forks_bip34_setting(bool value)
+    {
+        setting_.forks.bip34 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip42 setting.
+     */
+    virtual bool get_forks_bip42_setting() const
+    {
+        return setting_.forks.bip42;
+    }
+
+    /**
+     * Set the value of the forks.bip42 setting.
+     */
+    virtual void set_forks_bip42_setting(bool value)
+    {
+        setting_.forks.bip42 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip66 setting.
+     */
+    virtual bool get_forks_bip66_setting() const
+    {
+        return setting_.forks.bip66;
+    }
+
+    /**
+     * Set the value of the forks.bip66 setting.
+     */
+    virtual void set_forks_bip66_setting(bool value)
+    {
+        setting_.forks.bip66 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip65 setting.
+     */
+    virtual bool get_forks_bip65_setting() const
+    {
+        return setting_.forks.bip65;
+    }
+
+    /**
+     * Set the value of the forks.bip65 setting.
+     */
+    virtual void set_forks_bip65_setting(bool value)
+    {
+        setting_.forks.bip65 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip90 setting.
+     */
+    virtual bool get_forks_bip90_setting() const
+    {
+        return setting_.forks.bip90;
+    }
+
+    /**
+     * Set the value of the forks.bip90 setting.
+     */
+    virtual void set_forks_bip90_setting(bool value)
+    {
+        setting_.forks.bip90 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip68 setting.
+     */
+    virtual bool get_forks_bip68_setting() const
+    {
+        return setting_.forks.bip68;
+    }
+
+    /**
+     * Set the value of the forks.bip68 setting.
+     */
+    virtual void set_forks_bip68_setting(bool value)
+    {
+        setting_.forks.bip68 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip112 setting.
+     */
+    virtual bool get_forks_bip112_setting() const
+    {
+        return setting_.forks.bip112;
+    }
+
+    /**
+     * Set the value of the forks.bip112 setting.
+     */
+    virtual void set_forks_bip112_setting(bool value)
+    {
+        setting_.forks.bip112 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip113 setting.
+     */
+    virtual bool get_forks_bip113_setting() const
+    {
+        return setting_.forks.bip113;
+    }
+
+    /**
+     * Set the value of the forks.bip113 setting.
+     */
+    virtual void set_forks_bip113_setting(bool value)
+    {
+        setting_.forks.bip113 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip141 setting.
+     */
+    virtual bool get_forks_bip141_setting() const
+    {
+        return setting_.forks.bip141;
+    }
+
+    /**
+     * Set the value of the forks.bip141 setting.
+     */
+    virtual void set_forks_bip141_setting(bool value)
+    {
+        setting_.forks.bip141 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip143 setting.
+     */
+    virtual bool get_forks_bip143_setting() const
+    {
+        return setting_.forks.bip143;
+    }
+
+    /**
+     * Set the value of the forks.bip143 setting.
+     */
+    virtual void set_forks_bip143_setting(bool value)
+    {
+        setting_.forks.bip143 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip147 setting.
+     */
+    virtual bool get_forks_bip147_setting() const
+    {
+        return setting_.forks.bip147;
+    }
+
+    /**
+     * Set the value of the forks.bip147 setting.
+     */
+    virtual void set_forks_bip147_setting(bool value)
+    {
+        setting_.forks.bip147 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip341 setting.
+     */
+    virtual bool get_forks_bip341_setting() const
+    {
+        return setting_.forks.bip341;
+    }
+
+    /**
+     * Set the value of the forks.bip341 setting.
+     */
+    virtual void set_forks_bip341_setting(bool value)
+    {
+        setting_.forks.bip341 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip342 setting.
+     */
+    virtual bool get_forks_bip342_setting() const
+    {
+        return setting_.forks.bip342;
+    }
+
+    /**
+     * Set the value of the forks.bip342 setting.
+     */
+    virtual void set_forks_bip342_setting(bool value)
+    {
+        setting_.forks.bip342 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip54_timewarp setting.
+     */
+    virtual bool get_forks_bip54_timewarp_setting() const
+    {
+        return setting_.forks.bip54_timewarp;
+    }
+
+    /**
+     * Set the value of the forks.bip54_timewarp setting.
+     */
+    virtual void set_forks_bip54_timewarp_setting(bool value)
+    {
+        setting_.forks.bip54_timewarp = value;
+    }
+
+    /**
+     * Get the value of the forks.bip54_timespan setting.
+     */
+    virtual bool get_forks_bip54_timespan_setting() const
+    {
+        return setting_.forks.bip54_timespan;
+    }
+
+    /**
+     * Set the value of the forks.bip54_timespan setting.
+     */
+    virtual void set_forks_bip54_timespan_setting(bool value)
+    {
+        setting_.forks.bip54_timespan = value;
+    }
+
+    /**
+     * Get the value of the forks.bip54_sigops setting.
+     */
+    virtual bool get_forks_bip54_sigops_setting() const
+    {
+        return setting_.forks.bip54_sigops;
+    }
+
+    /**
+     * Set the value of the forks.bip54_sigops setting.
+     */
+    virtual void set_forks_bip54_sigops_setting(bool value)
+    {
+        setting_.forks.bip54_sigops = value;
+    }
+
+    /**
+     * Get the value of the forks.bip54_txsize setting.
+     */
+    virtual bool get_forks_bip54_txsize_setting() const
+    {
+        return setting_.forks.bip54_txsize;
+    }
+
+    /**
+     * Set the value of the forks.bip54_txsize setting.
+     */
+    virtual void set_forks_bip54_txsize_setting(bool value)
+    {
+        setting_.forks.bip54_txsize = value;
+    }
+
+    /**
+     * Get the value of the forks.bip54_coinbase setting.
+     */
+    virtual bool get_forks_bip54_coinbase_setting() const
+    {
+        return setting_.forks.bip54_coinbase;
+    }
+
+    /**
+     * Set the value of the forks.bip54_coinbase setting.
+     */
+    virtual void set_forks_bip54_coinbase_setting(bool value)
+    {
+        setting_.forks.bip54_coinbase = value;
+    }
+
+    /**
+     * Get the value of the forks.time_warp_patch setting.
+     */
+    virtual bool get_forks_time_warp_patch_setting() const
+    {
+        return setting_.forks.time_warp_patch;
+    }
+
+    /**
+     * Set the value of the forks.time_warp_patch setting.
+     */
+    virtual void set_forks_time_warp_patch_setting(bool value)
+    {
+        setting_.forks.time_warp_patch = value;
+    }
+
+    /**
+     * Get the value of the forks.block_storm_patch setting.
+     */
+    virtual bool get_forks_block_storm_patch_setting() const
+    {
+        return setting_.forks.block_storm_patch;
+    }
+
+    /**
+     * Set the value of the forks.block_storm_patch setting.
+     */
+    virtual void set_forks_block_storm_patch_setting(bool value)
+    {
+        setting_.forks.block_storm_patch = value;
+    }
+
+    /**
+     * Get the value of the forks.signet setting.
+     */
+    virtual bool get_forks_signet_setting() const
+    {
+        return setting_.forks.signet;
+    }
+
+    /**
+     * Set the value of the forks.signet setting.
+     */
+    virtual void set_forks_signet_setting(bool value)
+    {
+        setting_.forks.signet = value;
+    }
+
+    /**
+     * Get the value of the forks.ltc_time_warp_patch setting.
+     */
+    virtual bool get_forks_ltc_time_warp_patch_setting() const
+    {
+        return setting_.forks.ltc_time_warp_patch;
+    }
+
+    /**
+     * Set the value of the forks.ltc_time_warp_patch setting.
+     */
+    virtual void set_forks_ltc_time_warp_patch_setting(bool value)
+    {
+        setting_.forks.ltc_time_warp_patch = value;
+    }
+
+    /**
+     * Get the value of the forks.ltc_retarget_overflow_patch setting.
+     */
+    virtual bool get_forks_ltc_retarget_overflow_patch_setting() const
+    {
+        return setting_.forks.ltc_retarget_overflow_patch;
+    }
+
+    /**
+     * Set the value of the forks.ltc_retarget_overflow_patch setting.
+     */
+    virtual void set_forks_ltc_retarget_overflow_patch_setting(bool value)
+    {
+        setting_.forks.ltc_retarget_overflow_patch = value;
+    }
+
+    /**
+     * Get the value of the forks.ltc_scrypt_proof_of_work setting.
+     */
+    virtual bool get_forks_ltc_scrypt_proof_of_work_setting() const
+    {
+        return setting_.forks.ltc_scrypt_proof_of_work;
+    }
+
+    /**
+     * Set the value of the forks.ltc_scrypt_proof_of_work setting.
+     */
+    virtual void set_forks_ltc_scrypt_proof_of_work_setting(bool value)
+    {
+        setting_.forks.ltc_scrypt_proof_of_work = value;
     }
 
     /**
@@ -524,67 +1097,19 @@ public:
     }
 
     /**
-     * Get the value of the wallet.witness_version setting.
+     * Get the value of the prefix.coin setting.
      */
-    virtual explorer::config::byte get_wallet_witness_version_setting() const
+    virtual uint32_t get_prefix_coin_setting() const
     {
-        return setting_.wallet.witness_version;
+        return setting_.prefix.coin;
     }
 
     /**
-     * Set the value of the wallet.witness_version setting.
+     * Set the value of the prefix.coin setting.
      */
-    virtual void set_wallet_witness_version_setting(explorer::config::byte value)
+    virtual void set_prefix_coin_setting(uint32_t value)
     {
-        setting_.wallet.witness_version = value;
-    }
-
-    /**
-     * Get the value of the wallet.coin_type setting.
-     */
-    virtual uint32_t get_wallet_coin_type_setting() const
-    {
-        return setting_.wallet.coin_type;
-    }
-
-    /**
-     * Set the value of the wallet.coin_type setting.
-     */
-    virtual void set_wallet_coin_type_setting(uint32_t value)
-    {
-        setting_.wallet.coin_type = value;
-    }
-
-    /**
-     * Get the value of the wallet.transaction_version setting.
-     */
-    virtual uint32_t get_wallet_transaction_version_setting() const
-    {
-        return setting_.wallet.transaction_version;
-    }
-
-    /**
-     * Set the value of the wallet.transaction_version setting.
-     */
-    virtual void set_wallet_transaction_version_setting(uint32_t value)
-    {
-        setting_.wallet.transaction_version = value;
-    }
-
-    /**
-     * Get the value of the wallet.rule_fork_flags setting.
-     */
-    virtual uint32_t get_wallet_rule_fork_flags_setting() const
-    {
-        return setting_.wallet.rule_fork_flags;
-    }
-
-    /**
-     * Set the value of the wallet.rule_fork_flags setting.
-     */
-    virtual void set_wallet_rule_fork_flags_setting(uint32_t value)
-    {
-        setting_.wallet.rule_fork_flags = value;
+        setting_.prefix.coin = value;
     }
 
     /**
@@ -772,6 +1297,70 @@ private:
             system::config::selection network;
         } bitcoin;
 
+        struct forks
+        {
+            forks()
+              : difficult(),
+                retarget(),
+                bip16(),
+                bip30(),
+                bip34(),
+                bip42(),
+                bip66(),
+                bip65(),
+                bip90(),
+                bip68(),
+                bip112(),
+                bip113(),
+                bip141(),
+                bip143(),
+                bip147(),
+                bip341(),
+                bip342(),
+                bip54_timewarp(),
+                bip54_timespan(),
+                bip54_sigops(),
+                bip54_txsize(),
+                bip54_coinbase(),
+                time_warp_patch(),
+                block_storm_patch(),
+                signet(),
+                ltc_time_warp_patch(),
+                ltc_retarget_overflow_patch(),
+                ltc_scrypt_proof_of_work()
+            {
+            }
+
+            bool difficult;
+            bool retarget;
+            bool bip16;
+            bool bip30;
+            bool bip34;
+            bool bip42;
+            bool bip66;
+            bool bip65;
+            bool bip90;
+            bool bip68;
+            bool bip112;
+            bool bip113;
+            bool bip141;
+            bool bip143;
+            bool bip147;
+            bool bip341;
+            bool bip342;
+            bool bip54_timewarp;
+            bool bip54_timespan;
+            bool bip54_sigops;
+            bool bip54_txsize;
+            bool bip54_coinbase;
+            bool time_warp_patch;
+            bool block_storm_patch;
+            bool signet;
+            bool ltc_time_warp_patch;
+            bool ltc_retarget_overflow_patch;
+            bool ltc_scrypt_proof_of_work;
+        } forks;
+
         struct prefix
         {
             prefix()
@@ -783,7 +1372,8 @@ private:
                 silent_scan(),
                 silent_spend(),
                 hd_private(),
-                hd_public()
+                hd_public(),
+                coin()
             {
             }
 
@@ -796,23 +1386,8 @@ private:
             explorer::config::witness_prefix silent_spend;
             uint32_t hd_private;
             uint32_t hd_public;
+            uint32_t coin;
         } prefix;
-
-        struct wallet
-        {
-            wallet()
-              : witness_version(),
-                coin_type(),
-                transaction_version(),
-                rule_fork_flags()
-            {
-            }
-
-            explorer::config::byte witness_version;
-            uint32_t coin_type;
-            uint32_t transaction_version;
-            uint32_t rule_fork_flags;
-        } wallet;
 
         struct server
         {
@@ -840,8 +1415,8 @@ private:
 
         setting()
           : bitcoin(),
+            forks(),
             prefix(),
-            wallet(),
             server()
         {
         }

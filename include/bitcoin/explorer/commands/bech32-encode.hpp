@@ -139,7 +139,7 @@ public:
         )
         (
             "version,v",
-            value<explorer::config::byte>(&option_.version),
+            value<explorer::config::byte>(&option_.version)->default_value(0),
             "The desired witness version, between 0 and 16, defaults to 0."
         )
         (
@@ -162,12 +162,6 @@ public:
      */
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
-        const auto& option_version = variables["version"];
-        if (option_version.empty() || option_version.defaulted())
-        {
-            option_.version = get_wallet_witness_version_setting();
-        }
-
         const auto& argument_prefix = variables["prefix"];
         if (argument_prefix.empty() || argument_prefix.defaulted())
         {
