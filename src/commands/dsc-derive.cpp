@@ -86,7 +86,6 @@ console_result dsc_derive::invoke(std::ostream& output,
     const auto count = get_count_option();
     const auto& instance = descriptor;
 
-
     ec_secret scan{};
     ec_compressed spend{};
     if (instance.silent_keys(scan, spend))

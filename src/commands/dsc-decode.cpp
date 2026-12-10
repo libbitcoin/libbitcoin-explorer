@@ -63,7 +63,6 @@ console_result dsc_decode::invoke(std::ostream& output, std::ostream&)
 {
     const auto& instance = descriptor;
 
-
     json::object out
     {
         { "descriptor", instance.encoded() },
