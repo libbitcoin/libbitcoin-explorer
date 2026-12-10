@@ -29,15 +29,15 @@ on:
       include-symbols:
         description: >
           Symbol production for all builds.
-          "default" = use each target's matrix setting;
+          "matrix-declared" = use each target's matrix setting;
           "true" / "false" override every target.
         required: false
         type: choice
         options:
-          - default
+          - "matrix-declared"
           - "true"
           - "false"
-        default: default
+        default: false
       trust-cache:
         description: "Execute with hard failure on any cache miss."
         type: boolean
@@ -198,7 +198,7 @@ jobs:
       project:                ${{ matrix.project }}
       program:                ${{ matrix.program }}
       deployment-target:      ${{ matrix.deployment-target }}
-      include-symbols:        ${{ github.event.inputs.include-symbols == 'default' && matrix.include-symbols || github.event.inputs.include-symbols == 'true' }}
+      include-symbols:        ${{ github.event.inputs.include-symbols == 'matrix-declared' && matrix.include-symbols || github.event.inputs.include-symbols == 'true' }}
       ref-explorer:           ${{ needs.validate-tags.outputs.explorer }}
       ref-network:            ${{ needs.validate-tags.outputs.network }}
       ref-system:             ${{ needs.validate-tags.outputs.system }}
