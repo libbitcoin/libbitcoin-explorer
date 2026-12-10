@@ -122,6 +122,7 @@
     <ClCompile Include="..\..\..\..\test\commands\dsc-accounts.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\dsc-decode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\dsc-derive.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\ec-add-points.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-add-secrets.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-add.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ec-decompress.cpp" />
@@ -210,6 +211,14 @@
     <ClCompile Include="..\..\..\..\test\commands\slip39-combine.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\slip39-decode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\slip39-split.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-address-decode.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-address-encode.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-input-hash.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-key-decode.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-label.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-scan-encode.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-shared.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\sp-spend-encode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\stealth-public.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\stealth-secret.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\stealth-shared.cpp" />
@@ -254,6 +263,8 @@
     <ClCompile Include="..\..\..\..\test\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\test\config\share.cpp" />
     <ClCompile Include="..\..\..\..\test\config\sighash.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\silent_address.cpp" />
+    <ClCompile Include="..\..\..\..\test\config\silent_key.cpp" />
     <ClCompile Include="..\..\..\..\test\config\tls_key.cpp" />
     <ClCompile Include="..\..\..\..\test\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\test\define.cpp" />

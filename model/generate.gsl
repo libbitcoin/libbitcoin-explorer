@@ -18,10 +18,11 @@ gsl from "primitives.gsl"
 config_option = "config"
 config_description = get_resource("BX_CONFIG_DESCRIPTION")
 help_description = get_resource("BX_HELP_DESCRIPTION")
+network_description = get_resource("BX_NETWORK_DESCRIPTION")
 
-# Option short names are unique within a command, including config and help.
+# Option short names are unique within a command, including config, help and network.
 for command
-    shortcuts = ",c,h,"
+    shortcuts = ",c,h,n,"
     for option
         short_name = option.shortcut ? first_char(option.name)
         if regexp.match(",$(short_name),", shortcuts)

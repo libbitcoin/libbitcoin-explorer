@@ -119,6 +119,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "COMMAND",
             value<std::string>(&argument_.command),
             "The command for which help is requested."

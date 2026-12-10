@@ -36,6 +36,9 @@ BC_AUTO_TEST_CASE(script_decode__invoke__flags_all__okay_output)
 {
     BX_DECLARE_COMMAND(script_decode);
     command.set_base16_argument({ "b2" });
+    system::options::variables_map variables;
+    variables.emplace("flags", system::options::variable_value{ uint32_t{ 4294967295 }, false, {} });
+    command.set_variables(variables);
     command.set_flags_option(4294967295);
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("checksequenceverify\n");
@@ -45,7 +48,27 @@ BC_AUTO_TEST_CASE(script_decode__invoke__flags_none__okay_output)
 {
     BX_DECLARE_COMMAND(script_decode);
     command.set_base16_argument({ "b2" });
+    system::options::variables_map variables;
+    variables.emplace("flags", system::options::variable_value{ uint32_t{ 0 }, false, {} });
+    command.set_variables(variables);
     command.set_flags_option(0);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("nop3\n");
+}
+
+BC_AUTO_TEST_CASE(script_decode__invoke__forks_bip112__okay_output)
+{
+    BX_DECLARE_COMMAND(script_decode);
+    command.set_base16_argument({ "b2" });
+    command.set_forks_bip112_setting(true);
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("checksequenceverify\n");
+}
+
+BC_AUTO_TEST_CASE(script_decode__invoke__no_forks__okay_output)
+{
+    BX_DECLARE_COMMAND(script_decode);
+    command.set_base16_argument({ "b2" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("nop3\n");
 }

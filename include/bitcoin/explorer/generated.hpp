@@ -48,6 +48,7 @@
 #include <bitcoin/explorer/commands/dsc-decode.hpp>
 #include <bitcoin/explorer/commands/dsc-derive.hpp>
 #include <bitcoin/explorer/commands/ec-add.hpp>
+#include <bitcoin/explorer/commands/ec-add-points.hpp>
 #include <bitcoin/explorer/commands/ec-add-secrets.hpp>
 #include <bitcoin/explorer/commands/ec-decompress.hpp>
 #include <bitcoin/explorer/commands/ec-multiply.hpp>
@@ -178,6 +179,14 @@
 #include <bitcoin/explorer/commands/slip39-combine.hpp>
 #include <bitcoin/explorer/commands/slip39-decode.hpp>
 #include <bitcoin/explorer/commands/slip39-split.hpp>
+#include <bitcoin/explorer/commands/sp-address-decode.hpp>
+#include <bitcoin/explorer/commands/sp-address-encode.hpp>
+#include <bitcoin/explorer/commands/sp-input-hash.hpp>
+#include <bitcoin/explorer/commands/sp-key-decode.hpp>
+#include <bitcoin/explorer/commands/sp-label.hpp>
+#include <bitcoin/explorer/commands/sp-scan-encode.hpp>
+#include <bitcoin/explorer/commands/sp-shared.hpp>
+#include <bitcoin/explorer/commands/sp-spend-encode.hpp>
 #include <bitcoin/explorer/commands/stealth-public.hpp>
 #include <bitcoin/explorer/commands/stealth-secret.hpp>
 #include <bitcoin/explorer/commands/stealth-shared.hpp>
@@ -232,6 +241,8 @@ namespace explorer {
     "'{}' is not a bx command. Enter 'bx help' for a list of commands."
 #define BX_INVALID_PARAMETER \
     "Error: {}"
+#define BX_NETWORK_DESCRIPTION \
+    "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
 #define BX_PRINTER_ARGUMENT_TABLE_HEADER \
     "Arguments (positional):"
 #define BX_PRINTER_DESCRIPTION_FORMAT \

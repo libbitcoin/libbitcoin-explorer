@@ -40,8 +40,8 @@ console_result match_address::invoke(std::ostream& output, std::ostream&)
     };
 
     if (!neutrino::match_filter(filter, get_address_argument(),
-        get_wallet_pay_to_public_key_hash_version_setting(),
-        get_wallet_pay_to_script_hash_version_setting()))
+        get_prefix_p2kh_setting(),
+        get_prefix_p2sh_setting()))
     {
         output << BX_FILTER_MATCH_ADDRESS_FAILURE << std::endl;
         return console_result::invalid;

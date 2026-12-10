@@ -120,6 +120,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "URI",
             value<system::wallet::bitcoin_uri>(&argument_.uri),
             "The Bitcoin URI to decode. The URI should be quoted when entered on the command line. If not specified the URI is read from STDIN."

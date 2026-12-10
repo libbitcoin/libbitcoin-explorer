@@ -12,7 +12,6 @@
     <shorthand name="EK" description="Encrypted Key" />
     <shorthand name="HD" description="Hierarchical Deterministic" />
     <shorthand name="PREVOUT" description="Previous Output" />
-    <shorthand name="PUBKEY" description="EC Public Key" />
     <shorthand name="QRCODE" description="Quick Response Code" />
     <shorthand name="RACE" description="Research in Advanced Communications for Europe" />
     <shorthand name="RIPEMD" description="RACE Integrity Primitives Evaluation Message Digest" />
@@ -29,17 +28,52 @@
   <!-- Configuration file sections. -->
   <!-- IMPORTANT: update the 'settings' command when these change. -->
 
-  <configuration section="wallet">
-    <setting name="witness_version" type="byte" description="The witness version, defaults to 0." />
-    <setting name="witness_address_prefix" type="witness_prefix" default="bc" description="The witness address prefix, defaults to 'bc'." />
-    <setting name="wif_version" type="byte" default="128" description="The wallet import format (WIF) key version, defaults to 128." />
-    <setting name="hd_public_version" type="uint32_t" default="76067358" description="The hierarchical deterministic (HD) public key version, defaults to 76067358." />
-    <setting name="hd_secret_version" type="uint32_t" default="76066276" description="The hierarchical deterministic (HD) private key version, defaults to 76066276." />
-    <setting name="coin_type" type="uint32_t" default="0" description="The BIP44 coin type, defaults to 0." />
-    <setting name="pay_to_public_key_hash_version" type="byte" default="0" description="The pay-to-public-key-hash address version, defaults to 0." />
-    <setting name="pay_to_script_hash_version" type="byte" default="5" description="The pay-to-script-hash address version, defaults to 5." />
-    <setting name="transaction_version" type="uint32_t" default="1" description="The transaction version, defaults to 1." />
-    <setting name="rule_fork_flags" type="uint32_t" default="4294967295" description="The rule fork flags, defaults to all (4294967295)." />
+  <configuration section="bitcoin">
+    <setting name="network" type="selection" description="The network of the defaults (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to {}." />
+  </configuration>
+
+  <configuration section="forks">
+    <setting name="difficult" type="bool" description="Require difficult blocks, defaults to {}." />
+    <setting name="retarget" type="bool" description="Retarget difficulty, defaults to {}." />
+    <setting name="bip16" type="bool" description="Add pay-to-script-hash processing, defaults to {} (soft fork)." />
+    <setting name="bip30" type="bool" description="Disallow collision of unspent transaction hashes, defaults to {} (soft fork)." />
+    <setting name="bip34" type="bool" description="Require coinbase input includes block height, defaults to {} (soft fork)." />
+    <setting name="bip42" type="bool" description="Finite monetary supply, defaults to {} (soft fork)." />
+    <setting name="bip66" type="bool" description="Require strict signature encoding, defaults to {} (soft fork)." />
+    <setting name="bip65" type="bool" description="Add check-locktime-verify op code, defaults to {} (soft fork)." />
+    <setting name="bip90" type="bool" description="Freeze bip34, bip65, and bip66 activation at the bip90 heights, defaults to {} (hard fork)." />
+    <setting name="bip68" type="bool" description="Add relative locktime enforcement, defaults to {} (soft fork)." />
+    <setting name="bip112" type="bool" description="Add check-sequence-verify op code, defaults to {} (soft fork)." />
+    <setting name="bip113" type="bool" description="Use median time past for locktime, defaults to {} (soft fork)." />
+    <setting name="bip141" type="bool" description="Segregated witness consensus layer, defaults to {} (soft fork)." />
+    <setting name="bip143" type="bool" description="Witness version 0 (segwit), defaults to {} (soft fork)." />
+    <setting name="bip147" type="bool" description="Prevent dummy value malleability, defaults to {} (soft fork)." />
+    <setting name="bip341" type="bool" description="Witness version 1 (taproot), defaults to {} (soft fork)." />
+    <setting name="bip342" type="bool" description="Validation of taproot script, defaults to {} (soft fork)." />
+    <setting name="bip54_timewarp" type="bool" description="Limit timestamp regression on retarget blocks, defaults to {} (soft fork)." />
+    <setting name="bip54_timespan" type="bool" description="Require non-negative retarget timespans, defaults to {} (soft fork)." />
+    <setting name="bip54_sigops" type="bool" description="Limit legacy signature operations per transaction, defaults to {} (soft fork)." />
+    <setting name="bip54_txsize" type="bool" description="Disallow 64 byte witness-stripped transactions, defaults to {} (soft fork)." />
+    <setting name="bip54_coinbase" type="bool" description="Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)." />
+    <setting name="time_warp_patch" type="bool" description="Assume time_warp_patch activation if enabled, defaults to {} (testnet4)." />
+    <setting name="block_storm_patch" type="bool" description="Assume block_storm_patch activation if enabled, defaults to {} (testnet4)." />
+    <setting name="signet" type="bool" description="Require signet block solutions, defaults to {} (signet)." />
+    <setting name="ltc_time_warp_patch" type="bool" description="Fix time warp bug, defaults to {} (litecoin)." />
+    <setting name="ltc_retarget_overflow_patch" type="bool" description="Fix target overflow for very low difficulty, defaults to {} (litecoin)." />
+    <setting name="ltc_scrypt_proof_of_work" type="bool" description="Use scrypt hashing for proof of work, defaults to {} (litecoin)." />
+  </configuration>
+
+  <configuration section="prefix">
+    <setting name="p2kh" type="byte" description="The pay-to-public-key-hash address prefix, defaults to {}." />
+    <setting name="p2sh" type="byte" description="The pay-to-script-hash address prefix, defaults to {}." />
+    <setting name="wif" type="byte" description="The wallet import format prefix, defaults to {}." />
+    <setting name="witness" type="witness_prefix" description="The witness address prefix, defaults to {}." />
+    <setting name="silent" type="witness_prefix" description="The silent payment address prefix, defaults to {}." />
+    <setting name="silent_scan" type="witness_prefix" description="The silent payment scan key prefix, defaults to {}." />
+    <setting name="silent_spend" type="witness_prefix" description="The silent payment spend key prefix, defaults to {}." />
+    <setting name="hd_private" type="uint32_t" description="The extended private key prefix, defaults to {}." />
+    <setting name="hd_public" type="uint32_t" description="The extended public key prefix, defaults to {}." />
+    <setting name="coin" type="uint32_t" description="The BIP44 coin type, defaults to {}." />
   </configuration>
 
   <configuration section="server">
@@ -73,6 +107,7 @@
     <string name="BX_INVALID_PARAMETER" value="Error: {}" />
     <string name="BX_CONFIG_DESCRIPTION" value="The path to the configuration settings file." />
     <string name="BX_HELP_DESCRIPTION" value="Get a description and instructions for this command." />
+    <string name="BX_NETWORK_DESCRIPTION" value="Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network." />
     <string name="BX_VERSION_MESSAGE" value="Version: {}" />
   </resource>
 
@@ -84,12 +119,12 @@
   </command>
 
   <command symbol="address-embed" formerly="embed-addr" output="payment_address" category="WALLET" description="Create a pay-to-public-key-hash payment address with an embedded record of binary data. WARNING: any coin spent to this address is lost.">
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="DATA" stdin="true" type="bytes" description="The binary data to embed as Base16. This can be text or any other data. If not specified the data is read from STDIN." />
   </command>
 
   <command symbol="address-encode" formerly="encode-addr" output="payment_address" category="WALLET" description="Convert a RIPEMD160 value to a payment address.">
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="RIPEMD160" stdin="true" type="hash160" description="The Base16 hash to encode. If not specified the value is read from STDIN."/>
   </command>
 
@@ -147,8 +182,8 @@
   </command>
 
   <command symbol="bech32-encode" output="witness_address" category="ENCODING" description="Encode a Base16 witness program with a prefix and version as a bech32 witness address, bech32m for version 1 and above.">
-    <option name="version" type="byte" configuration="wallet.witness_version" description="The desired witness version, between 0 and 16, defaults to 0." />
-    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <option name="version" type="byte" default="0" description="The desired witness version, between 0 and 16, defaults to 0." />
+    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="PROGRAM" stdin="true" type="base16" description="The Base16 witness program to encode. If not specified the value is read from STDIN." />
     <define name="BX_BECH32_ENCODE_SHORT_PROGRAM" value="The program is too short." />
     <define name="BX_BECH32_ENCODE_LONG_PROGRAM" value="The program is too long." />
@@ -166,7 +201,7 @@
   </command>
 
   <command symbol="checked-encode" formerly="wrap-encode" output="base16" category="ENCODING" description="Add a version byte and bitcoin checksum to Base16 data.">
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="PAYLOAD" stdin="true" type="base16" description="The Base16 data to encode. If not specified the value is read from STDIN." />
   </command>
 
@@ -199,43 +234,55 @@
 
   <command symbol="dsc-accounts" output="json" category="WALLET" description="List the watch-only accounts that a BIP39 or Electrum mnemonic, or a HD (BIP32 or SLIP-132) key, may represent, as JSON with the receive and change descriptors of each. A BIP39 mnemonic yields its BIP44, BIP49, BIP84 and BIP86 accounts, an Electrum mnemonic its own account, a SLIP-132 key its own script type and a BIP32 key each single key script type. Account discovery requires the chain and is not performed.">
     <option name="account" type="uint32_t" description="The account index of a BIP39 mnemonic, defaults to 0." />
-    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="prefix.coin" description="The BIP44 coin type, defaults to that of the network." />
     <option name="passphrase" type="string" description="An optional passphrase for a mnemonic." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <argument name="WORD" stdin="true" limit="-1" type="string" description="The words of a mnemonic, or a single HD public or private key. If not specified the words are read from STDIN." />
     <define name="BX_DSC_ACCOUNTS_INVALID" value="The input is not a BIP39 mnemonic, an Electrum standard or witness mnemonic, or a single key HD key of the network." />
   </command>
 
-  <command symbol="dsc-decode" output="json" category="WALLET" description="Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties. A checksum, if present, must be valid.">
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
-    <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
-    <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
-    <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
+  <command symbol="dsc-decode" output="json" category="WALLET" description="Validate a BIP380 output script descriptor, as JSON with its checksummed expression, checksum and properties, and for a silent payment (BIP392) descriptor its address, scan secret, spend key and scan height. A checksum, if present, must be valid.">
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
+    <option name="key_version" type="byte" configuration="prefix.p2kh" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
+    <option name="script_version" shortcut="r" type="byte" configuration="prefix.p2sh" description="The pay-to-script-hash address version of the network, defaults to 5." />
+    <option name="prefix" shortcut="x" type="witness_prefix" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
+    <option name="wif_version" type="byte" configuration="prefix.wif" description="The WIF key version, defaults to that of the network." />
+    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
   </command>
 
   <command symbol="dsc-derive" output="json" category="WALLET" description="Derive the output scripts of a BIP380 output script descriptor, as JSON with the index, script and address (if any) of each. A ranged descriptor is derived at each of count indexes, an unranged descriptor once.">
     <option name="index" type="uint32_t" description="The first index of a ranged descriptor, defaults to 0." />
-    <option name="count" shortcut="n" type="uint32_t" default="1" description="The number of indexes of a ranged descriptor, defaults to 1." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
-    <option name="key_version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
-    <option name="script_version" shortcut="r" type="byte" configuration="wallet.pay_to_script_hash_version" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The witness address prefix of the network, defaults to 'bc'." />
-    <option name="wif_version" type="byte" configuration="wallet.wif_version" description="The WIF key version of the network, defaults to 128." />
+    <option name="count" shortcut="t" type="uint32_t" default="1" description="The number of indexes of a ranged descriptor, defaults to 1." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
+    <option name="key_version" type="byte" configuration="prefix.p2kh" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
+    <option name="script_version" shortcut="r" type="byte" configuration="prefix.p2sh" description="The pay-to-script-hash address version of the network, defaults to 5." />
+    <option name="prefix" shortcut="x" type="witness_prefix" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
+    <option name="wif_version" type="byte" configuration="prefix.wif" description="The WIF key version, defaults to that of the network." />
+    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
     <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
     <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
     <define name="BX_DSC_DERIVE_FAILED" value="The descriptor cannot be derived at the index." />
+    <define name="BX_DSC_DERIVE_SILENT" value="A silent payment descriptor has no output scripts." />
   </command>
 
   <command symbol="ec-add" output="ec_public" category="MATH" description="Calculate the EC function POINT + (SECRET * curve-generator-point).">
     <argument name="POINT" required="true" type="ec_public" description="The Base16 EC point to add."/>
     <argument name="SECRET" stdin="true" type="ec_private" description="The Base16 EC secret to add. If not specified the secret is read from STDIN."/>
     <define name="BX_EC_ADD_OUT_OF_RANGE" value="Function exceeds valid range." />
+  </command>
+
+  <command symbol="ec-add-points" output="ec_public" category="MATH" description="Calculate the EC function POINT + POINT.">
+    <argument name="POINT" stdin="true" limit="-1" type="ec_public" description="The set of Base16 EC points to add. If not specified the points are read from STDIN."/>
+    <define name="BX_EC_ADD_POINTS_OUT_OF_RANGE" value="Sum exceeds valid range." />
   </command>
 
   <command symbol="ec-add-secrets" formerly="ec-add-modp" output="ec_private" category="MATH" description="Calculate the EC function (SECRET + SECRET) % curve-order.">
@@ -265,13 +312,13 @@
   </command>
 
   <command symbol="ec-to-address" formerly="addr" output="payment_address" category="WALLET" description="Create a pay-to-public-key-hash address from an EC public key.">
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the address. If not specified the key is read from STDIN." />
   </command>
 
   <command symbol="ec-to-ek" formerly="brainwallet" output="ek_private" category="KEY_ENCRYPTION" description="Encrypt an EC private key as an encrypted private key (BIP38).">
     <option name="uncompressed" description="Use the uncompressed public key format." />
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="PASSPHRASE" required="true" description="The passphrase for encrypting the private key." />
     <argument name="EC_PRIVATE_KEY" stdin="true" type="ec_private" description="The EC private key to encrypt. If not specified the key is read from STDIN." />
   </command>
@@ -284,7 +331,7 @@
 
   <command symbol="ec-to-taproot" output="witness_address" category="WALLET" description="Create a BIP341 pay-to-taproot address from an EC public key, the internal key, committed to an optional script tree merkle root.">
     <option name="root" shortcut="r" type="base16" description="The script tree merkle root to commit to, if any." />
-    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the internal key. If not specified the key is read from STDIN." />
     <define name="BX_EC_TO_TAPROOT_INVALID_ROOT" value="The merkle root is not 32 bytes." />
     <define name="BX_EC_TO_TAPROOT_INVALID_KEY" value="The internal key cannot be tweaked." />
@@ -292,18 +339,18 @@
 
   <command symbol="ec-to-wif" output="wif" category="WALLET" description="Convert an EC private key to a WIF private key. The result associates with the compressed public key format by default.">
     <option name="uncompressed" description="Associate the result with the uncompressed public key format." />
-    <option name="version" type="byte" configuration="wallet.wif_version" default="128" description="The desired WIF version, defaults to 128." />
+    <option name="version" type="byte" configuration="prefix.wif" description="The desired WIF version, defaults to that of the network." />
     <argument name="EC_PRIVATE_KEY" stdin="true" type="ec_private" description="The Base16 EC private key to convert. If not specified the key is read from STDIN."/>
   </command>
 
   <command symbol="ec-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-public-key-hash address from an EC public key.">
-    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the address. If not specified the key is read from STDIN." />
   </command> 
 
   <command symbol="ek-address" output="payment_address" category="KEY_ENCRYPTION" description="Create a payment address derived from an intermediate passphrase token (BIP38).">
     <option name="uncompressed" description="Use the uncompressed public key format, as used to create the corresponding encrypted private key." />
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version used to create the corresponding encrypted private key, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version used to create the corresponding encrypted private key, defaults to 0." />
     <argument name="TOKEN" required="true" type="ek_token" description="The intermediate passphrase token used to create the corresponding encrypted private key." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy used to create the corresponding encrypted private key. Must be at least 192 bits in length (only the first 192 bits are used). If not specified the entropy is read from STDIN." />
     <define name="BX_EK_ADDRESS_SHORT_ENTROPY" value="The entropy is less than 192 bits long." />
@@ -311,7 +358,7 @@
 
   <command symbol="ek-new" output="ek_private" category="KEY_ENCRYPTION" description="Create an encrypted private key from an intermediate passphrase token (BIP38).">
     <option name="uncompressed" description="Use the uncompressed public key format." />
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version, defaults to 0." />
     <argument name="TOKEN" required="true" type="ek_token" description="The intermediate passphrase token." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy for the new encrypted private key. Must be at least 192 bits in length (only the first 192 bits are used). If not specified the entropy is read from STDIN." />
     <define name="BX_EK_NEW_SHORT_ENTROPY" value="The entropy is less than 192 bits long." />
@@ -319,7 +366,7 @@
 
   <command symbol="ek-public" output="ek_public" category="KEY_ENCRYPTION" description="Create an encrypted public key from an intermediate passphrase token (BIP38).">
     <option name="uncompressed" description="Use the uncompressed public key format, as used to create the corresponding encrypted private key." />
-    <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version used to create the corresponding encrypted private key, defaults to 0." />
+    <option name="version" type="byte" configuration="prefix.p2kh" description="The desired payment address version used to create the corresponding encrypted private key, defaults to 0." />
     <argument name="TOKEN" required="true" type="ek_token" description="The intermediate passphrase token used to create the corresponding encrypted private key." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy for the new encrypted public key. Must be at least 192 bits in length (only the first 192 bits are used). If not specified the entropy is read from STDIN." />
     <define name="BX_EK_PUBLIC_SHORT_ENTROPY" value="The entropy is less than 192 bits long." />
@@ -757,8 +804,8 @@
 
   <command symbol="hd-convert" output="hd_key" category="WALLET" description="Convert a HD (BIP32) key to the SLIP-132 version of an output script type, such as an xpub to a zpub. The key is unchanged apart from its version.">
     <option name="type" type="script_type" required="true" description="The output script type, 'p2pkh', 'p2sh-p2wpkh', 'p2wpkh', 'p2tr', 'p2sh-p2wsh' or 'p2wsh'. The 'p2pkh' and 'p2tr' types are the BIP32 version." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
     <define name="BX_HD_CONVERT_INVALID_KEY" value="The key is not a HD key of the network." />
     <define name="BX_HD_CONVERT_INVALID_NETWORK" value="The network has no version of the type." />
@@ -767,15 +814,15 @@
   <command symbol="hd-derive" output="hd_key" category="WALLET" description="Derive a HD (BIP32) key along a path, such as m/84'/0'/0'/0/5, from another HD key. The derived key retains the SLIP-132 version of the key.">
     <option name="path" type="hd_path" required="true" description="The path from the key, m followed by each index preceded by /, a hardened index followed by ' or h." />
     <option name="public_key" shortcut="u" description="Signal to derive the HD public key of a HD private key." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD public or private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
     <define name="BX_HD_DERIVE_INVALID_KEY" value="The key is not a HD key of the network." />
     <define name="BX_HD_DERIVE_INVALID_DERIVED_KEY" value="The key cannot be derived along the path." />
   </command>
 
   <command symbol="hd-new" formerly="hd-seed" output="hd_private" category="WALLET" description="Create a new HD (BIP32) private key from entropy.">
-    <option name="version" type="uint32_t" configuration="wallet.hd_secret_version" description="The desired HD private key version, defaults to 76066276." />
+    <option name="version" type="uint32_t" configuration="prefix.hd_private" description="The desired HD private key version, defaults to that of the network." />
     <argument name="ENTROPY" stdin="true" type="base16" description="The Base16 entropy for the new key. Must be at least 128 bits in length. If not specified the entropy is read from STDIN." />
     <define name="BX_HD_NEW_SHORT_ENTROPY" value="The entropy is less than 128 bits long." />
     <define name="BX_HD_NEW_INVALID_KEY" value="The entropy produced an invalid key." />
@@ -784,8 +831,8 @@
   <command symbol="hd-private" output="hd_private" category="WALLET" description="Derive a child HD (BIP32) private key from another HD private key.">
     <option name="hard" shortcut="d" description="Signal to create a hardened key." />
     <option name="index" type="uint32_t" description="The HD index, defaults to 0." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The expected version for an HD private key, defaults to 76066276." />
-    <option name="public_version" type="uint32_t" configuration="wallet.hd_public_version" description="The expected version for an HD public key, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The expected version for an HD private key, defaults to that of the network." />
+    <option name="public_version" type="uint32_t" configuration="prefix.hd_public" description="The expected version for an HD public key, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The parent HD private key. If not specified the key is read from STDIN." />
     <define name="BX_HD_PRIVATE_INVALID_DERIVED_KEY" value="The derived key is invalid." />
     <define name="BX_HD_PRIVATE_VERSION_MISMATCH" value="The key version does not match the secret version option." />
@@ -794,8 +841,8 @@
   <command symbol="hd-public" output="hd_public" category="WALLET" description="Derive a child HD (BIP32) public key from another HD public or private key.">
     <option name="hard" shortcut="d" description="Signal to create a hardened key." />
     <option name="index" type="uint32_t" description="The HD index, defaults to 0." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The expected version for an HD private key, defaults to 76066276." />
-    <option name="public_version" type="uint32_t" configuration="wallet.hd_public_version" description="The expected version for an HD public key, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The expected version for an HD private key, defaults to that of the network." />
+    <option name="public_version" type="uint32_t" configuration="prefix.hd_public" description="The expected version for an HD public key, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The parent HD public or private key. If not specified the key is read from STDIN." />
     <define name="BX_HD_PUBLIC_HARD_OPTION_CONFLICT" value="The hard option requires a private key." />
     <define name="BX_HD_PUBLIC_INVALID_DERIVED_KEY" value="he derived key is invalid." />
@@ -804,10 +851,10 @@
 
   <command symbol="hd-to-account" output="json" category="WALLET" description="Derive the BIP44, BIP49, BIP84 or BIP86 account m/purpose'/coin'/account' of a HD (BIP32) master private key, as JSON with its SLIP-132 public key and its receive and change descriptors. The master key of a BIP39 mnemonic is the hd-new key of its mnemonic-to-seed seed.">
     <option name="account" type="uint32_t" description="The account index, defaults to 0." />
-    <option name="coin" shortcut="o" type="uint32_t" configuration="wallet.coin_type" description="The BIP44 coin type, defaults to 0." />
+    <option name="coin" shortcut="o" type="uint32_t" configuration="prefix.coin" description="The BIP44 coin type, defaults to that of the network." />
     <option name="purpose" type="uint32_t" default="84" description="The purpose, 44 (p2pkh), 49 (p2sh-p2wpkh), 84 (p2wpkh) or 86 (p2tr), defaults to 84." />
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The HD private key version of the network, defaults to 76066276." />
-    <option name="public_version" shortcut="v" type="uint32_t" configuration="wallet.hd_public_version" description="The HD public key version of the network, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The HD private key version, defaults to that of the network." />
+    <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD master private key, of a BIP32 or SLIP-132 version of the network. If not specified the key is read from STDIN." />
     <define name="BX_HD_TO_ACCOUNT_INVALID_KEY" value="The key is not a HD private key of the network." />
     <define name="BX_HD_TO_ACCOUNT_INVALID_PURPOSE" value="The purpose is not 44, 49, 84 or 86." />
@@ -815,16 +862,16 @@
   </command>
 
   <command symbol="hd-to-ec" output="ec_private" category="WALLET" description="Convert a HD (BIP32) public or private key to the equivalent EC public or private key.">
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The expected version for an HD private key, defaults to 76066276." />
-    <option name="public_version" type="uint32_t" configuration="wallet.hd_public_version" description="The expected version for an HD public key, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The expected version for an HD private key, defaults to that of the network." />
+    <option name="public_version" type="uint32_t" configuration="prefix.hd_public" description="The expected version for an HD public key, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD public or private key to convert. If not specified the key is read from STDIN." />
     <define name="BX_HD_TO_EC_INVALID_KEY" value="The key is invalid." />
     <define name="BX_HD_TO_EC_VERSION_MISMATCH" value="The version options are inconsistent." />
   </command>
 
   <command symbol="hd-to-public" output="hd_public" category="WALLET" description="Derive the HD (BIP32) public key of a HD private key.">
-    <option name="secret_version" type="uint32_t" configuration="wallet.hd_secret_version" description="The expected version for an HD private key, defaults to 76066276." />
-    <option name="version" type="uint32_t" configuration="wallet.hd_public_version" description="The desired HD public key version, defaults to 76067358." />
+    <option name="secret_version" type="uint32_t" configuration="prefix.hd_private" description="The expected version for an HD private key, defaults to that of the network." />
+    <option name="version" type="uint32_t" configuration="prefix.hd_public" description="The desired HD public key version, defaults to that of the network." />
     <argument name="HD_KEY" stdin="true" type="hd_key" description="The HD private key. If not specified the key is read from STDIN." />
     <define name="BX_HD_TO_PUBLIC_INVALID_KEY" value="The private key is invalid." />
     <define name="BX_HD_TO_PUBLIC_VERSION_MISMATCH" value="The key version does not match the secret version option." />
@@ -952,7 +999,7 @@
 
   <command symbol="script-decode" formerly="showscript" output="string" multipleX="true" category="TRANSACTION" description="Decode a script to plain text tokens.">
     <argument name="BASE16" fileX="true" stdin="true" type="base16" description="The Base16 script. If not specified the script is read from STDIN."/>
-    <option name="flags" type="uint32_t" configuration="wallet.rule_fork_flags" description="The rule fork flags, defaults to all (4294967295)." />
+    <option name="flags" type="uint32_t" description="The rule fork flags, defaults to those of the configured forks." />
   </command>
 
   <command symbol="script-encode" formerly="rawscript" output="base16" category="TRANSACTION" description="Base16 encode a plain text script.">
@@ -960,17 +1007,17 @@
   </command>
 
   <command symbol="script-to-address" formerly="scripthash" output="payment_address" category="WALLET" description="Create a BIP16 pay-to-script-hash address from a script.">
-    <option name="version" type="byte" configuration="wallet.pay_to_script_hash_version" description="The desired payment address version, defaults to 5." />
+    <option name="version" type="byte" configuration="prefix.p2sh" description="The desired payment address version, defaults to 5." />
     <argument name="SCRIPT" stdin="true" type="script" description="The script to use in the address. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
   </command>
 
   <command symbol="script-to-key" output="base16" category="WALLET" description="Derive the payments search key of an output script.">
-    <option name="version" type="byte" configuration="wallet.pay_to_script_hash_version" description="The desired address version, defaults to 5." />
+    <option name="version" type="byte" configuration="prefix.p2sh" description="The desired address version, defaults to 5." />
     <argument name="SCRIPT" stdin="true" type="script" description="The output script. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
   </command>
 
   <command symbol="script-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-script-hash address from a script.">
-    <argument name="prefix" type="witness_prefix" configuration="wallet.witness_address_prefix" description="The desired witness address prefix, defaults to 'bc'." />
+    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="SCRIPT" stdin="true" type="script" description="The script to use in the address. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
   </command>
   
@@ -1025,21 +1072,70 @@
     <define name="BX_SLIP39_SPLIT_INVALID_ENTROPY_SIZE" value="The entropy size in bytes must be" />
   </command>
 
+  <command symbol="sp-address-decode" output="json" category="SILENT_PAYMENT" description="Decode a BIP352 silent payment address, as JSON with its prefix, scan key and spend key.">
+    <argument name="ADDRESS" stdin="true" type="silent_address" description="The silent payment address. If not specified the address is read from STDIN." />
+  </command>
+
+  <command symbol="sp-address-encode" output="silent_address" category="SILENT_PAYMENT" description="Encode a silent payment scan key and spend key as a BIP352 silent payment address. A labeled address has a spend key tweaked by its label.">
+    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <argument name="SCAN_KEY" required="true" type="ec_public" description="The compressed scan public key." />
+    <argument name="SPEND_KEY" stdin="true" type="ec_public" description="The compressed spend public key. If not specified the key is read from STDIN." />
+    <define name="BX_SP_ADDRESS_ENCODE_UNCOMPRESSED" value="The keys must be compressed." />
+  </command>
+
+  <command symbol="sp-input-hash" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 input hash of a transaction, from the outpoints of all of its inputs and the sum of its eligible input public keys.">
+    <option name="point" shortcut="p" multiple="true" required="true" type="point" description="The outpoint of each transaction input, encoded as TXHASH:INDEX, multiple allowed." />
+    <argument name="PUBLIC_KEY" stdin="true" type="ec_public" description="The compressed sum of the eligible input public keys. If not specified the key is read from STDIN." />
+    <define name="BX_SP_INPUT_HASH_UNCOMPRESSED" value="The public key is not compressed." />
+    <define name="BX_SP_INPUT_HASH_OUT_OF_RANGE" value="Hash exceeds valid range." />
+  </command>
+
+  <command symbol="sp-key-decode" output="json" category="SILENT_PAYMENT" description="Decode a BIP392 silent payment scan or spend key, as JSON with its key prefix, scan secret, spend key, spend secret (spend key only) and silent payment address.">
+    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <argument name="KEY" stdin="true" type="silent_key" description="The scan or spend key. If not specified the key is read from STDIN." />
+  </command>
+
+  <command symbol="sp-label" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 spend key tweak of a silent payment label. Adding the tweak to the spend key yields the labeled spend key.">
+    <option name="label" shortcut="m" type="uint32_t" description="The label, defaults to zero (reserved for change)." />
+    <argument name="SCAN_SECRET" stdin="true" type="ec_private" description="The Base16 scan secret. If not specified the secret is read from STDIN." />
+    <define name="BX_SP_LABEL_OUT_OF_RANGE" value="Tweak exceeds valid range." />
+  </command>
+
+  <command symbol="sp-scan-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode a silent payment scan secret and spend public key as a BIP392 spscan key, which detects but cannot spend payments.">
+    <option name="scan_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
+    <argument name="SPEND_KEY" stdin="true" type="ec_public" description="The compressed spend public key. If not specified the key is read from STDIN." />
+    <define name="BX_SP_SCAN_ENCODE_UNCOMPRESSED" value="The spend key is not compressed." />
+  </command>
+
+  <command symbol="sp-shared" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 output tweak of the secret shared between a transaction and a scan key pair. Provide scan SECRET and prevouts summary PUBLIC_KEY, or input SECRET (times input hash) and scan PUBLIC_KEY. Adding the tweak to the spend key yields the output key.">
+    <option name="index" type="uint32_t" description="The index of the output among those paying the receiver, defaults to zero." />
+    <argument name="SECRET" required="true" type="ec_private" description="The Base16 scan secret, or the input secret sum times the input hash." />
+    <argument name="PUBLIC_KEY" stdin="true" type="ec_public" description="The prevouts summary, or the scan public key. If not specified the key is read from STDIN." />
+    <define name="BX_SP_SHARED_OUT_OF_RANGE" value="Product exceeds valid range." />
+  </command>
+
+  <command symbol="sp-spend-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode silent payment scan and spend secrets as a BIP392 spspend key, which detects and spends payments.">
+    <option name="spend_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
+    <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
+    <argument name="SPEND_SECRET" stdin="true" type="ec_private" description="The Base16 spend secret. If not specified the secret is read from STDIN." />
+  </command>
+
   <command symbol="stealth-public" formerly="stealth-uncover" output="ec_public" category="STEALTH" description="Derive the stealth public key necessary to address and to identify a stealth payment.">
-    <argument name="SPEND_PUBKEY" required="true" type="ec_public" description="The Base16 EC spend public key of a stealth address." />
-    <argument name="SHARED_SECRET" stdin="true" type="ec_private" description="The Base16 EC shared secret corresponding to the SPEND_PUBKEY. If not specified the key is read from STDIN." />
+    <argument name="SPEND_KEY" required="true" type="ec_public" description="The Base16 EC spend public key of a stealth address." />
+    <argument name="SHARED_SECRET" stdin="true" type="ec_private" description="The Base16 EC shared secret corresponding to the SPEND_KEY. If not specified the key is read from STDIN." />
     <define name="BX_STEALTH_PUBLIC_OUT_OF_RANGE" value="Function exceeds valid range." />
   </command>
 
   <command symbol="stealth-secret" formerly="stealth-uncover-secret" output="ec_private" category="STEALTH" description="Derive the stealth private key necessary to spend a stealth payment.">
     <argument name="SPEND_SECRET" required="true" type="ec_private" description="The Base16 EC spend secret for spending a stealth payment." />
-    <argument name="SHARED_SECRET" stdin="true" type="ec_private" description="The Base16 EC shared secret corresponding to the SPEND_PUBKEY. If not specified the key is read from STDIN." />
+    <argument name="SHARED_SECRET" stdin="true" type="ec_private" description="The Base16 EC shared secret corresponding to the SPEND_SECRET. If not specified the key is read from STDIN." />
     <define name="BX_STEALTH_SECRET_OUT_OF_RANGE" value="Sum exceeds valid range." />
   </command>
 
-  <command symbol="stealth-shared" output="ec_private" category="STEALTH" description="Derive the secret shared between an ephemeral key pair and a scan key pair. Provide scan SECRET and ephemeral PUBKEY, or ephemeral SECRET and scan PUBKEY.">
+  <command symbol="stealth-shared" output="ec_private" category="STEALTH" description="Derive the secret shared between an ephemeral key pair and a scan key pair. Provide scan SECRET and ephemeral PUBLIC_KEY, or ephemeral SECRET and scan PUBLIC_KEY.">
     <argument name="SECRET" required="true" type="ec_private" description="A Base16 EC private key. Either the scan or ephemeral secret." />
-    <argument name="PUBKEY" stdin="true" type="ec_public" description="A Base16 EC public key. Either the scan or ephemeral public key. If not specified the key is read from STDIN." />
+    <argument name="PUBLIC_KEY" stdin="true" type="ec_public" description="A Base16 EC public key. Either the scan or ephemeral public key. If not specified the key is read from STDIN." />
     <define name="BX_STEALTH_SHARED_OUT_OF_RANGE" value="Product exceeds valid range." />
   </command>
 
@@ -1082,7 +1178,7 @@
   </command>
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-384 or P-256 private key, for use with a Libbitcoin server.">
-    <option name="name" type="string" description="The subject common name of the certificate." />
+    <option name="name" shortcut="m" type="string" description="The subject common name of the certificate." />
     <option name="host" shortcut="o" multiple="true" type="dns_name" description="A DNS host name of the server. Specify once for each name." />
     <option name="ip" multiple="true" type="ip_address" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
     <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
@@ -1118,7 +1214,7 @@
 
   <command symbol="tx-encode" output="transaction" category="TRANSACTION" description="Encode an unsigned transaction as Base16.">
     <option name="lock_time" type="uint32_t" description="The transaction lock time." />
-    <option name="version" type="uint32_t" configuration="wallet.transaction_version" description="The transaction version, defaults to 1." />
+    <option name="version" type="uint32_t" default="1" description="The transaction version, defaults to 1." />
     <option name="input" multiple="true" type="input" description="The set of transaction inputs encoded as TXHASH:INDEX:SEQUENCE. TXHASH is a Base16 transaction hash. INDEX is the 32 bit index of the output being spent. SEQUENCE is the optional 32 bit input sequence and defaults to the maximum value." />
     <option name="output" multiple="true" type="output" description="The set of transaction outputs encoded as SCRIPT:SATOSHI. SCRIPT is the output script. SATOSHI is the 64 bit spend amount in satoshi." />
     <define name="BX_TX_ENCODE_INVALID_OUTPUT" value="An output is not valid." />

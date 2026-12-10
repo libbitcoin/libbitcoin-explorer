@@ -141,6 +141,7 @@
     <ClCompile Include="..\..\..\..\src\commands\dsc-accounts.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\dsc-decode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\dsc-derive.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\ec-add-points.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-add-secrets.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-add.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ec-decompress.cpp" />
@@ -228,6 +229,14 @@
     <ClCompile Include="..\..\..\..\src\commands\slip39-combine.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\slip39-decode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\slip39-split.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-address-decode.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-address-encode.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-input-hash.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-key-decode.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-label.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-scan-encode.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-shared.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\sp-spend-encode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\stealth-public.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\stealth-secret.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\stealth-shared.cpp" />
@@ -273,6 +282,8 @@
     <ClCompile Include="..\..\..\..\src\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\src\config\share.cpp" />
     <ClCompile Include="..\..\..\..\src\config\signature.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\silent_address.cpp" />
+    <ClCompile Include="..\..\..\..\src\config\silent_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\tls_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\src\define.cpp" />
@@ -316,6 +327,7 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-accounts.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-decode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\dsc-derive.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-add-points.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-add-secrets.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-add.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ec-decompress.hpp" />
@@ -447,6 +459,14 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-combine.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-decode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-split.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-address-decode.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-address-encode.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-input-hash.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-key-decode.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-label.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-scan-encode.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-shared.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sp-spend-encode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\stealth-public.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\stealth-secret.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\stealth-shared.hpp" />
@@ -494,6 +514,8 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\share.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\sighash.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\signature.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\silent_address.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\silent_key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\tls_key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\witness_prefix.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\wrapper.hpp" />

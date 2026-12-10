@@ -121,6 +121,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "JSON",
             value<explorer::config::json>(&argument_.json),
             "The JSON object. If not specified the object is read from STDIN."

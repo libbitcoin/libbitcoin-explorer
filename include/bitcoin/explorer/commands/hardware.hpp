@@ -142,6 +142,11 @@ public:
             BX_CONFIG_VARIABLE ",c",
             value<system::config::path>(),
             "The path to the configuration settings file."
+        )
+        (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
         );
 
         return options;

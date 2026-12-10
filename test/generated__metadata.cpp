@@ -252,6 +252,14 @@ BC_AUTO_TEST_CASE(generated__metadata__ec_add__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__ec_add_points__returns_expected_values)
+{
+    ec_add_points command;
+    BC_REQUIRE_EQUAL(command.category(), "MATH");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__ec_add_secrets__returns_expected_values)
 {
     ec_add_secrets command;
@@ -1288,6 +1296,70 @@ BC_AUTO_TEST_CASE(generated__metadata__slip39_split__returns_expected_values)
 {
     slip39_split command;
     BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_address_decode__returns_expected_values)
+{
+    sp_address_decode command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_address_encode__returns_expected_values)
+{
+    sp_address_encode command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_input_hash__returns_expected_values)
+{
+    sp_input_hash command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_key_decode__returns_expected_values)
+{
+    sp_key_decode command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_label__returns_expected_values)
+{
+    sp_label command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_scan_encode__returns_expected_values)
+{
+    sp_scan_encode command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_shared__returns_expected_values)
+{
+    sp_shared command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__sp_spend_encode__returns_expected_values)
+{
+    sp_spend_encode command;
+    BC_REQUIRE_EQUAL(command.category(), "SILENT_PAYMENT");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }

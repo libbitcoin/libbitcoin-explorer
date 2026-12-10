@@ -261,5 +261,107 @@ BC_AUTO_TEST_CASE(dsc_decode__invoke__tr_uncompressed_key__failure_error)
     BX_REQUIRE_ERROR(BX_DSC_DECODE_INVALID "\n");
 }
 
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_scan_key__okay_output)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
+    command.set_descriptor_argument({ "sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm)" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"descriptor\":\"sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm)#l8jwkvzr\",\"checksum\":\"l8jwkvzr\",\"ranged\":false,\"solvable\":false,\"private\":false,\"silent\":{\"address\":\"sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"height\":0}}\n");
+}
+
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_spend_key__okay_output)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
+    command.set_descriptor_argument({ "sp(spspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vch3lrh8)" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"descriptor\":\"sp(spspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vch3lrh8)#9qfn98us\",\"checksum\":\"9qfn98us\",\"ranged\":false,\"solvable\":false,\"private\":true,\"silent\":{\"address\":\"sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"height\":0}}\n");
+}
+
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_scan_key_height__okay_output)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
+    command.set_descriptor_argument({ "sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm,840000)" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"descriptor\":\"sp(spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm,840000)#tmuscaw7\",\"checksum\":\"tmuscaw7\",\"ranged\":false,\"solvable\":false,\"private\":false,\"silent\":{\"address\":\"sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"height\":840000}}\n");
+}
+
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_secret_public_spend__okay_output)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
+    command.set_descriptor_argument({ "sp(KwjfjB2gU7NRkcRdgUSfaa83QWAFnfFxvxZK1AfkwSfHCYZnmrM2,025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36)" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"descriptor\":\"sp(KwjfjB2gU7NRkcRdgUSfaa83QWAFnfFxvxZK1AfkwSfHCYZnmrM2,025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36)#tmppx7p5\",\"checksum\":\"tmppx7p5\",\"ranged\":false,\"solvable\":false,\"private\":false,\"silent\":{\"address\":\"sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"height\":0}}\n");
+}
+
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_testnet_scan_key__okay_output)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(70615956);
+    command.set_public_version_option(70617039);
+    command.set_key_version_option(111);
+    command.set_script_version_option(196);
+    command.set_prefix_option({ "tb" });
+    command.set_wif_version_option(239);
+    command.set_silent_prefix_option({ "tsp" });
+    command.set_scan_prefix_option({ "tspscan" });
+    command.set_spend_prefix_option({ "tspspend" });
+    command.set_descriptor_argument({ "sp(tspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek52ph3p)" });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT("{\"descriptor\":\"sp(tspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek52ph3p)#hk3jve4h\",\"checksum\":\"hk3jve4h\",\"ranged\":false,\"solvable\":false,\"private\":false,\"silent\":{\"address\":\"tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh\",\"scan\":\"0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\",\"height\":0}}\n");
+}
+
+BC_AUTO_TEST_CASE(dsc_decode__invoke__sp_testnet_scan_key_mainnet__failure_error)
+{
+    BX_DECLARE_COMMAND(dsc_decode);
+    command.set_secret_version_option(76066276);
+    command.set_public_version_option(76067358);
+    command.set_key_version_option(0);
+    command.set_script_version_option(5);
+    command.set_prefix_option({ "bc" });
+    command.set_wif_version_option(128);
+    command.set_silent_prefix_option({ "sp" });
+    command.set_scan_prefix_option({ "spscan" });
+    command.set_spend_prefix_option({ "spspend" });
+    command.set_descriptor_argument({ "sp(tspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek52ph3p)" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_DSC_DECODE_INVALID "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

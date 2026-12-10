@@ -135,6 +135,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "SPEND_SECRET",
             value<explorer::config::ec_private>(&argument_.spend_secret)->required(),
             "The Base16 EC spend secret for spending a stealth payment."
@@ -142,7 +147,7 @@ public:
         (
             "SHARED_SECRET",
             value<explorer::config::ec_private>(&argument_.shared_secret),
-            "The Base16 EC shared secret corresponding to the SPEND_PUBKEY. If not specified the key is read from STDIN."
+            "The Base16 EC shared secret corresponding to the SPEND_SECRET. If not specified the key is read from STDIN."
         );
 
         return options;

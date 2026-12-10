@@ -59,6 +59,7 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<dsc_decode>());
     func(make_shared<dsc_derive>());
     func(make_shared<ec_add>());
+    func(make_shared<ec_add_points>());
     func(make_shared<ec_add_secrets>());
     func(make_shared<ec_decompress>());
     func(make_shared<ec_multiply>());
@@ -189,6 +190,14 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<slip39_combine>());
     func(make_shared<slip39_decode>());
     func(make_shared<slip39_split>());
+    func(make_shared<sp_address_decode>());
+    func(make_shared<sp_address_encode>());
+    func(make_shared<sp_input_hash>());
+    func(make_shared<sp_key_decode>());
+    func(make_shared<sp_label>());
+    func(make_shared<sp_scan_encode>());
+    func(make_shared<sp_shared>());
+    func(make_shared<sp_spend_encode>());
     func(make_shared<stealth_public>());
     func(make_shared<stealth_secret>());
     func(make_shared<stealth_shared>());
@@ -275,6 +284,8 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<dsc_derive>();
     if (symbol == ec_add::symbol())
         return make_shared<ec_add>();
+    if (symbol == ec_add_points::symbol())
+        return make_shared<ec_add_points>();
     if (symbol == ec_add_secrets::symbol())
         return make_shared<ec_add_secrets>();
     if (symbol == ec_decompress::symbol())
@@ -535,6 +546,22 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<slip39_decode>();
     if (symbol == slip39_split::symbol())
         return make_shared<slip39_split>();
+    if (symbol == sp_address_decode::symbol())
+        return make_shared<sp_address_decode>();
+    if (symbol == sp_address_encode::symbol())
+        return make_shared<sp_address_encode>();
+    if (symbol == sp_input_hash::symbol())
+        return make_shared<sp_input_hash>();
+    if (symbol == sp_key_decode::symbol())
+        return make_shared<sp_key_decode>();
+    if (symbol == sp_label::symbol())
+        return make_shared<sp_label>();
+    if (symbol == sp_scan_encode::symbol())
+        return make_shared<sp_scan_encode>();
+    if (symbol == sp_shared::symbol())
+        return make_shared<sp_shared>();
+    if (symbol == sp_spend_encode::symbol())
+        return make_shared<sp_spend_encode>();
     if (symbol == stealth_public::symbol())
         return make_shared<stealth_public>();
     if (symbol == stealth_secret::symbol())

@@ -136,9 +136,14 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "version,v",
-            value<uint32_t>(&option_.version)->default_value(76066276),
-            "The desired HD private key version, defaults to 76066276."
+            value<uint32_t>(&option_.version),
+            "The desired HD private key version, defaults to that of the network."
         )
         (
             "ENTROPY",
@@ -156,10 +161,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_version = variables["version"];
-        const auto& option_version_config = variables["wallet.hd_secret_version"];
-        if (option_version.defaulted() && !option_version_config.defaulted())
+        if (option_version.empty() || option_version.defaulted())
         {
-            option_.version = option_version_config.as<uint32_t>();
+            option_.version = get_prefix_hd_private_setting();
         }
     }
 

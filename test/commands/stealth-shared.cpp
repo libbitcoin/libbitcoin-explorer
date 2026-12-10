@@ -42,7 +42,7 @@ BC_AUTO_TEST_CASE(stealth_shared__invoke__scan_secret_ephem_pubkey__okay_output)
 {
     BX_DECLARE_COMMAND(stealth_shared);
     command.set_secret_argument({ BX_STEALTH_SHARED_SECRET_SCAN_SECRET });
-    command.set_pubkey_argument({ BX_STEALTH_SHARED_SECRET_EPHEMERAL_PUBKEY });
+    command.set_public_key_argument({ BX_STEALTH_SHARED_SECRET_EPHEMERAL_PUBKEY });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(BX_STEALTH_SHARED_SECRET_SHARED_SECRET "\n");
 }
@@ -51,7 +51,7 @@ BC_AUTO_TEST_CASE(stealth_shared__invoke__ephem_secret_scan_pubkey__okay_output)
 {
     BX_DECLARE_COMMAND(stealth_shared);
     command.set_secret_argument({ BX_STEALTH_SHARED_SECRET_EPHEMERAL_SECRET });
-    command.set_pubkey_argument({ BX_STEALTH_SHARED_SECRET_SCAN_PUBKEY });
+    command.set_public_key_argument({ BX_STEALTH_SHARED_SECRET_SCAN_PUBKEY });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(BX_STEALTH_SHARED_SECRET_SHARED_SECRET "\n");
 }

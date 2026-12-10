@@ -121,9 +121,14 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "prefix",
-            value<explorer::config::witness_prefix>(&argument_.prefix)->default_value({ "bc" }),
-            "The desired witness address prefix, defaults to 'bc'."
+            value<explorer::config::witness_prefix>(&argument_.prefix),
+            "The desired witness address prefix, defaults to that of the network."
         )
         (
             "EC_PUBLIC_KEY",
@@ -141,10 +146,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& argument_prefix = variables["prefix"];
-        const auto& argument_prefix_config = variables["wallet.witness_address_prefix"];
-        if (argument_prefix.defaulted() && !argument_prefix_config.defaulted())
+        if (argument_prefix.empty() || argument_prefix.defaulted())
         {
-            argument_.prefix = argument_prefix_config.as<explorer::config::witness_prefix>();
+            argument_.prefix = get_prefix_witness_setting();
         }
     }
 

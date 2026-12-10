@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "passphrase,p",
             value<std::string>(&option_.passphrase),
             "The passphrase with which the master secret was split, if any."

@@ -35,9 +35,9 @@ console_result stealth_shared::invoke(std::ostream& output,
 {
     // Bound parameters.
     const auto& secret = get_secret_argument();
-    const auto& pubkey = get_pubkey_argument();
+    const auto& public_key = get_public_key_argument();
 
-    ec_compressed product(pubkey);
+    ec_compressed product(public_key);
     if (!system::ec_multiply(product, secret))
     {
         error << BX_STEALTH_SHARED_OUT_OF_RANGE << std::endl;

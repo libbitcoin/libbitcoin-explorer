@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "lock_time,l",
             value<uint32_t>(&option_.lock_time),
             "The transaction lock time."
@@ -153,14 +158,8 @@ public:
      * Set variable defaults from configuration variable values.
      * @param[in]  variables  The loaded variables.
      */
-    virtual void set_defaults_from_config(po::variables_map& variables)
+    virtual void set_defaults_from_config(po::variables_map&)
     {
-        const auto& option_version = variables["version"];
-        const auto& option_version_config = variables["wallet.transaction_version"];
-        if (option_version.defaulted() && !option_version_config.defaulted())
-        {
-            option_.version = option_version_config.as<uint32_t>();
-        }
     }
 
     /**

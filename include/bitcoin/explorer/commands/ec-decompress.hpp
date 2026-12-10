@@ -120,6 +120,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "EC_PUBLIC_KEY",
             value<system::wallet::ec_public>(&argument_.ec_public_key),
             "The Base16 EC public key to convert. If not specified the key is read from STDIN."

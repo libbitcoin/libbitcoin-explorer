@@ -120,6 +120,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "WORD",
             value<std::vector<std::string>>(&argument_.words),
             "The set of words that make up the mnemonic. If not specified the words are read from STDIN."

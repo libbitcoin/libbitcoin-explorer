@@ -126,6 +126,11 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "sides,s",
             value<uint8_t>(&option_.sides)->default_value(6),
             "The number of sides on the die, 2 to 16, defaults to 6."

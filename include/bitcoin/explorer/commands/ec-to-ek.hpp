@@ -129,13 +129,18 @@ public:
             "The path to the configuration settings file."
         )
         (
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
             "uncompressed,u",
             value<bool>(&option_.uncompressed)->zero_tokens(),
             "Use the uncompressed public key format."
         )
         (
             "version,v",
-            value<explorer::config::byte>(&option_.version)->default_value(0),
+            value<explorer::config::byte>(&option_.version),
             "The desired payment address version, defaults to 0."
         )
         (
@@ -159,10 +164,9 @@ public:
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
         const auto& option_version = variables["version"];
-        const auto& option_version_config = variables["wallet.pay_to_public_key_hash_version"];
-        if (option_version.defaulted() && !option_version_config.defaulted())
+        if (option_version.empty() || option_version.defaulted())
         {
-            option_.version = option_version_config.as<explorer::config::byte>();
+            option_.version = get_prefix_p2kh_setting();
         }
     }
 

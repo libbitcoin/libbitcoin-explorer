@@ -197,4 +197,140 @@ BC_AUTO_TEST_CASE(parser__parse__no_config__unrooted_empty_paths)
     BC_REQUIRE(command.get_server_key_path_setting().empty());
 }
 
+BC_AUTO_TEST_CASE(parser__parse__no_network__mainnet_defaults)
+{
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "ec-to-wif", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 2, argv), message);
+    BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::mainnet);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 128u);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bc");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "spscan");
+    BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 76067358u);
+    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 0u);
+}
+
+BC_AUTO_TEST_CASE(parser__parse__network_option__network_defaults)
+{
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "ec-to-wif", "--network", "testnet3", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 4, argv), message);
+    BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::testnet3);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 239u);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_prefix_p2kh_setting() }, 111u);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_prefix_p2sh_setting() }, 196u);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tb");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_setting() }, "tsp");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "tspscan");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_spend_setting() }, "tspspend");
+    BC_REQUIRE_EQUAL(command.get_prefix_hd_private_setting(), 70615956u);
+    BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 70617039u);
+    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 1u);
+}
+
+BC_AUTO_TEST_CASE(parser__parse__network_shortcut__network_defaults)
+{
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "ec-to-wif", "-n", "regtest", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 4, argv), message);
+    BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::regtest);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bcrt");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__invalid_network__false_message)
+{
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "ec-to-wif", "--network", "baadf00d", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(!metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(!message.empty());
+}
+
+BC_AUTO_TEST_CASE(parser__parse__configured_network__network_defaults)
+{
+    const std::filesystem::path directory{ "parser__parse__configured_network" };
+    std::filesystem::create_directories(directory);
+    const auto file = directory / "bx.cfg";
+    std::ofstream{ file } << "[bitcoin]\nnetwork = signet\n";
+
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const auto config = file.string();
+    const char* argv[]{ "ec-to-wif", "--config", config.c_str(), "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    const auto parsed = metadata.parse(message, input, 4, argv);
+    std::filesystem::remove_all(directory);
+
+    BC_REQUIRE_MESSAGE(parsed, message);
+    BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::signet);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 239u);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tb");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__network_option_configured_network__option_governs)
+{
+    const std::filesystem::path directory{ "parser__parse__network_option_configured_network" };
+    std::filesystem::create_directories(directory);
+    const auto file = directory / "bx.cfg";
+    std::ofstream{ file } << "[bitcoin]\nnetwork = regtest\n";
+
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const auto config = file.string();
+    const char* argv[]{ "ec-to-wif", "--config", config.c_str(), "--network", "mainnet", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    const auto parsed = metadata.parse(message, input, 6, argv);
+    std::filesystem::remove_all(directory);
+
+    BC_REQUIRE_MESSAGE(parsed, message);
+    BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::mainnet);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bc");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__configured_prefix__configured_governs)
+{
+    const std::filesystem::path directory{ "parser__parse__configured_prefix" };
+    std::filesystem::create_directories(directory);
+    const auto file = directory / "bx.cfg";
+    std::ofstream{ file } << "[prefix]\nwif = 42\nwitness = xy\n";
+
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const auto config = file.string();
+    const char* argv[]{ "ec-to-wif", "--config", config.c_str(), "--network", "testnet3", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    const auto parsed = metadata.parse(message, input, 6, argv);
+    std::filesystem::remove_all(directory);
+
+    BC_REQUIRE_MESSAGE(parsed, message);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 42u);
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "xy");
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_prefix_p2kh_setting() }, 111u);
+}
+
+BC_AUTO_TEST_CASE(parser__parse__version_option__option_governs)
+{
+    commands::ec_to_wif command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "ec-to-wif", "--network", "testnet3", "--version", "7", "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 6, argv), message);
+    BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 7u);
+}
+
 BC_AUTO_TEST_SUITE_END()

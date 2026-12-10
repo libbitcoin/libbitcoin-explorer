@@ -26,7 +26,7 @@ BC_AUTO_TEST_SUITE(offline)
 BC_AUTO_TEST_SUITE(stealth_public__invoke)
 
 // vector
-#define BX_STEALTH_PUBLIC_SPEND_PUBKEY "024c6988f8e64242a1b8f33513f5f27b9e135ad0a11433fc590816ff92a353a969"
+#define BX_STEALTH_PUBLIC_SPEND_KEY "024c6988f8e64242a1b8f33513f5f27b9e135ad0a11433fc590816ff92a353a969"
 #define BX_STEALTH_PUBLIC_SHARED_SECRET "78dac4cad97b62efc67aff4890c3bc799815d144c5f93b171f559b43bca52590"
 
 // expecatation
@@ -36,7 +36,7 @@ BC_AUTO_TEST_CASE(stealth_public__invoke__always__okay_output)
 {
     BX_DECLARE_COMMAND(stealth_public);
     command.set_shared_secret_argument({ BX_STEALTH_PUBLIC_SHARED_SECRET });
-    command.set_spend_pubkey_argument({ BX_STEALTH_PUBLIC_SPEND_PUBKEY });
+    command.set_spend_key_argument({ BX_STEALTH_PUBLIC_SPEND_KEY });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(BX_STEALTH_PUBLIC_STEALTH_PUBLIC_KEY "\n");
 }

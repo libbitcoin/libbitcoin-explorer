@@ -100,7 +100,7 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("SPEND_PUBKEY", 1)
+            .add("SPEND_KEY", 1)
             .add("SHARED_SECRET", 1);
     }
 
@@ -135,14 +135,19 @@ public:
             "The path to the configuration settings file."
         )
         (
-            "SPEND_PUBKEY",
-            value<system::wallet::ec_public>(&argument_.spend_pubkey)->required(),
+            BX_NETWORK_VARIABLE ",n",
+            value<system::config::selection>(),
+            "Specify the network (mainnet|testnet3|testnet4|regtest|signet|testnet5), defaults to the configured network."
+        )
+        (
+            "SPEND_KEY",
+            value<system::wallet::ec_public>(&argument_.spend_key)->required(),
             "The Base16 EC spend public key of a stealth address."
         )
         (
             "SHARED_SECRET",
             value<explorer::config::ec_private>(&argument_.shared_secret),
-            "The Base16 EC shared secret corresponding to the SPEND_PUBKEY. If not specified the key is read from STDIN."
+            "The Base16 EC shared secret corresponding to the SPEND_KEY. If not specified the key is read from STDIN."
         );
 
         return options;
@@ -168,20 +173,20 @@ public:
     /* Properties */
 
     /**
-     * Get the value of the SPEND_PUBKEY argument.
+     * Get the value of the SPEND_KEY argument.
      */
-    virtual system::wallet::ec_public& get_spend_pubkey_argument()
+    virtual system::wallet::ec_public& get_spend_key_argument()
     {
-        return argument_.spend_pubkey;
+        return argument_.spend_key;
     }
 
     /**
-     * Set the value of the SPEND_PUBKEY argument.
+     * Set the value of the SPEND_KEY argument.
      */
-    virtual void set_spend_pubkey_argument(
+    virtual void set_spend_key_argument(
         const system::wallet::ec_public& value)
     {
-        argument_.spend_pubkey = value;
+        argument_.spend_key = value;
     }
 
     /**
@@ -211,12 +216,12 @@ private:
     struct argument
     {
         argument()
-          : spend_pubkey(),
+          : spend_key(),
             shared_secret()
         {
         }
 
-        system::wallet::ec_public spend_pubkey;
+        system::wallet::ec_public spend_key;
         explorer::config::ec_private shared_secret;
     } argument_;
 

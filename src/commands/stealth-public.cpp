@@ -33,10 +33,10 @@ console_result stealth_public::invoke(std::ostream& output,
     std::ostream& error)
 {
     // Bound parameters.
-    const auto& spend_pubkey = get_spend_pubkey_argument();
+    const auto& spend_key = get_spend_key_argument();
     const auto& shared_secret = get_shared_secret_argument();
 
-    ec_compressed sum(spend_pubkey);
+    ec_compressed sum(spend_key);
     if (!system::ec_add(sum, shared_secret))
     {
         error << BX_STEALTH_PUBLIC_OUT_OF_RANGE << std::endl;
