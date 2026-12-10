@@ -167,6 +167,11 @@ BC_AUTO_TEST_CASE(generated__symbol__ec_add__returns_expected_value)
     BC_REQUIRE_EQUAL(ec_add::symbol(), "ec-add");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__ec_add_points__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(ec_add_points::symbol(), "ec-add-points");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__ec_add_secrets__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(ec_add_secrets::symbol(), "ec-add-secrets");
@@ -817,14 +822,39 @@ BC_AUTO_TEST_CASE(generated__symbol__slip39_split__returns_expected_value)
     BC_REQUIRE_EQUAL(slip39_split::symbol(), "slip39-split");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__sp_address_decode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_address_decode::symbol(), "sp-address-decode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__sp_address_encode__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_address_encode::symbol(), "sp-address-encode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__sp_input_hash__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_input_hash::symbol(), "sp-input-hash");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__sp_key_decode__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(sp_key_decode::symbol(), "sp-key-decode");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__sp_label__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_label::symbol(), "sp-label");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__sp_scan_encode__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(sp_scan_encode::symbol(), "sp-scan-encode");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__sp_shared__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(sp_shared::symbol(), "sp-shared");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__sp_spend_encode__returns_expected_value)

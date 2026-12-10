@@ -67,7 +67,7 @@ public:
      */
     virtual const char* category()
     {
-        return "WALLET";
+        return "SILENT_PAYMENT";
     }
 
     /**

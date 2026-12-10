@@ -69,6 +69,7 @@ function global.map_type(type)
     my.type_tls_key = "tls_key"
     my.type_witness_prefix = "witness_prefix"
     my.type_dns_name = "dns_name"
+    my.type_silent_address = "silent_address"
     my.type_silent_key = "silent_key"
     my.type_wrapper = "wrapper"
 
@@ -126,6 +127,7 @@ function global.map_type(type)
     my.type_tls_key_bx = "explorer::config::tls_key"
     my.type_witness_prefix_bx = "explorer::config::witness_prefix"
     my.type_dns_name_bx = "explorer::config::dns_name"
+    my.type_silent_address_bx = "explorer::config::silent_address"
     my.type_silent_key_bx = "explorer::config::silent_key"
     my.type_wrapper_bx = "explorer::config::wrapper"
 
@@ -237,6 +239,8 @@ function global.map_type(type)
         return my.type_witness_prefix_bx
     elsif my.type = my.type_dns_name
         return my.type_dns_name_bx
+    elsif my.type = my.type_silent_address
+        return my.type_silent_address_bx
     elsif my.type = my.type_silent_key
         return my.type_silent_key_bx
     elsif my.type = my.type_wrapper
@@ -400,6 +404,10 @@ function global.sample_value(type)
         return "bc"
     elsif (my.type = "explorer::config::dns_name")
         return "localhost"
+    elsif (my.type = "system::config::point")
+        return "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16:0"
+    elsif (my.type = "explorer::config::silent_address")
+        return "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv"
     elsif (my.type = "explorer::config::silent_key")
         return "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm"
     endif

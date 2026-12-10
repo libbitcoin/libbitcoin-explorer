@@ -35,6 +35,7 @@ _bx()
         dsc-decode
         dsc-derive
         ec-add
+        ec-add-points
         ec-add-secrets
         ec-decompress
         ec-multiply
@@ -165,8 +166,13 @@ _bx()
         slip39-combine
         slip39-decode
         slip39-split
+        sp-address-decode
+        sp-address-encode
+        sp-input-hash
         sp-key-decode
+        sp-label
         sp-scan-encode
+        sp-shared
         sp-spend-encode
         stealth-public
         stealth-secret
@@ -383,11 +389,23 @@ _bx()
         slip39-split)
             options="--exponent -e --group -g --identifier -i --passphrase -p --secret -s --threshold -t --unextendable -u"
             ;;
+        sp-address-encode)
+            options="--silent_prefix -l"
+            ;;
+        sp-input-hash)
+            options="--point -p"
+            ;;
+        sp-label)
+            options="--label -m"
+            ;;
         sp-scan-encode)
-            options="--prefix -x"
+            options="--silent_prefix -l"
+            ;;
+        sp-shared)
+            options="--index -n"
             ;;
         sp-spend-encode)
-            options="--prefix -x"
+            options="--silent_prefix -l"
             ;;
         subscribe-block)
             options="--duration -d"

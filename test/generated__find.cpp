@@ -167,6 +167,11 @@ BC_AUTO_TEST_CASE(generated__find__ec_add__returns_object)
     BC_REQUIRE(find("ec-add") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__ec_add_points__returns_object)
+{
+    BC_REQUIRE(find("ec-add-points") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__ec_add_secrets__returns_object)
 {
     BC_REQUIRE(find("ec-add-secrets") != nullptr);
@@ -817,14 +822,39 @@ BC_AUTO_TEST_CASE(generated__find__slip39_split__returns_object)
     BC_REQUIRE(find("slip39-split") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__sp_address_decode__returns_object)
+{
+    BC_REQUIRE(find("sp-address-decode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__sp_address_encode__returns_object)
+{
+    BC_REQUIRE(find("sp-address-encode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__sp_input_hash__returns_object)
+{
+    BC_REQUIRE(find("sp-input-hash") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__sp_key_decode__returns_object)
 {
     BC_REQUIRE(find("sp-key-decode") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__sp_label__returns_object)
+{
+    BC_REQUIRE(find("sp-label") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__sp_scan_encode__returns_object)
 {
     BC_REQUIRE(find("sp-scan-encode") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__sp_shared__returns_object)
+{
+    BC_REQUIRE(find("sp-shared") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__sp_spend_encode__returns_object)

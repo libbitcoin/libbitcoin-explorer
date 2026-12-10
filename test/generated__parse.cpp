@@ -560,6 +560,24 @@ BC_AUTO_TEST_CASE(generated__parse__ec_add__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__ec_add_points__okay)
+{
+    ec_add_points command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "ec-add-points",
+        "--",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__ec_add_secrets__okay)
 {
     ec_add_secrets command;
@@ -3060,6 +3078,63 @@ BC_AUTO_TEST_CASE(generated__parse__slip39_split__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__sp_address_decode__okay)
+{
+    sp_address_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-address-decode",
+        "--",
+        "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_address_encode__okay)
+{
+    sp_address_encode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-address-encode",
+        "--silent_prefix", "bc",
+        "--",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_input_hash__okay)
+{
+    sp_input_hash command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-input-hash",
+        "--point", "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16:0",
+        "--",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__sp_key_decode__okay)
 {
     sp_key_decode command;
@@ -3078,6 +3153,25 @@ BC_AUTO_TEST_CASE(generated__parse__sp_key_decode__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__sp_label__okay)
+{
+    sp_label command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-label",
+        "--label", "42",
+        "--",
+        "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__sp_scan_encode__okay)
 {
     sp_scan_encode command;
@@ -3086,7 +3180,27 @@ BC_AUTO_TEST_CASE(generated__parse__sp_scan_encode__okay)
     const char* argv[]
     {
         "sp-scan-encode",
-        "--prefix", "bc",
+        "--silent_prefix", "bc",
+        "--",
+        "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
+        "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__sp_shared__okay)
+{
+    sp_shared command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "sp-shared",
+        "--index", "42",
         "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
@@ -3106,7 +3220,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_spend_encode__okay)
     const char* argv[]
     {
         "sp-spend-encode",
-        "--prefix", "bc",
+        "--silent_prefix", "bc",
         "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",

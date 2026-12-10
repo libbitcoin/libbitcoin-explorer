@@ -419,6 +419,20 @@ BC_AUTO_TEST_CASE(generated__help__ec_add__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__ec_add_points__okay_output)
+{
+    ec_add_points command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "ec-add-points", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__ec_add_secrets__okay_output)
 {
     ec_add_secrets command;
@@ -2239,6 +2253,48 @@ BC_AUTO_TEST_CASE(generated__help__slip39_split__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__sp_address_decode__okay_output)
+{
+    sp_address_decode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-address-decode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__sp_address_encode__okay_output)
+{
+    sp_address_encode command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-address-encode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__sp_input_hash__okay_output)
+{
+    sp_input_hash command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-input-hash", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__sp_key_decode__okay_output)
 {
     sp_key_decode command;
@@ -2253,12 +2309,40 @@ BC_AUTO_TEST_CASE(generated__help__sp_key_decode__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__sp_label__okay_output)
+{
+    sp_label command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-label", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__sp_scan_encode__okay_output)
 {
     sp_scan_encode command;
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "sp-scan-encode", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__sp_shared__okay_output)
+{
+    sp_shared command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "sp-shared", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());

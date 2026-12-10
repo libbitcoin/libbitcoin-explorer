@@ -48,6 +48,7 @@
 #include <bitcoin/explorer/commands/dsc-decode.hpp>
 #include <bitcoin/explorer/commands/dsc-derive.hpp>
 #include <bitcoin/explorer/commands/ec-add.hpp>
+#include <bitcoin/explorer/commands/ec-add-points.hpp>
 #include <bitcoin/explorer/commands/ec-add-secrets.hpp>
 #include <bitcoin/explorer/commands/ec-decompress.hpp>
 #include <bitcoin/explorer/commands/ec-multiply.hpp>
@@ -178,8 +179,13 @@
 #include <bitcoin/explorer/commands/slip39-combine.hpp>
 #include <bitcoin/explorer/commands/slip39-decode.hpp>
 #include <bitcoin/explorer/commands/slip39-split.hpp>
+#include <bitcoin/explorer/commands/sp-address-decode.hpp>
+#include <bitcoin/explorer/commands/sp-address-encode.hpp>
+#include <bitcoin/explorer/commands/sp-input-hash.hpp>
 #include <bitcoin/explorer/commands/sp-key-decode.hpp>
+#include <bitcoin/explorer/commands/sp-label.hpp>
 #include <bitcoin/explorer/commands/sp-scan-encode.hpp>
+#include <bitcoin/explorer/commands/sp-shared.hpp>
 #include <bitcoin/explorer/commands/sp-spend-encode.hpp>
 #include <bitcoin/explorer/commands/stealth-public.hpp>
 #include <bitcoin/explorer/commands/stealth-secret.hpp>
