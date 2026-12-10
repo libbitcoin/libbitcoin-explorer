@@ -513,9 +513,6 @@
     <ClCompile Include="..\..\..\..\test\config\sighash.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\test\config\silent_key.cpp">
-      <Filter>src\config</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\..\test\config\tls_key.cpp">
       <Filter>src\config</Filter>
     </ClCompile>

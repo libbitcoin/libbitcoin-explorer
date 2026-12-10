@@ -131,7 +131,7 @@ public:
         )
         (
             "KEY",
-            value<explorer::config::silent_key>(&argument_.key),
+            value<system::wallet::silent_key>(&argument_.key),
             "The scan or spend key. If not specified the key is read from STDIN."
         );
 
@@ -165,7 +165,7 @@ public:
     /**
      * Get the value of the KEY argument.
      */
-    virtual explorer::config::silent_key& get_key_argument()
+    virtual system::wallet::silent_key& get_key_argument()
     {
         return argument_.key;
     }
@@ -174,7 +174,7 @@ public:
      * Set the value of the KEY argument.
      */
     virtual void set_key_argument(
-        const explorer::config::silent_key& value)
+        const system::wallet::silent_key& value)
     {
         argument_.key = value;
     }
@@ -210,7 +210,7 @@ private:
         {
         }
 
-        explorer::config::silent_key key;
+        system::wallet::silent_key key;
     } argument_;
 
     /**

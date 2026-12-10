@@ -279,7 +279,6 @@
     <ClCompile Include="..\..\..\..\src\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\src\config\share.cpp" />
     <ClCompile Include="..\..\..\..\src\config\signature.cpp" />
-    <ClCompile Include="..\..\..\..\src\config\silent_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\tls_key.cpp" />
     <ClCompile Include="..\..\..\..\src\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\src\define.cpp" />
@@ -507,7 +506,6 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\share.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\sighash.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\signature.hpp" />
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\silent_key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\tls_key.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\witness_prefix.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\wrapper.hpp" />

@@ -33,22 +33,19 @@ console_result sp_key_decode::invoke(std::ostream& output, std::ostream&)
 {
     // Bound parameters.
     const std::string& prefix = get_silent_prefix_option();
-    const explorer::config::silent_key::type& key = get_key_argument();
-
-    ec_compressed scan{};
-    secret_to_public(scan, key.scan);
+    const auto& key = get_key_argument();
 
     json::object silent
     {
-        { "prefix", key.prefix },
-        { "scan", encode_base16(key.scan) },
-        { "spend", encode_base16(key.spend) }
+        { "prefix", key.prefix() },
+        { "scan", encode_base16(key.scan_secret()) },
+        { "spend", encode_base16(key.spend_key()) }
     };
 
-    if (key.secret.has_value())
-        silent["secret"] = encode_base16(key.secret.value());
+    if (key.is_spend())
+        silent["secret"] = encode_base16(key.spend_secret());
 
-    silent["address"] = silent_payment::to_address(scan, key.spend, prefix);
+    silent["address"] = key.to_address(prefix).encoded();
 
     write_stream(output, json::object{ { "silent", silent } });
     return console_result::okay;

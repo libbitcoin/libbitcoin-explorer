@@ -43,8 +43,7 @@ console_result sp_scan_encode::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    output << silent_payment::to_scan_key(scan, spend.point(), prefix)
-        << std::endl;
+    output << silent_key{ scan, spend.point(), prefix }.encoded() << std::endl;
     return console_result::okay;
 }
 

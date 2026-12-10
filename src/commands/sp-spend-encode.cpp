@@ -36,7 +36,7 @@ console_result sp_spend_encode::invoke(std::ostream& output, std::ostream&)
     const ec_secret& scan = get_scan_secret_argument();
     const ec_secret& spend = get_spend_secret_argument();
 
-    output << silent_payment::to_spend_key(scan, spend, prefix) << std::endl;
+    output << silent_key{ scan, spend, prefix }.encoded() << std::endl;
     return console_result::okay;
 }
 

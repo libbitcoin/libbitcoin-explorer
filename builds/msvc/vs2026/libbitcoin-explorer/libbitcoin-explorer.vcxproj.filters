@@ -528,9 +528,6 @@
     <ClCompile Include="..\..\..\..\src\config\signature.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\src\config\silent_key.cpp">
-      <Filter>src\config</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\..\src\config\tls_key.cpp">
       <Filter>src\config</Filter>
     </ClCompile>
@@ -1200,9 +1197,6 @@
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\signature.hpp">
-      <Filter>include\bitcoin\explorer\config</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\silent_key.hpp">
       <Filter>include\bitcoin\explorer\config</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\config\tls_key.hpp">

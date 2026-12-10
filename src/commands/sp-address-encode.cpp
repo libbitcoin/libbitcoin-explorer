@@ -43,7 +43,7 @@ console_result sp_address_encode::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    output << silent_payment::to_address(scan.point(), spend.point(), prefix)
+    output << silent_address{ scan.point(), spend.point(), prefix }.encoded()
         << std::endl;
     return console_result::okay;
 }

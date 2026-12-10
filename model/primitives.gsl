@@ -127,7 +127,7 @@ function global.map_type(type)
     my.type_witness_prefix_bx = "explorer::config::witness_prefix"
     my.type_credential_bx = "network::config::credential"
     my.type_silent_address_bx = "system::wallet::silent_address"
-    my.type_silent_key_bx = "explorer::config::silent_key"
+    my.type_silent_key_bx = "system::wallet::silent_key"
     my.type_selection_bx = "system::config::selection"
     my.type_wrapper_bx = "explorer::config::wrapper"
 
@@ -408,7 +408,7 @@ function global.sample_value(type)
         return "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16:0"
     elsif (my.type = "system::wallet::silent_address")
         return "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv"
-    elsif (my.type = "explorer::config::silent_key")
+    elsif (my.type = "system::wallet::silent_key")
         return "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm"
     elsif (my.type = "system::config::selection")
         return "mainnet"

@@ -2290,7 +2290,7 @@ BC_AUTO_TEST_CASE(generated__property__sp_key_decode__round_trips)
 {
     sp_key_decode command;
 
-    const explorer::config::silent_key key_argument{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" };
+    const system::wallet::silent_key key_argument{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" };
     command.set_key_argument(key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_key_argument()), serial(key_argument));
 

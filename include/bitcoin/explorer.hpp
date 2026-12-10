@@ -236,7 +236,6 @@
 #include <bitcoin/explorer/config/share.hpp>
 #include <bitcoin/explorer/config/sighash.hpp>
 #include <bitcoin/explorer/config/signature.hpp>
-#include <bitcoin/explorer/config/silent_key.hpp>
 #include <bitcoin/explorer/config/tls_key.hpp>
 #include <bitcoin/explorer/config/witness_prefix.hpp>
 #include <bitcoin/explorer/config/wrapper.hpp>
