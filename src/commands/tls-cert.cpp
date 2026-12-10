@@ -88,8 +88,8 @@ console_result tls_cert::invoke(std::ostream& output, std::ostream& error)
 
     x509::subject subject{};
     subject.common_name = name;
-    for (const std::string& host: hosts)
-        subject.dns_names.push_back(host);
+    for (const auto& host: hosts)
+        subject.dns_names.push_back(host.host());
 
     for (const ip::address& address: ips)
         subject.ip_addresses.push_back(to_bytes(address));

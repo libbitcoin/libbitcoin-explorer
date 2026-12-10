@@ -21,6 +21,7 @@
 
 #include <filesystem>
 #include <bitcoin/system.hpp>
+#include <bitcoin/network/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 #include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/utility.hpp>
@@ -123,6 +124,16 @@ public:
         std::ostream&)
     {
         return console_result::failure;
+    }
+
+    /**
+     * Initialize the members from the bound parameters.
+     * @param[out]  message  The reason for failure.
+     * @return               True if the members are initialized.
+     */
+    virtual bool initialize(std::string&)
+    {
+        return true;
     }
 
     /**
@@ -1227,7 +1238,7 @@ public:
     /**
      * Get the value of the server.credential setting.
      */
-    virtual std::string get_server_credential_setting() const
+    virtual network::config::credential get_server_credential_setting() const
     {
         return setting_.server.credential;
     }
@@ -1235,7 +1246,7 @@ public:
     /**
      * Set the value of the server.credential setting.
      */
-    virtual void set_server_credential_setting(std::string value)
+    virtual void set_server_credential_setting(network::config::credential value)
     {
         setting_.server.credential = value;
     }
@@ -1410,7 +1421,7 @@ private:
             std::filesystem::path cert_path;
             std::filesystem::path key_path;
             std::string key_pass;
-            std::string credential;
+            network::config::credential credential;
         } server;
 
         setting()

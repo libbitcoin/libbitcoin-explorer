@@ -83,9 +83,10 @@ BC_AUTO_TEST_CASE(parser__parse__dsc_decode_stdin_newline__loads_argument)
     const char* argv[]{ "dsc-decode" };
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
-    std::stringstream text;
-    text << command.get_descriptor_argument();
-    BC_REQUIRE_EQUAL(text.str(), "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)");
+    std::stringstream output;
+    std::stringstream error;
+    BC_REQUIRE(command.invoke(output, error) == console_result::okay);
+    BC_REQUIRE_EQUAL(output.str(), "{\"descriptor\":\"wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak\",\"checksum\":\"ucxz0gak\",\"ranged\":false,\"solvable\":true,\"private\":false}\n");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__dice_entropy_stdin_newline__loads_argument)
@@ -181,7 +182,7 @@ BC_AUTO_TEST_CASE(parser__parse__config_relative_paths__rooted_at_config_directo
     BC_REQUIRE_EQUAL(command.get_server_cert_path_setting(), directory / "client.pem");
     BC_REQUIRE_EQUAL(command.get_server_key_path_setting(), directory / "client.key");
     BC_REQUIRE_EQUAL(command.get_server_key_pass_setting(), "password");
-    BC_REQUIRE_EQUAL(command.get_server_credential_setting(), "alice:secret");
+    BC_REQUIRE_EQUAL(command.get_server_credential_setting().to_string(), "alice:secret");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__no_config__unrooted_empty_paths)
@@ -331,6 +332,42 @@ BC_AUTO_TEST_CASE(parser__parse__version_option__option_governs)
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 6, argv), message);
     BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 7u);
+}
+
+BC_AUTO_TEST_CASE(parser__parse__invalid_descriptor__false_message)
+{
+    commands::dsc_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "dsc-decode", "wpkh(baadf00d)" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(!metadata.parse(message, input, 2, argv));
+    BC_REQUIRE_EQUAL(message, BX_DSC_DECODE_INVALID);
+}
+
+BC_AUTO_TEST_CASE(parser__parse__network_descriptor__network_context)
+{
+    commands::dsc_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzG87VKp/0/*)" };
+    explorer::parser metadata(command);
+    BC_REQUIRE_MESSAGE(metadata.parse(message, input, 4, argv), message);
+    std::stringstream output;
+    std::stringstream error;
+    BC_REQUIRE(command.invoke(output, error) == console_result::okay);
+    BC_REQUIRE_EQUAL(output.str(), "{\"descriptor\":\"wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzG87VKp/0/*)#qvnrzae8\",\"checksum\":\"qvnrzae8\",\"ranged\":true,\"solvable\":true,\"private\":false}\n");
+}
+
+BC_AUTO_TEST_CASE(parser__parse__mainnet_descriptor_testnet__false_message)
+{
+    commands::dsc_decode command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh([d34db33f/84h/0h/0h]xpub6DJ2dNUysrn5Vt36jH2KLBT2i1auw1tTSSomg8PhqNiUtx8QX2SvC9nrHu81fT41fvDUnhMjEzQgXnQjKEu3oaqMSzhSrHMxyyoEAmUHQbY/0/*)" };
+    explorer::parser metadata(command);
+    BC_REQUIRE(!metadata.parse(message, input, 4, argv));
+    BC_REQUIRE_EQUAL(message, BX_DSC_DECODE_INVALID);
 }
 
 BC_AUTO_TEST_SUITE_END()

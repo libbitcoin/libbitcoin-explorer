@@ -141,7 +141,7 @@ public:
         )
         (
             "host,o",
-            value<std::vector<explorer::config::dns_name>>(&option_.hosts),
+            value<system::config::endpoints>(&option_.hosts),
             "A DNS host name of the server. Specify once for each name."
         )
         (
@@ -224,7 +224,7 @@ public:
     /**
      * Get the value of the host options.
      */
-    virtual std::vector<explorer::config::dns_name>& get_hosts_option()
+    virtual system::config::endpoints& get_hosts_option()
     {
         return option_.hosts;
     }
@@ -233,7 +233,7 @@ public:
      * Set the value of the host options.
      */
     virtual void set_hosts_option(
-        const std::vector<explorer::config::dns_name>& value)
+        const system::config::endpoints& value)
     {
         option_.hosts = value;
     }
@@ -323,7 +323,7 @@ private:
         }
 
         std::string name;
-        std::vector<explorer::config::dns_name> hosts;
+        system::config::endpoints hosts;
         std::vector<explorer::config::ip_address> ips;
         uint64_t not_before;
         uint32_t days;

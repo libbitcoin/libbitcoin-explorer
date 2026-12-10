@@ -137,19 +137,14 @@ static network::code to_context(tls::context& out,
 }
 
 // The basic authorization field value of 'username:password[:methods]'.
-static std::string to_authorization(const std::string& credential) NOEXCEPT
+static std::string to_authorization(
+    const network::config::credential& credential) NOEXCEPT
 {
-    if (credential.empty())
+    if (credential.username().empty() && credential.password().empty())
         return {};
 
-    const auto colon = credential.find(':');
-    const auto username = credential.substr(zero, colon);
-    const auto password = colon == std::string::npos ? std::string{} :
-        credential.substr(add1(colon),
-            credential.find(':', add1(colon)) - add1(colon));
-
-    return "Basic " + system::encode_base64(
-        system::to_chunk(username + ":" + password));
+    return "Basic " + system::encode_base64(system::to_chunk(
+        credential.username() + ":" + credential.password()));
 }
 
 // One http request, each step of which (resolve, connect, handshake, write,

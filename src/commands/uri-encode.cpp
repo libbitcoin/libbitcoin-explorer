@@ -28,20 +28,24 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::wallet;
 
- console_result uri_encode::invoke(std::ostream& output, std::ostream&)
+ console_result uri_encode::invoke(std::ostream& output, std::ostream& error)
  {
      // Bound parameters.
      const auto& amount = get_amount_option();
      const auto& label = get_label_option();
      const auto& message = get_message_option();
      const auto& request = get_request_option();
-     const std::string& address = get_address_argument();
+     const auto& address = get_address_argument();
+
+     if (address.is_silent())
+     {
+         error << BX_URI_ENCODE_SILENT_ADDRESS << std::endl;
+         return console_result::failure;
+     }
 
      bitcoin_uri uri;
-
-     // Address is already validated and cannot fail to reparse.
-     if (!address.empty())
-         /* bool */ uri.set_address(address);
+     if (address)
+         /* bool */ uri.set_address(address.encoded());
 
      if (amount > 0)
          uri.set_amount(amount);

@@ -323,7 +323,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_decode__round_trips)
 {
     dsc_decode command;
 
-    const explorer::config::descriptor descriptor_argument{ "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" };
+    const std::string descriptor_argument{ "string" };
     command.set_descriptor_argument(descriptor_argument);
     BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
 
@@ -368,7 +368,7 @@ BC_AUTO_TEST_CASE(generated__property__dsc_derive__round_trips)
 {
     dsc_derive command;
 
-    const explorer::config::descriptor descriptor_argument{ "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" };
+    const std::string descriptor_argument{ "string" };
     command.set_descriptor_argument(descriptor_argument);
     BC_REQUIRE_EQUAL(serial(command.get_descriptor_argument()), serial(descriptor_argument));
 
@@ -2251,7 +2251,7 @@ BC_AUTO_TEST_CASE(generated__property__sp_address_decode__round_trips)
 {
     sp_address_decode command;
 
-    const explorer::config::silent_address address_argument{ "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv" };
+    const system::wallet::silent_address address_argument{ "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 }
@@ -2504,7 +2504,7 @@ BC_AUTO_TEST_CASE(generated__property__tls_cert__round_trips)
     command.set_name_option(name_option);
     BC_REQUIRE_EQUAL(serial(command.get_name_option()), serial(name_option));
 
-    const std::vector<explorer::config::dns_name> hosts_option{ { "localhost" } };
+    const system::config::endpoints hosts_option{ { "localhost" } };
     command.set_hosts_option(hosts_option);
     BC_REQUIRE_EQUAL(serial(command.get_hosts_option()), serial(hosts_option));
 
@@ -2598,7 +2598,7 @@ BC_AUTO_TEST_CASE(generated__property__uri_encode__round_trips)
 {
     uri_encode command;
 
-    const explorer::config::address address_argument{ "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L" };
+    const system::wallet::address address_argument{ "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 

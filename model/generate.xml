@@ -84,7 +84,7 @@
     <setting name="cert_path" type="path" description="The path to the client certificate file (.PEM), enables client authentication." />
     <setting name="key_path" type="path" description="The path to the client private key file (.PEM), for client authentication." />
     <setting name="key_pass" type="string" secret="true" description="The password to decrypt the client private key file (.PEM), optional." />
-    <setting name="credential" type="string" secret="true" description="The 'username:password' authorization (not secure)." />
+    <setting name="credential" type="credential" secret="true" description="The 'username:password' authorization (not secure)." />
   </configuration>
 
   <!-- General resources. -->
@@ -252,7 +252,9 @@
     <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
     <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
     <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
-    <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" sample="addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <member name="network" type="system::wallet::context" description="The prefix context of the options." />
+    <member name="descriptor" type="system::wallet::descriptor" description="The descriptor under the prefix context." />
     <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
   </command>
 
@@ -268,7 +270,9 @@
     <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
     <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
     <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
-    <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" sample="addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <member name="network" type="system::wallet::context" description="The prefix context of the options." />
+    <member name="descriptor" type="system::wallet::descriptor" description="The descriptor under the prefix context." />
     <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
     <define name="BX_DSC_DERIVE_FAILED" value="The descriptor cannot be derived at the index." />
     <define name="BX_DSC_DERIVE_SILENT" value="A silent payment descriptor has no output scripts." />
@@ -1179,7 +1183,7 @@
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-384 or P-256 private key, for use with a Libbitcoin server.">
     <option name="name" shortcut="m" type="string" description="The subject common name of the certificate." />
-    <option name="host" shortcut="o" multiple="true" type="dns_name" description="A DNS host name of the server. Specify once for each name." />
+    <option name="host" shortcut="o" multiple="true" type="endpoint" description="A DNS host name of the server. Specify once for each name." />
     <option name="ip" multiple="true" type="ip_address" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
     <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
     <option name="days" type="uint32_t" default="365" description="The length of the validity period in days, defaults to 365." />
@@ -1232,6 +1236,7 @@
     <option name="message" type="string" description="The value of the message parameter." />
     <option name="request" type="string" description="The value of the payment request parameter." />
     <argument name="ADDRESS" type="address" description="The payment address for the address part." />
+    <define name="BX_URI_ENCODE_SILENT_ADDRESS" value="A silent payment address is not supported." />
   </command>
 
   <command symbol="validate-tx" formerly="validtx" output="string" category="ONLINE" network="true" description="Determine if a transaction is valid for submission to the blockchain. Requires a Libbitcoin server connection.">

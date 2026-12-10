@@ -218,14 +218,11 @@
 #include <bitcoin/explorer/commands/witness-encode.hpp>
 #include <bitcoin/explorer/commands/witness-to-key.hpp>
 #include <bitcoin/explorer/commands/witness-to-script.hpp>
-#include <bitcoin/explorer/config/address.hpp>
 #include <bitcoin/explorer/config/algorithm.hpp>
 #include <bitcoin/explorer/config/btc.hpp>
 #include <bitcoin/explorer/config/byte.hpp>
 #include <bitcoin/explorer/config/bytes.hpp>
 #include <bitcoin/explorer/config/config.hpp>
-#include <bitcoin/explorer/config/descriptor.hpp>
-#include <bitcoin/explorer/config/dns_name.hpp>
 #include <bitcoin/explorer/config/ec_private.hpp>
 #include <bitcoin/explorer/config/electrum.hpp>
 #include <bitcoin/explorer/config/group.hpp>
@@ -239,7 +236,6 @@
 #include <bitcoin/explorer/config/share.hpp>
 #include <bitcoin/explorer/config/sighash.hpp>
 #include <bitcoin/explorer/config/signature.hpp>
-#include <bitcoin/explorer/config/silent_address.hpp>
 #include <bitcoin/explorer/config/silent_key.hpp>
 #include <bitcoin/explorer/config/tls_key.hpp>
 #include <bitcoin/explorer/config/witness_prefix.hpp>

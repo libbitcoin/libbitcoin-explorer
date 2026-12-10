@@ -56,7 +56,7 @@ BC_AUTO_TEST_CASE(settings__invoke__test_values__okay_output)
     command.set_server_cert_path_setting("client.pem");
     command.set_server_key_path_setting("client.key");
     command.set_server_key_pass_setting("password");
-    command.set_server_credential_setting("alice:secret");
+    command.set_server_credential_setting(network::config::credential{ "alice:secret" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(BX_SETTINGS_TEST_VALUES);
 }

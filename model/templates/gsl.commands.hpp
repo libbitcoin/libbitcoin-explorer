@@ -316,6 +316,15 @@ public:
     virtual console_result invoke(std::ostream& output,
         std::ostream& cerr);
 .endif
+.if count(command.member) > 0
+
+    /**
+     * Initialize the members from the bound parameters.
+     * @param[out]  message  The reason for failure.
+     * @return               True if the members are initialized.
+     */
+    virtual bool initialize(std::string& message);
+.endif
 
     /* Properties */
 
@@ -418,6 +427,16 @@ private:
         $(vector_type) $(pluralized_name:lower,c);
 .endfor
     } option_;
+.if count(command.member) > 0
+
+protected:
+.   for member
+    /**
+     * $(member.description)
+     */
+    $(member.type) $(member.name){};
+.   endfor
+.endif
 };
 
 } // namespace commands
