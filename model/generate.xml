@@ -55,6 +55,9 @@
     <setting name="bip54_sigops" type="bool" description="Limit legacy signature operations per transaction, defaults to {} (soft fork)." />
     <setting name="bip54_txsize" type="bool" description="Disallow 64 byte witness-stripped transactions, defaults to {} (soft fork)." />
     <setting name="bip54_coinbase" type="bool" description="Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)." />
+    <setting name="bip360" type="bool" description="Witness version 2 (pay to merkle root), defaults to {} (soft fork)." />
+    <setting name="bip_csmux" type="bool" description="Leaf version 0xc2 (signature scheme multiplexing), defaults to {} (soft fork)." />
+    <setting name="bip_panic" type="bool" description="SHRINCS as a bip_csmux signature scheme, defaults to {} (soft fork)." />
     <setting name="time_warp_patch" type="bool" description="Assume time_warp_patch activation if enabled, defaults to {} (testnet4)." />
     <setting name="block_storm_patch" type="bool" description="Assume block_storm_patch activation if enabled, defaults to {} (testnet4)." />
     <setting name="signet" type="bool" description="Require signet block solutions, defaults to {} (signet)." />
