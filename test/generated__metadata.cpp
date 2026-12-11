@@ -1172,6 +1172,22 @@ BC_AUTO_TEST_CASE(generated__metadata__noise_public__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__p2mr_address__returns_expected_values)
+{
+    p2mr_address command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__p2mr_control__returns_expected_values)
+{
+    p2mr_control command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__qrcode__returns_expected_values)
 {
     qrcode command;
@@ -1272,6 +1288,22 @@ BC_AUTO_TEST_CASE(generated__metadata__sha512__returns_expected_values)
 {
     sha512 command;
     BC_REQUIRE_EQUAL(command.category(), "HASH");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__shrincs_public__returns_expected_values)
+{
+    shrincs_public command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__shrincs_sign__returns_expected_values)
+{
+    shrincs_sign command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
     BC_REQUIRE(!command.requires_raw_input());
     BC_REQUIRE(!command.requires_raw_output());
 }

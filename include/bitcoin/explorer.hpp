@@ -168,6 +168,8 @@
 #include <bitcoin/explorer/commands/noise-cert.hpp>
 #include <bitcoin/explorer/commands/noise-new.hpp>
 #include <bitcoin/explorer/commands/noise-public.hpp>
+#include <bitcoin/explorer/commands/p2mr-address.hpp>
+#include <bitcoin/explorer/commands/p2mr-control.hpp>
 #include <bitcoin/explorer/commands/qrcode.hpp>
 #include <bitcoin/explorer/commands/ripemd160.hpp>
 #include <bitcoin/explorer/commands/satoshi-to-btc.hpp>
@@ -181,6 +183,8 @@
 #include <bitcoin/explorer/commands/sha160.hpp>
 #include <bitcoin/explorer/commands/sha256.hpp>
 #include <bitcoin/explorer/commands/sha512.hpp>
+#include <bitcoin/explorer/commands/shrincs-public.hpp>
+#include <bitcoin/explorer/commands/shrincs-sign.hpp>
 #include <bitcoin/explorer/commands/slip39-combine.hpp>
 #include <bitcoin/explorer/commands/slip39-decode.hpp>
 #include <bitcoin/explorer/commands/slip39-split.hpp>

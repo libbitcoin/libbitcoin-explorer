@@ -742,6 +742,16 @@ BC_AUTO_TEST_CASE(generated__find__noise_public__returns_object)
     BC_REQUIRE(find("noise-public") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__p2mr_address__returns_object)
+{
+    BC_REQUIRE(find("p2mr-address") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__p2mr_control__returns_object)
+{
+    BC_REQUIRE(find("p2mr-control") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__qrcode__returns_object)
 {
     BC_REQUIRE(find("qrcode") != nullptr);
@@ -805,6 +815,16 @@ BC_AUTO_TEST_CASE(generated__find__sha256__returns_object)
 BC_AUTO_TEST_CASE(generated__find__sha512__returns_object)
 {
     BC_REQUIRE(find("sha512") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__shrincs_public__returns_object)
+{
+    BC_REQUIRE(find("shrincs-public") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__shrincs_sign__returns_object)
+{
+    BC_REQUIRE(find("shrincs-sign") != nullptr);
 }
 
 BC_AUTO_TEST_CASE(generated__find__slip39_combine__returns_object)

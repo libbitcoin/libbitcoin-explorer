@@ -150,6 +150,8 @@ _bx()
         noise-cert
         noise-new
         noise-public
+        p2mr-address
+        p2mr-control
         qrcode
         ripemd160
         satoshi-to-btc
@@ -163,6 +165,8 @@ _bx()
         sha160
         sha256
         sha512
+        shrincs-public
+        shrincs-sign
         slip39-combine
         slip39-decode
         slip39-split
@@ -371,6 +375,9 @@ _bx()
         noise-cert)
             options="--valid_from -v --days -d --auxiliary -a"
             ;;
+        p2mr-control)
+            options="--path -p --version -v"
+            ;;
         qrcode)
             options="--margin -m --pixels -p --version -v"
             ;;
@@ -382,6 +389,12 @@ _bx()
             ;;
         script-to-key)
             options="--version -v"
+            ;;
+        shrincs-public)
+            options="--depth -d --balanced -b"
+            ;;
+        shrincs-sign)
+            options="--anyone -a --index -i --sign_type -s --prevout -p --depth -d --balanced -b --count -u"
             ;;
         slip39-combine)
             options="--passphrase -p"

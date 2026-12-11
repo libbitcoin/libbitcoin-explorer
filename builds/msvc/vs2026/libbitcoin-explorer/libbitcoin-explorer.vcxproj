@@ -213,6 +213,8 @@
     <ClCompile Include="..\..\..\..\src\commands\noise-cert.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\noise-new.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\noise-public.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\p2mr-address.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\p2mr-control.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\qrcode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ripemd160.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\satoshi-to-btc.cpp" />
@@ -226,6 +228,8 @@
     <ClCompile Include="..\..\..\..\src\commands\sha160.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\sha256.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\sha512.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\shrincs-public.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\shrincs-sign.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\slip39-combine.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\slip39-decode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\slip39-split.cpp" />
@@ -437,6 +441,8 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\noise-cert.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\noise-new.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\noise-public.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p2mr-address.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p2mr-control.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\qrcode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ripemd160.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\satoshi-to-btc.hpp" />
@@ -450,6 +456,8 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sha160.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sha256.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\sha512.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\shrincs-public.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\shrincs-sign.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-combine.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-decode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\slip39-split.hpp" />

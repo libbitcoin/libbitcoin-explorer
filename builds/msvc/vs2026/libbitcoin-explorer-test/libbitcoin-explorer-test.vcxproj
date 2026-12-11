@@ -195,6 +195,8 @@
     <ClCompile Include="..\..\..\..\test\commands\noise-cert.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\noise-new.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\noise-public.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\p2mr-address.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\p2mr-control.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\qrcode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ripemd160.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\satoshi-to-btc.cpp" />
@@ -208,6 +210,8 @@
     <ClCompile Include="..\..\..\..\test\commands\sha160.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\sha256.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\sha512.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\shrincs-public.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\shrincs-sign.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\slip39-combine.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\slip39-decode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\slip39-split.cpp" />
