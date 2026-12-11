@@ -101,5 +101,14 @@ BC_AUTO_TEST_CASE(bech32_encode__invoke__version_0_21_byte_program__failure_erro
     BX_REQUIRE_ERROR(BX_BECH32_ENCODE_INVALID_PROGRAM "\n");
 }
 
+BC_AUTO_TEST_CASE(bech32_encode__invoke__invalid_prefix__failure_error)
+{
+    BX_DECLARE_COMMAND(bech32_encode);
+    command.set_prefix_argument({ "bC" });
+    command.set_program_argument({ "751e76e8199196d454941c45d1b3a323f1433bd6" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_BECH32_ENCODE_INVALID_PREFIX "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

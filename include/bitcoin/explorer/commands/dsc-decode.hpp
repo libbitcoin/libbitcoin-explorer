@@ -152,7 +152,7 @@ public:
         )
         (
             "prefix,x",
-            value<explorer::config::witness_prefix>(&option_.prefix),
+            value<std::string>(&option_.prefix),
             "The witness address prefix, defaults to that of the network."
         )
         (
@@ -162,22 +162,22 @@ public:
         )
         (
             "silent_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.silent_prefix),
+            value<std::string>(&option_.silent_prefix),
             "The silent payment address prefix, defaults to that of the network."
         )
         (
             "scan_prefix,a",
-            value<explorer::config::witness_prefix>(&option_.scan_prefix),
+            value<std::string>(&option_.scan_prefix),
             "The silent payment scan key prefix, defaults to that of the network."
         )
         (
             "spend_prefix,d",
-            value<explorer::config::witness_prefix>(&option_.spend_prefix),
+            value<std::string>(&option_.spend_prefix),
             "The silent payment spend key prefix, defaults to that of the network."
         )
         (
             "DESCRIPTOR",
-            value<explorer::config::descriptor>(&argument_.descriptor),
+            value<std::string>(&argument_.descriptor),
             "The descriptor. If not specified the descriptor is read from STDIN."
         );
 
@@ -254,12 +254,19 @@ public:
     virtual console_result invoke(std::ostream& output,
         std::ostream& cerr);
 
+    /**
+     * Initialize the members from the bound parameters.
+     * @param[out]  message  The reason for failure.
+     * @return               True if the members are initialized.
+     */
+    virtual bool initialize(std::string& message);
+
     /* Properties */
 
     /**
      * Get the value of the DESCRIPTOR argument.
      */
-    virtual explorer::config::descriptor& get_descriptor_argument()
+    virtual std::string& get_descriptor_argument()
     {
         return argument_.descriptor;
     }
@@ -268,7 +275,7 @@ public:
      * Set the value of the DESCRIPTOR argument.
      */
     virtual void set_descriptor_argument(
-        const explorer::config::descriptor& value)
+        const std::string& value)
     {
         argument_.descriptor = value;
     }
@@ -344,7 +351,7 @@ public:
     /**
      * Get the value of the prefix option.
      */
-    virtual explorer::config::witness_prefix& get_prefix_option()
+    virtual std::string& get_prefix_option()
     {
         return option_.prefix;
     }
@@ -353,7 +360,7 @@ public:
      * Set the value of the prefix option.
      */
     virtual void set_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.prefix = value;
     }
@@ -378,7 +385,7 @@ public:
     /**
      * Get the value of the silent_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_silent_prefix_option()
+    virtual std::string& get_silent_prefix_option()
     {
         return option_.silent_prefix;
     }
@@ -387,7 +394,7 @@ public:
      * Set the value of the silent_prefix option.
      */
     virtual void set_silent_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.silent_prefix = value;
     }
@@ -395,7 +402,7 @@ public:
     /**
      * Get the value of the scan_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_scan_prefix_option()
+    virtual std::string& get_scan_prefix_option()
     {
         return option_.scan_prefix;
     }
@@ -404,7 +411,7 @@ public:
      * Set the value of the scan_prefix option.
      */
     virtual void set_scan_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.scan_prefix = value;
     }
@@ -412,7 +419,7 @@ public:
     /**
      * Get the value of the spend_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_spend_prefix_option()
+    virtual std::string& get_spend_prefix_option()
     {
         return option_.spend_prefix;
     }
@@ -421,7 +428,7 @@ public:
      * Set the value of the spend_prefix option.
      */
     virtual void set_spend_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.spend_prefix = value;
     }
@@ -440,7 +447,7 @@ private:
         {
         }
 
-        explorer::config::descriptor descriptor;
+        std::string descriptor;
     } argument_;
 
     /**
@@ -467,12 +474,22 @@ private:
         uint32_t public_version;
         explorer::config::byte key_version;
         explorer::config::byte script_version;
-        explorer::config::witness_prefix prefix;
+        std::string prefix;
         explorer::config::byte wif_version;
-        explorer::config::witness_prefix silent_prefix;
-        explorer::config::witness_prefix scan_prefix;
-        explorer::config::witness_prefix spend_prefix;
+        std::string silent_prefix;
+        std::string scan_prefix;
+        std::string spend_prefix;
     } option_;
+
+protected:
+    /**
+     * The prefix context of the options.
+     */
+    system::wallet::context network{};
+    /**
+     * The descriptor under the prefix context.
+     */
+    system::wallet::descriptor descriptor{};
 };
 
 } // namespace commands

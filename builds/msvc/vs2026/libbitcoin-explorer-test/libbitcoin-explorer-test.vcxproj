@@ -245,11 +245,8 @@
     <ClCompile Include="..\..\..\..\test\commands\witness-encode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\witness-to-key.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\witness-to-script.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\address.cpp" />
     <ClCompile Include="..\..\..\..\test\config\algorithm.cpp" />
     <ClCompile Include="..\..\..\..\test\config\byte.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\descriptor.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\dns_name.cpp" />
     <ClCompile Include="..\..\..\..\test\config\ec_private.cpp" />
     <ClCompile Include="..\..\..\..\test\config\electrum.cpp" />
     <ClCompile Include="..\..\..\..\test\config\group.cpp" />
@@ -263,10 +260,7 @@
     <ClCompile Include="..\..\..\..\test\config\script_type.cpp" />
     <ClCompile Include="..\..\..\..\test\config\share.cpp" />
     <ClCompile Include="..\..\..\..\test\config\sighash.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\silent_address.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\silent_key.cpp" />
     <ClCompile Include="..\..\..\..\test\config\tls_key.cpp" />
-    <ClCompile Include="..\..\..\..\test\config\witness_prefix.cpp" />
     <ClCompile Include="..\..\..\..\test\define.cpp" />
     <ClCompile Include="..\..\..\..\test\dispatch.cpp" />
     <ClCompile Include="..\..\..\..\test\display.cpp" />

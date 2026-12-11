@@ -33,14 +33,13 @@ console_result sp_address_decode::invoke(std::ostream& output,
     std::ostream&)
 {
     // Bound parameters.
-    const explorer::config::silent_address::type& address =
-        get_address_argument();
+    const auto& address = get_address_argument();
 
     const json::object silent
     {
-        { "prefix", address.prefix },
-        { "scan", encode_base16(address.scan) },
-        { "spend", encode_base16(address.spend) }
+        { "prefix", address.prefix() },
+        { "scan", encode_base16(address.scan_key()) },
+        { "spend", encode_base16(address.spend_key()) }
     };
 
     write_stream(output, json::object{ { "silent", silent } });

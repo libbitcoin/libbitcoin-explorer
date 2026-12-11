@@ -38,6 +38,8 @@ namespace commands {
     "The merkle root is not 32 bytes."
 #define BX_EC_TO_TAPROOT_INVALID_KEY \
     "The internal key cannot be tweaked."
+#define BX_EC_TO_TAPROOT_INVALID_PREFIX \
+    "The prefix is invalid."
 
 /**
  * Class to implement the ec-to-taproot command.
@@ -140,7 +142,7 @@ public:
         )
         (
             "prefix",
-            value<explorer::config::witness_prefix>(&argument_.prefix),
+            value<std::string>(&argument_.prefix),
             "The desired witness address prefix, defaults to that of the network."
         )
         (
@@ -179,7 +181,7 @@ public:
     /**
      * Get the value of the prefix argument.
      */
-    virtual explorer::config::witness_prefix& get_prefix_argument()
+    virtual std::string& get_prefix_argument()
     {
         return argument_.prefix;
     }
@@ -188,7 +190,7 @@ public:
      * Set the value of the prefix argument.
      */
     virtual void set_prefix_argument(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         argument_.prefix = value;
     }
@@ -242,7 +244,7 @@ private:
         {
         }
 
-        explorer::config::witness_prefix prefix;
+        std::string prefix;
         system::wallet::ec_public ec_public_key;
     } argument_;
 

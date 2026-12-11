@@ -32,6 +32,12 @@ namespace explorer {
 namespace commands {
 
 /**
+ * Various localizable strings.
+ */
+#define BX_SP_KEY_DECODE_INVALID_PREFIX \
+    "The prefix is invalid."
+
+/**
  * Class to implement the sp-key-decode command.
  */
 class BCX_API sp_key_decode
@@ -126,12 +132,12 @@ public:
         )
         (
             "silent_prefix,l",
-            value<explorer::config::witness_prefix>(&option_.silent_prefix),
+            value<std::string>(&option_.silent_prefix),
             "The silent payment address prefix, defaults to that of the network."
         )
         (
             "KEY",
-            value<explorer::config::silent_key>(&argument_.key),
+            value<system::wallet::silent_key>(&argument_.key),
             "The scan or spend key. If not specified the key is read from STDIN."
         );
 
@@ -165,7 +171,7 @@ public:
     /**
      * Get the value of the KEY argument.
      */
-    virtual explorer::config::silent_key& get_key_argument()
+    virtual system::wallet::silent_key& get_key_argument()
     {
         return argument_.key;
     }
@@ -174,7 +180,7 @@ public:
      * Set the value of the KEY argument.
      */
     virtual void set_key_argument(
-        const explorer::config::silent_key& value)
+        const system::wallet::silent_key& value)
     {
         argument_.key = value;
     }
@@ -182,7 +188,7 @@ public:
     /**
      * Get the value of the silent_prefix option.
      */
-    virtual explorer::config::witness_prefix& get_silent_prefix_option()
+    virtual std::string& get_silent_prefix_option()
     {
         return option_.silent_prefix;
     }
@@ -191,7 +197,7 @@ public:
      * Set the value of the silent_prefix option.
      */
     virtual void set_silent_prefix_option(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         option_.silent_prefix = value;
     }
@@ -210,7 +216,7 @@ private:
         {
         }
 
-        explorer::config::silent_key key;
+        system::wallet::silent_key key;
     } argument_;
 
     /**
@@ -225,7 +231,7 @@ private:
         {
         }
 
-        explorer::config::witness_prefix silent_prefix;
+        std::string silent_prefix;
     } option_;
 };
 

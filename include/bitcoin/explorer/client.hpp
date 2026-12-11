@@ -24,6 +24,7 @@
 #include <string>
 #include <vector>
 #include <bitcoin/system.hpp>
+#include <bitcoin/network/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 
 namespace libbitcoin {
@@ -49,7 +50,7 @@ public:
         std::string key_pass;
 
         /// The 'username:password' basic authorization, none if empty.
-        std::string credential;
+        network::config::credential credential;
     };
 
     /// Construct a client for the given service urls, tried in order.

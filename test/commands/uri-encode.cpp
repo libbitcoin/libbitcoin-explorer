@@ -112,5 +112,13 @@ BC_AUTO_TEST_CASE(uri_encode__invoke__taproot_address__okay_output)
     BX_REQUIRE_OUTPUT("bitcoin:bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0\n");
 }
 
+BC_AUTO_TEST_CASE(uri_encode__invoke__silent_address__failure_error)
+{
+    BX_DECLARE_COMMAND(uri_encode);
+    command.set_address_argument({ "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_URI_ENCODE_SILENT_ADDRESS "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

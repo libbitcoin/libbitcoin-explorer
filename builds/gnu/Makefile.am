@@ -211,12 +211,9 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/witness-encode.cpp \
     ${srcdir}/../../src/commands/witness-to-key.cpp \
     ${srcdir}/../../src/commands/witness-to-script.cpp \
-    ${srcdir}/../../src/config/address.cpp \
     ${srcdir}/../../src/config/btc.cpp \
     ${srcdir}/../../src/config/byte.cpp \
     ${srcdir}/../../src/config/bytes.cpp \
-    ${srcdir}/../../src/config/descriptor.cpp \
-    ${srcdir}/../../src/config/dns_name.cpp \
     ${srcdir}/../../src/config/ec_private.cpp \
     ${srcdir}/../../src/config/group.cpp \
     ${srcdir}/../../src/config/hd_key.cpp \
@@ -228,10 +225,7 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/config/script_type.cpp \
     ${srcdir}/../../src/config/share.cpp \
     ${srcdir}/../../src/config/signature.cpp \
-    ${srcdir}/../../src/config/silent_address.cpp \
-    ${srcdir}/../../src/config/silent_key.cpp \
-    ${srcdir}/../../src/config/tls_key.cpp \
-    ${srcdir}/../../src/config/witness_prefix.cpp
+    ${srcdir}/../../src/config/tls_key.cpp
 
 nodist_src_libbitcoin_explorer_la_SOURCES = \
     src/version.cpp
@@ -474,14 +468,11 @@ include_bitcoin_explorer_configdir = \
     ${includedir}/bitcoin/explorer/config
 
 include_bitcoin_explorer_config_HEADERS = \
-    ${srcdir}/../../include/bitcoin/explorer/config/address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/algorithm.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/btc.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/byte.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/bytes.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/config.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/descriptor.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/dns_name.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/ec_private.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/electrum.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/group.hpp \
@@ -495,10 +486,7 @@ include_bitcoin_explorer_config_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/config/share.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/sighash.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/signature.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/silent_address.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/silent_key.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/tls_key.hpp \
-    ${srcdir}/../../include/bitcoin/explorer/config/witness_prefix.hpp \
     ${srcdir}/../../include/bitcoin/explorer/config/wrapper.hpp
 
 include_bitcoin_explorer_impldir = \
@@ -696,11 +684,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/witness-encode.cpp \
     ${srcdir}/../../test/commands/witness-to-key.cpp \
     ${srcdir}/../../test/commands/witness-to-script.cpp \
-    ${srcdir}/../../test/config/address.cpp \
     ${srcdir}/../../test/config/algorithm.cpp \
     ${srcdir}/../../test/config/byte.cpp \
-    ${srcdir}/../../test/config/descriptor.cpp \
-    ${srcdir}/../../test/config/dns_name.cpp \
     ${srcdir}/../../test/config/ec_private.cpp \
     ${srcdir}/../../test/config/electrum.cpp \
     ${srcdir}/../../test/config/group.cpp \
@@ -712,10 +697,7 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/config/script_type.cpp \
     ${srcdir}/../../test/config/share.cpp \
     ${srcdir}/../../test/config/sighash.cpp \
-    ${srcdir}/../../test/config/silent_address.cpp \
-    ${srcdir}/../../test/config/silent_key.cpp \
     ${srcdir}/../../test/config/tls_key.cpp \
-    ${srcdir}/../../test/config/witness_prefix.cpp \
     ${srcdir}/../../test/fixture/http_server.cpp
 
 TESTS = test_runner.sh

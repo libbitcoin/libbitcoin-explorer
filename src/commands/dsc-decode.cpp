@@ -29,8 +29,7 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::wallet;
 
-console_result dsc_decode::invoke(std::ostream& output,
-    std::ostream& error)
+bool dsc_decode::initialize(std::string& message)
 {
     // Bound parameters.
     const auto secret_version = get_secret_version_option();
@@ -42,21 +41,27 @@ console_result dsc_decode::invoke(std::ostream& output,
     const std::string& silent_prefix = get_silent_prefix_option();
     const std::string& scan_prefix = get_scan_prefix_option();
     const std::string& spend_prefix = get_spend_prefix_option();
-    const std::string& text = get_descriptor_argument();
 
-    const context network
+    network =
     {
         { secret_version, public_version }, prefix, key_version,
         script_version, wif_version, silent_prefix, scan_prefix, spend_prefix,
-        btc_mainnet.coin
+        get_prefix_coin_setting()
     };
 
-    const descriptor instance(text, network);
-    if (!instance)
+    descriptor = { trim_copy(get_descriptor_argument()), network };
+    if (!descriptor)
     {
-        error << BX_DSC_DECODE_INVALID << std::endl;
-        return console_result::failure;
+        message = BX_DSC_DECODE_INVALID;
+        return false;
     }
+
+    return true;
+}
+
+console_result dsc_decode::invoke(std::ostream& output, std::ostream&)
+{
+    const auto& instance = descriptor;
 
     json::object out
     {

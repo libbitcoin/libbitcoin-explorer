@@ -72,5 +72,14 @@ BC_AUTO_TEST_CASE(ec_to_taproot__invoke__short_root__failure_error)
     BX_REQUIRE_ERROR(BX_EC_TO_TAPROOT_INVALID_ROOT "\n");
 }
 
+BC_AUTO_TEST_CASE(ec_to_taproot__invoke__invalid_prefix__failure_error)
+{
+    BX_DECLARE_COMMAND(ec_to_taproot);
+    command.set_prefix_argument({ "bC" });
+    command.set_ec_public_key_argument({ "02d6889cb081036e0faefa3a35157ad71086b123b2b144b649798b494c300a961d" });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_EC_TO_TAPROOT_INVALID_PREFIX "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

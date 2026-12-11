@@ -18,6 +18,7 @@
 
 #include <filesystem>
 #include <bitcoin/system.hpp>
+#include <bitcoin/network/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 .primitives()
 #include <bitcoin/explorer/utility.hpp>
@@ -120,6 +121,16 @@ public:
         std::ostream&)
     {
         return console_result::failure;
+    }
+
+    /**
+     * Initialize the members from the bound parameters.
+     * @param[out]  message  The reason for failure.
+     * @return               True if the members are initialized.
+     */
+    virtual bool initialize(std::string&)
+    {
+        return true;
     }
 
     /**

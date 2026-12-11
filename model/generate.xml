@@ -67,10 +67,10 @@
     <setting name="p2kh" type="byte" description="The pay-to-public-key-hash address prefix, defaults to {}." />
     <setting name="p2sh" type="byte" description="The pay-to-script-hash address prefix, defaults to {}." />
     <setting name="wif" type="byte" description="The wallet import format prefix, defaults to {}." />
-    <setting name="witness" type="witness_prefix" description="The witness address prefix, defaults to {}." />
-    <setting name="silent" type="witness_prefix" description="The silent payment address prefix, defaults to {}." />
-    <setting name="silent_scan" type="witness_prefix" description="The silent payment scan key prefix, defaults to {}." />
-    <setting name="silent_spend" type="witness_prefix" description="The silent payment spend key prefix, defaults to {}." />
+    <setting name="witness" type="string" description="The witness address prefix, defaults to {}." />
+    <setting name="silent" type="string" description="The silent payment address prefix, defaults to {}." />
+    <setting name="silent_scan" type="string" description="The silent payment scan key prefix, defaults to {}." />
+    <setting name="silent_spend" type="string" description="The silent payment spend key prefix, defaults to {}." />
     <setting name="hd_private" type="uint32_t" description="The extended private key prefix, defaults to {}." />
     <setting name="hd_public" type="uint32_t" description="The extended public key prefix, defaults to {}." />
     <setting name="coin" type="uint32_t" description="The BIP44 coin type, defaults to {}." />
@@ -84,7 +84,7 @@
     <setting name="cert_path" type="path" description="The path to the client certificate file (.PEM), enables client authentication." />
     <setting name="key_path" type="path" description="The path to the client private key file (.PEM), for client authentication." />
     <setting name="key_pass" type="string" secret="true" description="The password to decrypt the client private key file (.PEM), optional." />
-    <setting name="credential" type="string" secret="true" description="The 'username:password' authorization (not secure)." />
+    <setting name="credential" type="credential" secret="true" description="The 'username:password' authorization (not secure)." />
   </configuration>
 
   <!-- General resources. -->
@@ -183,12 +183,13 @@
 
   <command symbol="bech32-encode" output="witness_address" category="ENCODING" description="Encode a Base16 witness program with a prefix and version as a bech32 witness address, bech32m for version 1 and above.">
     <option name="version" type="byte" default="0" description="The desired witness version, between 0 and 16, defaults to 0." />
-    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="PROGRAM" stdin="true" type="base16" description="The Base16 witness program to encode. If not specified the value is read from STDIN." />
     <define name="BX_BECH32_ENCODE_SHORT_PROGRAM" value="The program is too short." />
     <define name="BX_BECH32_ENCODE_LONG_PROGRAM" value="The program is too long." />
     <define name="BX_BECH32_ENCODE_INVALID_VERSION" value="The version is invalid." />
     <define name="BX_BECH32_ENCODE_INVALID_PROGRAM" value="The program is invalid for the version." />
+    <define name="BX_BECH32_ENCODE_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
 
   <command symbol="btc-to-satoshi" formerly="satoshi" output="uint64_t" category="MATH" description="Convert BTC to satoshi.">
@@ -247,12 +248,14 @@
     <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <option name="key_version" type="byte" configuration="prefix.p2kh" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
     <option name="script_version" shortcut="r" type="byte" configuration="prefix.p2sh" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="witness_prefix" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
     <option name="wif_version" type="byte" configuration="prefix.wif" description="The WIF key version, defaults to that of the network." />
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
-    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
-    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
-    <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <option name="silent_prefix" shortcut="l" type="string" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="scan_prefix" shortcut="a" type="string" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <option name="spend_prefix" shortcut="d" type="string" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" sample="raw(51)" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <member name="network" type="system::wallet::context" description="The prefix context of the options." />
+    <member name="descriptor" type="system::wallet::descriptor" description="The descriptor under the prefix context." />
     <define name="BX_DSC_DECODE_INVALID" value="The descriptor is invalid." />
   </command>
 
@@ -263,12 +266,14 @@
     <option name="public_version" shortcut="v" type="uint32_t" configuration="prefix.hd_public" description="The HD public key version, defaults to that of the network." />
     <option name="key_version" type="byte" configuration="prefix.p2kh" description="The pay-to-public-key-hash address version of the network, defaults to 0." />
     <option name="script_version" shortcut="r" type="byte" configuration="prefix.p2sh" description="The pay-to-script-hash address version of the network, defaults to 5." />
-    <option name="prefix" shortcut="x" type="witness_prefix" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The witness address prefix, defaults to that of the network." />
     <option name="wif_version" type="byte" configuration="prefix.wif" description="The WIF key version, defaults to that of the network." />
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
-    <option name="scan_prefix" shortcut="a" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
-    <option name="spend_prefix" shortcut="d" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
-    <argument name="DESCRIPTOR" stdin="true" type="descriptor" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <option name="silent_prefix" shortcut="l" type="string" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="scan_prefix" shortcut="a" type="string" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <option name="spend_prefix" shortcut="d" type="string" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
+    <argument name="DESCRIPTOR" stdin="true" type="string" sample="raw(51)" description="The descriptor. If not specified the descriptor is read from STDIN." />
+    <member name="network" type="system::wallet::context" description="The prefix context of the options." />
+    <member name="descriptor" type="system::wallet::descriptor" description="The descriptor under the prefix context." />
     <define name="BX_DSC_DERIVE_INVALID" value="The descriptor is invalid." />
     <define name="BX_DSC_DERIVE_FAILED" value="The descriptor cannot be derived at the index." />
     <define name="BX_DSC_DERIVE_SILENT" value="A silent payment descriptor has no output scripts." />
@@ -331,10 +336,11 @@
 
   <command symbol="ec-to-taproot" output="witness_address" category="WALLET" description="Create a BIP341 pay-to-taproot address from an EC public key, the internal key, committed to an optional script tree merkle root.">
     <option name="root" shortcut="r" type="base16" description="The script tree merkle root to commit to, if any." />
-    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the internal key. If not specified the key is read from STDIN." />
     <define name="BX_EC_TO_TAPROOT_INVALID_ROOT" value="The merkle root is not 32 bytes." />
     <define name="BX_EC_TO_TAPROOT_INVALID_KEY" value="The internal key cannot be tweaked." />
+    <define name="BX_EC_TO_TAPROOT_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
 
   <command symbol="ec-to-wif" output="wif" category="WALLET" description="Convert an EC private key to a WIF private key. The result associates with the compressed public key format by default.">
@@ -344,8 +350,9 @@
   </command>
 
   <command symbol="ec-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-public-key-hash address from an EC public key.">
-    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the address. If not specified the key is read from STDIN." />
+    <define name="BX_EC_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command> 
 
   <command symbol="ek-address" output="payment_address" category="KEY_ENCRYPTION" description="Create a payment address derived from an intermediate passphrase token (BIP38).">
@@ -1017,8 +1024,9 @@
   </command>
 
   <command symbol="script-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-script-hash address from a script.">
-    <argument name="prefix" type="witness_prefix" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="SCRIPT" stdin="true" type="script" description="The script to use in the address. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
+    <define name="BX_SCRIPT_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
   
   <command symbol="send-tx" formerly="sendtx-obelisk" output="string" category="ONLINE" network="true" description="Broadcast a transaction to the Bitcoin network via a Libbitcoin server.">
@@ -1077,10 +1085,11 @@
   </command>
 
   <command symbol="sp-address-encode" output="silent_address" category="SILENT_PAYMENT" description="Encode a silent payment scan key and spend key as a BIP352 silent payment address. A labeled address has a spend key tweaked by its label.">
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="silent_prefix" shortcut="l" type="string" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
     <argument name="SCAN_KEY" required="true" type="ec_public" description="The compressed scan public key." />
     <argument name="SPEND_KEY" stdin="true" type="ec_public" description="The compressed spend public key. If not specified the key is read from STDIN." />
     <define name="BX_SP_ADDRESS_ENCODE_UNCOMPRESSED" value="The keys must be compressed." />
+    <define name="BX_SP_ADDRESS_ENCODE_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
 
   <command symbol="sp-input-hash" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 input hash of a transaction, from the outpoints of all of its inputs and the sum of its eligible input public keys.">
@@ -1091,8 +1100,9 @@
   </command>
 
   <command symbol="sp-key-decode" output="json" category="SILENT_PAYMENT" description="Decode a BIP392 silent payment scan or spend key, as JSON with its key prefix, scan secret, spend key, spend secret (spend key only) and silent payment address.">
-    <option name="silent_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
+    <option name="silent_prefix" shortcut="l" type="string" configuration="prefix.silent" description="The silent payment address prefix, defaults to that of the network." />
     <argument name="KEY" stdin="true" type="silent_key" description="The scan or spend key. If not specified the key is read from STDIN." />
+    <define name="BX_SP_KEY_DECODE_INVALID_PREFIX" value="The prefix is invalid." />
   </command>
 
   <command symbol="sp-label" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 spend key tweak of a silent payment label. Adding the tweak to the spend key yields the labeled spend key.">
@@ -1102,10 +1112,11 @@
   </command>
 
   <command symbol="sp-scan-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode a silent payment scan secret and spend public key as a BIP392 spscan key, which detects but cannot spend payments.">
-    <option name="scan_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
+    <option name="scan_prefix" shortcut="l" type="string" configuration="prefix.silent_scan" description="The silent payment scan key prefix, defaults to that of the network." />
     <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
     <argument name="SPEND_KEY" stdin="true" type="ec_public" description="The compressed spend public key. If not specified the key is read from STDIN." />
     <define name="BX_SP_SCAN_ENCODE_UNCOMPRESSED" value="The spend key is not compressed." />
+    <define name="BX_SP_SCAN_ENCODE_INVALID" value="The scan secret or the prefix is invalid." />
   </command>
 
   <command symbol="sp-shared" output="ec_private" category="SILENT_PAYMENT" description="Derive the BIP352 output tweak of the secret shared between a transaction and a scan key pair. Provide scan SECRET and prevouts summary PUBLIC_KEY, or input SECRET (times input hash) and scan PUBLIC_KEY. Adding the tweak to the spend key yields the output key.">
@@ -1116,9 +1127,10 @@
   </command>
 
   <command symbol="sp-spend-encode" output="silent_key" category="SILENT_PAYMENT" description="Encode silent payment scan and spend secrets as a BIP392 spspend key, which detects and spends payments.">
-    <option name="spend_prefix" shortcut="l" type="witness_prefix" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
+    <option name="spend_prefix" shortcut="l" type="string" configuration="prefix.silent_spend" description="The silent payment spend key prefix, defaults to that of the network." />
     <argument name="SCAN_SECRET" required="true" type="ec_private" description="The Base16 scan secret." />
     <argument name="SPEND_SECRET" stdin="true" type="ec_private" description="The Base16 spend secret. If not specified the secret is read from STDIN." />
+    <define name="BX_SP_SPEND_ENCODE_INVALID" value="A secret or the prefix is invalid." />
   </command>
 
   <command symbol="stealth-public" formerly="stealth-uncover" output="ec_public" category="STEALTH" description="Derive the stealth public key necessary to address and to identify a stealth payment.">
@@ -1179,13 +1191,14 @@
 
   <command symbol="tls-cert" output="string" category="MATH" description="Create a self-signed PEM TLS certificate for a P-384 or P-256 private key, for use with a Libbitcoin server.">
     <option name="name" shortcut="m" type="string" description="The subject common name of the certificate." />
-    <option name="host" shortcut="o" multiple="true" type="dns_name" description="A DNS host name of the server. Specify once for each name." />
+    <option name="host" shortcut="o" multiple="true" type="string" description="A DNS host name of the server. Specify once for each name." />
     <option name="ip" multiple="true" type="ip_address" description="An IPv4 or IPv6 address of the server. Specify once for each address." />
     <option name="not_before" shortcut="b" type="uint64_t" description="The start of the validity period in Unix seconds, defaults to the current time." />
     <option name="days" type="uint32_t" default="365" description="The length of the validity period in days, defaults to 365." />
     <argument name="PRIVATE_KEY" stdin="true" type="tls_key" description="The PEM P-384 or P-256 private key of the certificate. If not specified the key is read from STDIN." />
     <define name="BX_TLS_CERT_INVALID_KEY" value="The private key is not a valid PEM P-384 or P-256 private key." />
     <define name="BX_TLS_CERT_UNNAMED" value="The certificate requires a common name, a host name or an IP address." />
+    <define name="BX_TLS_CERT_INVALID_HOST" value="The host is not a valid DNS name." />
     <define name="BX_TLS_CERT_INVALID_VALIDITY" value="The validity period ends after the year 9999." />
   </command>
 
@@ -1232,6 +1245,7 @@
     <option name="message" type="string" description="The value of the message parameter." />
     <option name="request" type="string" description="The value of the payment request parameter." />
     <argument name="ADDRESS" type="address" description="The payment address for the address part." />
+    <define name="BX_URI_ENCODE_SILENT_ADDRESS" value="A silent payment address is not supported." />
   </command>
 
   <command symbol="validate-tx" formerly="validtx" output="string" category="ONLINE" network="true" description="Determine if a transaction is valid for submission to the blockchain. Requires a Libbitcoin server connection.">

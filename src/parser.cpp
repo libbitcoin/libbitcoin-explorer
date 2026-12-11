@@ -107,62 +107,34 @@ struct fork_setting
 
 static const std::array<fork_setting, 28> fork_settings
 { {
-    FORK_SETTING(difficult
-),
-    FORK_SETTING(retarget
-),
-    FORK_SETTING(bip16
-),
-    FORK_SETTING(bip30
-),
-    FORK_SETTING(bip34
-),
-    FORK_SETTING(bip42
-),
-    FORK_SETTING(bip66
-),
-    FORK_SETTING(bip65
-),
-    FORK_SETTING(bip90
-),
-    FORK_SETTING(bip68
-),
-    FORK_SETTING(bip112
-),
-    FORK_SETTING(bip113
-),
-    FORK_SETTING(bip141
-),
-    FORK_SETTING(bip143
-),
-    FORK_SETTING(bip147
-),
-    FORK_SETTING(bip341
-),
-    FORK_SETTING(bip342
-),
-    FORK_SETTING(bip54_timewarp
-),
-    FORK_SETTING(bip54_timespan
-),
-    FORK_SETTING(bip54_sigops
-),
-    FORK_SETTING(bip54_txsize
-),
-    FORK_SETTING(bip54_coinbase
-),
-    FORK_SETTING(time_warp_patch
-),
-    FORK_SETTING(block_storm_patch
-),
-    FORK_SETTING(signet
-),
-    FORK_SETTING(ltc_time_warp_patch
-),
-    FORK_SETTING(ltc_retarget_overflow_patch
-),
-    FORK_SETTING(ltc_scrypt_proof_of_work
-)
+    FORK_SETTING(difficult),
+    FORK_SETTING(retarget),
+    FORK_SETTING(bip16),
+    FORK_SETTING(bip30),
+    FORK_SETTING(bip34),
+    FORK_SETTING(bip42),
+    FORK_SETTING(bip66),
+    FORK_SETTING(bip65),
+    FORK_SETTING(bip90),
+    FORK_SETTING(bip68),
+    FORK_SETTING(bip112),
+    FORK_SETTING(bip113),
+    FORK_SETTING(bip141),
+    FORK_SETTING(bip143),
+    FORK_SETTING(bip147),
+    FORK_SETTING(bip341),
+    FORK_SETTING(bip342),
+    FORK_SETTING(bip54_timewarp),
+    FORK_SETTING(bip54_timespan),
+    FORK_SETTING(bip54_sigops),
+    FORK_SETTING(bip54_txsize),
+    FORK_SETTING(bip54_coinbase),
+    FORK_SETTING(time_warp_patch),
+    FORK_SETTING(block_storm_patch),
+    FORK_SETTING(signet),
+    FORK_SETTING(ltc_time_warp_patch),
+    FORK_SETTING(ltc_retarget_overflow_patch),
+    FORK_SETTING(ltc_scrypt_proof_of_work)
 } };
 
 #undef FORK_SETTING
@@ -172,7 +144,6 @@ void parser::set_network_defaults(command& instance,
     const std::function<bool(const std::string&)>& configured)
 {
     using explorer::config::byte;
-    using explorer::config::witness_prefix;
     const auto prefix = system::settings{ network }.prefix;
 
     if (!configured("prefix.p2kh"))
@@ -185,18 +156,16 @@ void parser::set_network_defaults(command& instance,
         instance.set_prefix_wif_setting(byte{ prefix.wif });
 
     if (!configured("prefix.witness"))
-        instance.set_prefix_witness_setting(witness_prefix{ prefix.p2w });
+        instance.set_prefix_witness_setting(prefix.p2w);
 
     if (!configured("prefix.silent"))
-        instance.set_prefix_silent_setting(witness_prefix{ prefix.sp });
+        instance.set_prefix_silent_setting(prefix.sp);
 
     if (!configured("prefix.silent_scan"))
-        instance.set_prefix_silent_scan_setting(
-            witness_prefix{ prefix.sp_scan });
+        instance.set_prefix_silent_scan_setting(prefix.sp_scan);
 
     if (!configured("prefix.silent_spend"))
-        instance.set_prefix_silent_spend_setting(
-            witness_prefix{ prefix.sp_spend });
+        instance.set_prefix_silent_spend_setting(prefix.sp_spend);
 
     if (!configured("prefix.hd_private"))
         instance.set_prefix_hd_private_setting(prefix.hd.prv);
@@ -265,6 +234,8 @@ bool parser::parse(std::string& out_error, std::istream& input,
             // Set the instance defaults from config values.
             instance_.set_defaults_from_config(variables_);
             instance_.set_variables(variables_);
+            if (!instance_.initialize(out_error))
+                return false;
         }
         else
         {

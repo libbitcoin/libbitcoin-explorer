@@ -292,7 +292,7 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_encode__okay)
         "bech32-encode",
         "--version", "42",
         "--",
-        "bc",
+        "string",
         "baadf00d",
     };
 
@@ -501,13 +501,13 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_decode__okay)
         "--public_version", "42",
         "--key_version", "42",
         "--script_version", "42",
-        "--prefix", "bc",
+        "--prefix", "string",
         "--wif_version", "42",
-        "--silent_prefix", "bc",
-        "--scan_prefix", "bc",
-        "--spend_prefix", "bc",
+        "--silent_prefix", "string",
+        "--scan_prefix", "string",
+        "--spend_prefix", "string",
         "--",
-        "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
+        "raw(51)",
     };
 
     parser metadata(command);
@@ -530,13 +530,13 @@ BC_AUTO_TEST_CASE(generated__parse__dsc_derive__okay)
         "--public_version", "42",
         "--key_version", "42",
         "--script_version", "42",
-        "--prefix", "bc",
+        "--prefix", "string",
         "--wif_version", "42",
-        "--silent_prefix", "bc",
-        "--scan_prefix", "bc",
-        "--spend_prefix", "bc",
+        "--silent_prefix", "string",
+        "--scan_prefix", "string",
+        "--spend_prefix", "string",
         "--",
-        "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)",
+        "raw(51)",
     };
 
     parser metadata(command);
@@ -742,7 +742,7 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_taproot__okay)
         "ec-to-taproot",
         "--root", "baadf00d",
         "--",
-        "bc",
+        "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
@@ -781,7 +781,7 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_witness__okay)
     {
         "ec-to-witness",
         "--",
-        "bc",
+        "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
@@ -2921,7 +2921,7 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_witness__okay)
     {
         "script-to-witness",
         "--",
-        "bc",
+        "string",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
@@ -3108,7 +3108,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_address_encode__okay)
     const char* argv[]
     {
         "sp-address-encode",
-        "--silent_prefix", "bc",
+        "--silent_prefix", "string",
         "--",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
@@ -3147,7 +3147,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_key_decode__okay)
     const char* argv[]
     {
         "sp-key-decode",
-        "--silent_prefix", "bc",
+        "--silent_prefix", "string",
         "--",
         "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm",
     };
@@ -3185,7 +3185,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_scan_encode__okay)
     const char* argv[]
     {
         "sp-scan-encode",
-        "--scan_prefix", "bc",
+        "--scan_prefix", "string",
         "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
@@ -3225,7 +3225,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_spend_encode__okay)
     const char* argv[]
     {
         "sp-spend-encode",
-        "--spend_prefix", "bc",
+        "--spend_prefix", "string",
         "--",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
         "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475",
@@ -3420,7 +3420,7 @@ BC_AUTO_TEST_CASE(generated__parse__tls_cert__okay)
     {
         "tls-cert",
         "--name", "string",
-        "--host", "localhost",
+        "--host", "string",
         "--ip", "127.0.0.1",
         "--not_before", "42",
         "--days", "42",

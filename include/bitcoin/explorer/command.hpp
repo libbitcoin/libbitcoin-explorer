@@ -21,6 +21,7 @@
 
 #include <filesystem>
 #include <bitcoin/system.hpp>
+#include <bitcoin/network/config/config.hpp>
 #include <bitcoin/explorer/define.hpp>
 #include <bitcoin/explorer/config/config.hpp>
 #include <bitcoin/explorer/utility.hpp>
@@ -123,6 +124,16 @@ public:
         std::ostream&)
     {
         return console_result::failure;
+    }
+
+    /**
+     * Initialize the members from the bound parameters.
+     * @param[out]  message  The reason for failure.
+     * @return               True if the members are initialized.
+     */
+    virtual bool initialize(std::string&)
+    {
+        return true;
     }
 
     /**
@@ -1003,7 +1014,7 @@ public:
     /**
      * Get the value of the prefix.witness setting.
      */
-    virtual explorer::config::witness_prefix get_prefix_witness_setting() const
+    virtual std::string get_prefix_witness_setting() const
     {
         return setting_.prefix.witness;
     }
@@ -1011,7 +1022,7 @@ public:
     /**
      * Set the value of the prefix.witness setting.
      */
-    virtual void set_prefix_witness_setting(explorer::config::witness_prefix value)
+    virtual void set_prefix_witness_setting(std::string value)
     {
         setting_.prefix.witness = value;
     }
@@ -1019,7 +1030,7 @@ public:
     /**
      * Get the value of the prefix.silent setting.
      */
-    virtual explorer::config::witness_prefix get_prefix_silent_setting() const
+    virtual std::string get_prefix_silent_setting() const
     {
         return setting_.prefix.silent;
     }
@@ -1027,7 +1038,7 @@ public:
     /**
      * Set the value of the prefix.silent setting.
      */
-    virtual void set_prefix_silent_setting(explorer::config::witness_prefix value)
+    virtual void set_prefix_silent_setting(std::string value)
     {
         setting_.prefix.silent = value;
     }
@@ -1035,7 +1046,7 @@ public:
     /**
      * Get the value of the prefix.silent_scan setting.
      */
-    virtual explorer::config::witness_prefix get_prefix_silent_scan_setting() const
+    virtual std::string get_prefix_silent_scan_setting() const
     {
         return setting_.prefix.silent_scan;
     }
@@ -1043,7 +1054,7 @@ public:
     /**
      * Set the value of the prefix.silent_scan setting.
      */
-    virtual void set_prefix_silent_scan_setting(explorer::config::witness_prefix value)
+    virtual void set_prefix_silent_scan_setting(std::string value)
     {
         setting_.prefix.silent_scan = value;
     }
@@ -1051,7 +1062,7 @@ public:
     /**
      * Get the value of the prefix.silent_spend setting.
      */
-    virtual explorer::config::witness_prefix get_prefix_silent_spend_setting() const
+    virtual std::string get_prefix_silent_spend_setting() const
     {
         return setting_.prefix.silent_spend;
     }
@@ -1059,7 +1070,7 @@ public:
     /**
      * Set the value of the prefix.silent_spend setting.
      */
-    virtual void set_prefix_silent_spend_setting(explorer::config::witness_prefix value)
+    virtual void set_prefix_silent_spend_setting(std::string value)
     {
         setting_.prefix.silent_spend = value;
     }
@@ -1227,7 +1238,7 @@ public:
     /**
      * Get the value of the server.credential setting.
      */
-    virtual std::string get_server_credential_setting() const
+    virtual network::config::credential get_server_credential_setting() const
     {
         return setting_.server.credential;
     }
@@ -1235,7 +1246,7 @@ public:
     /**
      * Set the value of the server.credential setting.
      */
-    virtual void set_server_credential_setting(std::string value)
+    virtual void set_server_credential_setting(network::config::credential value)
     {
         setting_.server.credential = value;
     }
@@ -1380,10 +1391,10 @@ private:
             explorer::config::byte p2kh;
             explorer::config::byte p2sh;
             explorer::config::byte wif;
-            explorer::config::witness_prefix witness;
-            explorer::config::witness_prefix silent;
-            explorer::config::witness_prefix silent_scan;
-            explorer::config::witness_prefix silent_spend;
+            std::string witness;
+            std::string silent;
+            std::string silent_scan;
+            std::string silent_spend;
             uint32_t hd_private;
             uint32_t hd_public;
             uint32_t coin;
@@ -1410,7 +1421,7 @@ private:
             std::filesystem::path cert_path;
             std::filesystem::path key_path;
             std::string key_pass;
-            std::string credential;
+            network::config::credential credential;
         } server;
 
         setting()

@@ -29,7 +29,6 @@ function global.map_type(type)
     my.type_byte = "byte"
     my.type_bytes = "bytes"
     my.type_curve = "curve"
-    my.type_descriptor = "descriptor"
     my.type_ec_private = "ec_private"
     my.type_ec_public = "ec_public"
     my.type_ek_private = "ek_private"
@@ -67,14 +66,13 @@ function global.map_type(type)
     my.type_json = "json"
     my.type_script_type = "script_type"
     my.type_tls_key = "tls_key"
-    my.type_witness_prefix = "witness_prefix"
-    my.type_dns_name = "dns_name"
+    my.type_credential = "credential"
     my.type_silent_address = "silent_address"
     my.type_silent_key = "silent_key"
     my.type_selection = "selection"
     my.type_wrapper = "wrapper"
 
-    my.type_address_bx = "explorer::config::address"
+    my.type_address_bx = "system::wallet::address"
     my.type_algorithm_bx = "explorer::config::algorithm"
     my.type_authority_bx = "system::config::authority"
     my.type_base2_bx = "system::config::base2"
@@ -88,7 +86,6 @@ function global.map_type(type)
     my.type_byte_bx = "explorer::config::byte"
     my.type_bytes_bx = "explorer::config::bytes"
     my.type_curve_bx = "system::config::curve"
-    my.type_descriptor_bx = "explorer::config::descriptor"
     my.type_ec_private_bx = "explorer::config::ec_private"
     my.type_ec_public_bx = "system::wallet::ec_public"
     my.type_ek_private_bx = "system::wallet::ek_private"
@@ -126,10 +123,9 @@ function global.map_type(type)
     my.type_json_bx = "explorer::config::json"
     my.type_script_type_bx = "explorer::config::script_type"
     my.type_tls_key_bx = "explorer::config::tls_key"
-    my.type_witness_prefix_bx = "explorer::config::witness_prefix"
-    my.type_dns_name_bx = "explorer::config::dns_name"
-    my.type_silent_address_bx = "explorer::config::silent_address"
-    my.type_silent_key_bx = "explorer::config::silent_key"
+    my.type_credential_bx = "network::config::credential"
+    my.type_silent_address_bx = "system::wallet::silent_address"
+    my.type_silent_key_bx = "system::wallet::silent_key"
     my.type_selection_bx = "system::config::selection"
     my.type_wrapper_bx = "explorer::config::wrapper"
 
@@ -161,8 +157,6 @@ function global.map_type(type)
         return my.type_byte_bx
     elsif my.type = my.type_curve
         return my.type_curve_bx
-    elsif my.type = my.type_descriptor
-        return my.type_descriptor_bx
     elsif my.type = my.type_ec_private
         return my.type_ec_private_bx
     elsif my.type = my.type_ec_public
@@ -237,10 +231,8 @@ function global.map_type(type)
         return my.type_script_type_bx
     elsif my.type = my.type_tls_key
         return my.type_tls_key_bx
-    elsif my.type = my.type_witness_prefix
-        return my.type_witness_prefix_bx
-    elsif my.type = my.type_dns_name
-        return my.type_dns_name_bx
+    elsif my.type = my.type_credential
+        return my.type_credential_bx
     elsif my.type = my.type_silent_address
         return my.type_silent_address_bx
     elsif my.type = my.type_silent_key
@@ -283,8 +275,7 @@ function global.is_braced_type(type)
         (my.type = "system::config::curve") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority") | \
-        (my.type = "explorer::config::witness_prefix")
+        (my.type = "system::config::authority")
 endfunction
 
 function global.is_quoted_type(type)
@@ -294,8 +285,7 @@ function global.is_quoted_type(type)
         (my.type = "explorer::config::uri") | \
         (my.type = "system::config::url") | \
         (my.type = "system::config::endpoint") | \
-        (my.type = "system::config::authority") | \
-        (my.type = "explorer::config::witness_prefix"))
+        (my.type = "system::config::authority"))
 endfunction
 
 ###############################################################################
@@ -320,7 +310,7 @@ function global.sample_value(type)
         return "42"
     elsif (my.type = "std::string")
         return "string"
-    elsif (my.type = "explorer::config::address")
+    elsif (my.type = "system::wallet::address")
         return "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L"
     elsif (my.type = "explorer::config::algorithm")
         return "greedy"
@@ -328,8 +318,6 @@ function global.sample_value(type)
         return "42.42"
     elsif (my.type = "explorer::config::bytes")
         return "baadf00d"
-    elsif (my.type = "explorer::config::descriptor")
-        return "addr(bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4)"
     elsif (my.type = "explorer::config::ec_private")
         return "4c721ccd679b817ea5e86e34f9d46abb1660a63955dde908702214eaab038475"
     elsif (my.type = "explorer::config::electrum")
@@ -404,15 +392,13 @@ function global.sample_value(type)
         return "p2wpkh"
     elsif (my.type = "explorer::config::tls_key")
         return "-----BEGIN PRIVATE KEY-----\\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgXasIfmJKikt54X+L\\ng4AO5m87sSkmGLb9HC+LJ/+I4OugCgYIKoZIzj0DAQehRANCAARI+NtMTx129/9E\\nW4QLyhGU1Tx7uhrkZq2qLFks2349vOVTGxcu/SxtCaZI+8lKIIzOsbcZ4nYbU3Ot\\nCKV047vP\\n-----END PRIVATE KEY-----\\n"
-    elsif (my.type = "explorer::config::witness_prefix")
-        return "bc"
-    elsif (my.type = "explorer::config::dns_name")
-        return "localhost"
+    elsif (my.type = "network::config::credential")
+        return "alice:secret"
     elsif (my.type = "system::config::point")
         return "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16:0"
-    elsif (my.type = "explorer::config::silent_address")
+    elsif (my.type = "system::wallet::silent_address")
         return "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv"
-    elsif (my.type = "explorer::config::silent_key")
+    elsif (my.type = "system::wallet::silent_key")
         return "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm"
     elsif (my.type = "system::config::selection")
         return "mainnet"

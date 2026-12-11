@@ -32,6 +32,12 @@ namespace explorer {
 namespace commands {
 
 /**
+ * Various localizable strings.
+ */
+#define BX_URI_ENCODE_SILENT_ADDRESS \
+    "A silent payment address is not supported."
+
+/**
  * Class to implement the uri-encode command.
  */
 class BCX_API uri_encode
@@ -145,7 +151,7 @@ public:
         )
         (
             "ADDRESS",
-            value<explorer::config::address>(&argument_.address),
+            value<system::wallet::address>(&argument_.address),
             "The payment address for the address part."
         );
 
@@ -174,7 +180,7 @@ public:
     /**
      * Get the value of the ADDRESS argument.
      */
-    virtual explorer::config::address& get_address_argument()
+    virtual system::wallet::address& get_address_argument()
     {
         return argument_.address;
     }
@@ -183,7 +189,7 @@ public:
      * Set the value of the ADDRESS argument.
      */
     virtual void set_address_argument(
-        const explorer::config::address& value)
+        const system::wallet::address& value)
     {
         argument_.address = value;
     }
@@ -270,7 +276,7 @@ private:
         {
         }
 
-        explorer::config::address address;
+        system::wallet::address address;
     } argument_;
 
     /**

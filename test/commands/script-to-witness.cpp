@@ -45,5 +45,14 @@ BC_AUTO_TEST_CASE(script_to_witness__invoke__testnet__okay_output)
     BX_REQUIRE_OUTPUT("tb1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqvcf6xv\n");
 }
 
+BC_AUTO_TEST_CASE(script_to_witness__invoke__invalid_prefix__failure_error)
+{
+    BX_DECLARE_COMMAND(script_to_witness);
+    command.set_prefix_argument({ "bC" });
+    command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_SCRIPT_TO_WITNESS_INVALID_PREFIX "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

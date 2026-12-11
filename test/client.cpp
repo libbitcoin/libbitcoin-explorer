@@ -277,7 +277,7 @@ BC_AUTO_TEST_CASE(client__get__credential__basic_authorization)
 {
     const http_server server{ network::http::status::ok, "42" };
     client::security secure{};
-    secure.credential = "alice:secret";
+    secure.credential = network::config::credential{ "alice:secret" };
     client instance{ { server.url() }, 0, 10, secure };
     json::value out{};
     std::string error{};
@@ -289,7 +289,7 @@ BC_AUTO_TEST_CASE(client__get__credential_methods__basic_authorization_without_m
 {
     const http_server server{ network::http::status::ok, "42" };
     client::security secure{};
-    secure.credential = "bob:pw:top_height,block";
+    secure.credential = network::config::credential{ "bob:pw:top_height,block" };
     client instance{ { server.url() }, 0, 10, secure };
     json::value out{};
     std::string error{};
@@ -301,7 +301,7 @@ BC_AUTO_TEST_CASE(client__subscribe__credential__basic_authorization)
 {
     const http_server server{ http_server::websocket, { "42" }, true };
     client::security secure{};
-    secure.credential = "alice:secret";
+    secure.credential = network::config::credential{ "alice:secret" };
     client instance{ { server.url() }, 0, 10, secure };
     std::stringstream error{};
     BC_REQUIRE(instance.subscribe(error, "top/subscribe", 10, [](const json::value&) NOEXCEPT { return true; }));

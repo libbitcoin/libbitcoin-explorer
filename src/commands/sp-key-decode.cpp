@@ -29,26 +29,31 @@ namespace commands {
 using namespace bc::system;
 using namespace bc::system::wallet;
 
-console_result sp_key_decode::invoke(std::ostream& output, std::ostream&)
+console_result sp_key_decode::invoke(std::ostream& output,
+    std::ostream& error)
 {
     // Bound parameters.
     const std::string& prefix = get_silent_prefix_option();
-    const explorer::config::silent_key::type& key = get_key_argument();
+    const auto& key = get_key_argument();
 
-    ec_compressed scan{};
-    secret_to_public(scan, key.scan);
+    const auto address = key.to_address(prefix);
+    if (!address)
+    {
+        error << BX_SP_KEY_DECODE_INVALID_PREFIX << std::endl;
+        return console_result::failure;
+    }
 
     json::object silent
     {
-        { "prefix", key.prefix },
-        { "scan", encode_base16(key.scan) },
-        { "spend", encode_base16(key.spend) }
+        { "prefix", key.prefix() },
+        { "scan", encode_base16(key.scan_secret()) },
+        { "spend", encode_base16(key.spend_key()) }
     };
 
-    if (key.secret.has_value())
-        silent["secret"] = encode_base16(key.secret.value());
+    if (key.is_spend())
+        silent["secret"] = encode_base16(key.spend_secret());
 
-    silent["address"] = silent_payment::to_address(scan, key.spend, prefix);
+    silent["address"] = address.encoded();
 
     write_stream(output, json::object{ { "silent", silent } });
     return console_result::okay;

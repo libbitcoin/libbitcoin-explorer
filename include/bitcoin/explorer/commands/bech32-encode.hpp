@@ -42,6 +42,8 @@ namespace commands {
     "The version is invalid."
 #define BX_BECH32_ENCODE_INVALID_PROGRAM \
     "The program is invalid for the version."
+#define BX_BECH32_ENCODE_INVALID_PREFIX \
+    "The prefix is invalid."
 
 /**
  * Class to implement the bech32-encode command.
@@ -144,7 +146,7 @@ public:
         )
         (
             "prefix",
-            value<explorer::config::witness_prefix>(&argument_.prefix),
+            value<std::string>(&argument_.prefix),
             "The desired witness address prefix, defaults to that of the network."
         )
         (
@@ -183,7 +185,7 @@ public:
     /**
      * Get the value of the prefix argument.
      */
-    virtual explorer::config::witness_prefix& get_prefix_argument()
+    virtual std::string& get_prefix_argument()
     {
         return argument_.prefix;
     }
@@ -192,7 +194,7 @@ public:
      * Set the value of the prefix argument.
      */
     virtual void set_prefix_argument(
-        const explorer::config::witness_prefix& value)
+        const std::string& value)
     {
         argument_.prefix = value;
     }
@@ -246,7 +248,7 @@ private:
         {
         }
 
-        explorer::config::witness_prefix prefix;
+        std::string prefix;
         system::config::base16 program;
     } argument_;
 

@@ -48,12 +48,9 @@ static std::string to_address(const chain::script& script,
     }
 }
 
-console_result dsc_derive::invoke(std::ostream& output,
-    std::ostream& error)
+bool dsc_derive::initialize(std::string& message)
 {
     // Bound parameters.
-    const auto index = get_index_option();
-    const auto count = get_count_option();
     const auto secret_version = get_secret_version_option();
     const auto public_version = get_public_version_option();
     const auto key_version = get_key_version_option();
@@ -63,21 +60,31 @@ console_result dsc_derive::invoke(std::ostream& output,
     const std::string& silent_prefix = get_silent_prefix_option();
     const std::string& scan_prefix = get_scan_prefix_option();
     const std::string& spend_prefix = get_spend_prefix_option();
-    const std::string& text = get_descriptor_argument();
 
-    const context network
+    network =
     {
         { secret_version, public_version }, prefix, key_version,
         script_version, wif_version, silent_prefix, scan_prefix, spend_prefix,
-        btc_mainnet.coin
+        get_prefix_coin_setting()
     };
 
-    const descriptor instance(text, network);
-    if (!instance)
+    descriptor = { trim_copy(get_descriptor_argument()), network };
+    if (!descriptor)
     {
-        error << BX_DSC_DERIVE_INVALID << std::endl;
-        return console_result::failure;
+        message = BX_DSC_DERIVE_INVALID;
+        return false;
     }
+
+    return true;
+}
+
+console_result dsc_derive::invoke(std::ostream& output,
+    std::ostream& error)
+{
+    // Bound parameters.
+    const auto index = get_index_option();
+    const auto count = get_count_option();
+    const auto& instance = descriptor;
 
     ec_secret scan{};
     ec_compressed spend{};

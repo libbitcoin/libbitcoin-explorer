@@ -61,7 +61,11 @@ BC_AUTO_TEST_CASE(generated__parse__$(symbol:c)__okay)
 .   endif
 .   for command.argument
 .       argument_type = normalize_type(!true(), !true(), type)
+.       if defined(argument.sample)
+        "$(argument.sample)",
+.       else
         "$(sample_value(argument_type))",
+.       endif
 .   endfor
     };
 

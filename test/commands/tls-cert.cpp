@@ -108,5 +108,31 @@ BC_AUTO_TEST_CASE(tls_cert__invoke__after_year_9999__failure_error)
     BX_REQUIRE_ERROR(BX_TLS_CERT_INVALID_VALIDITY "\n");
 }
 
+BC_AUTO_TEST_CASE(tls_cert__invoke__ip_host__failure_error)
+{
+    BX_DECLARE_COMMAND(tls_cert);
+    command.set_name_option({ "server" });
+    command.set_hosts_option({ "10.0.0.1" });
+    command.set_ips_option({});
+    command.set_not_before_option(1767225600);
+    command.set_days_option(365);
+    command.set_private_key_argument({ TLS_CERT_KEY });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_TLS_CERT_INVALID_HOST "\n");
+}
+
+BC_AUTO_TEST_CASE(tls_cert__invoke__host_port__failure_error)
+{
+    BX_DECLARE_COMMAND(tls_cert);
+    command.set_name_option({ "server" });
+    command.set_hosts_option({ "example.com:443" });
+    command.set_ips_option({});
+    command.set_not_before_option(1767225600);
+    command.set_days_option(365);
+    command.set_private_key_argument({ TLS_CERT_KEY });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_TLS_CERT_INVALID_HOST "\n");
+}
+
 BC_AUTO_TEST_SUITE_END()
 BC_AUTO_TEST_SUITE_END()

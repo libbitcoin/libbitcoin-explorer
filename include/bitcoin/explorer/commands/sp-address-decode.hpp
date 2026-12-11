@@ -126,7 +126,7 @@ public:
         )
         (
             "ADDRESS",
-            value<explorer::config::silent_address>(&argument_.address),
+            value<system::wallet::silent_address>(&argument_.address),
             "The silent payment address. If not specified the address is read from STDIN."
         );
 
@@ -155,7 +155,7 @@ public:
     /**
      * Get the value of the ADDRESS argument.
      */
-    virtual explorer::config::silent_address& get_address_argument()
+    virtual system::wallet::silent_address& get_address_argument()
     {
         return argument_.address;
     }
@@ -164,7 +164,7 @@ public:
      * Set the value of the ADDRESS argument.
      */
     virtual void set_address_argument(
-        const explorer::config::silent_address& value)
+        const system::wallet::silent_address& value)
     {
         argument_.address = value;
     }
@@ -183,7 +183,7 @@ private:
         {
         }
 
-        explorer::config::silent_address address;
+        system::wallet::silent_address address;
     } argument_;
 
     /**
