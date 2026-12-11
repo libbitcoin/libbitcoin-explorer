@@ -245,9 +245,9 @@ jobs:
         working-directory: artifacts
         shell: bash
         env:
-          ENDPOINT: ${{ vars.TRUSTED_SIGNING_ENDPOINT }}
-          ACCOUNT: ${{ vars.TRUSTED_SIGNING_ACCOUNT }}
-          PROFILE: ${{ vars.TRUSTED_SIGNING_PROFILE }}
+          ENDPOINT: ${{ vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_TRUSTED_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.AZURE_TRUSTED_SIGNING_PROFILE }}
         run: |
           JSIGN="${RUNNER_TEMP}/jsign.jar"
           curl -sSfL -o "${JSIGN}" \
@@ -347,11 +347,11 @@ jobs:
             "${KEYS}/notarize.zip"
 
       - name: GPG Keyring Initialization
-        if: ${{ vars.PUBLIC_KEY != '' }}
+        if: ${{ vars.PGP_SIGNING_ENABLED != '' }}
         id: gpg-init
         env:
-          SIGNING_PRIVATE_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+          SIGNING_PRIVATE_KEY: ${{ secrets.PGP_SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.PGP_SIGNING_PASSPHRASE }}
         run: |
           echo "Importing GPG signing key..."
 
@@ -400,7 +400,7 @@ jobs:
           echo "GPG key imported and passphrase cached successfully."
 
       - name: execute signature
-        if: ${{ vars.PUBLIC_KEY != '' }}
+        if: ${{ vars.PGP_SIGNING_ENABLED != '' }}
         id: gpg-sign
         working-directory: artifacts
         shell: bash
@@ -471,10 +471,10 @@ jobs:
           ls -lahR
 
       - name: Verify GPG signatures with provided public key
-        if: ${{ vars.PUBLIC_KEY != '' }}
+        if: ${{ vars.PGP_SIGNING_ENABLED != '' && vars.PGP_PUBLIC_KEY != '' }}
         working-directory: artifacts
         env:
-          PUBLIC_KEY: ${{ vars.PUBLIC_KEY }}
+          PUBLIC_KEY: ${{ vars.PGP_PUBLIC_KEY }}
         run: |
           echo "Importing verification public key..."
 
@@ -594,4 +594,4 @@ jobs:
             - ${{ github.repository_owner }}/libbitcoin-explorer [${{ github.event.inputs.tag-explorer }}](https://github.com/${{ github.repository_owner }}/libbitcoin-explorer/tree/${{ github.event.inputs.tag-explorer }})
             - ${{ github.repository_owner }}/libbitcoin-network [${{ github.event.inputs.tag-network }}](https://github.com/${{ github.repository_owner }}/libbitcoin-network/tree/${{ github.event.inputs.tag-network }})
             - ${{ github.repository_owner }}/libbitcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libbitcoin-system/tree/${{ github.event.inputs.tag-system }})
-            ${{ vars.PUBLIC_KEY != '' && format(fromJSON('"\nSigned with:\n{0}"'), vars.PUBLIC_KEY) || '' }}
+            ${{ vars.PGP_SIGNING_ENABLED != '' && vars.PGP_PUBLIC_KEY != '' && format(fromJSON('"\nSigned with:\n{0}"'), vars.PGP_PUBLIC_KEY) || '' }}
