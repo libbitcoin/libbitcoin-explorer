@@ -105,7 +105,7 @@ struct fork_setting
 { "forks." #name, &system::forks::name, &command::get_forks_##name##_setting, \
     &command::set_forks_##name##_setting }
 
-static const std::array<fork_setting, 31> fork_settings
+static const std::array<fork_setting, 32> fork_settings
 { {
     FORK_SETTING(difficult),
     FORK_SETTING(retarget),
@@ -132,6 +132,7 @@ static const std::array<fork_setting, 31> fork_settings
     FORK_SETTING(bip360),
     FORK_SETTING(bip_csmux),
     FORK_SETTING(bip_panic),
+    FORK_SETTING(bip_hashcover),
     FORK_SETTING(time_warp_patch),
     FORK_SETTING(block_storm_patch),
     FORK_SETTING(signet),
