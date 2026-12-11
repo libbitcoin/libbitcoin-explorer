@@ -534,7 +534,7 @@ jobs:
           if-no-files-found: error
           name: explorer-${{ github.event.inputs.tag-explorer }}-release-artifacts
           path: artifacts/*/*
-          retention-days: 1
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
 
   # ---------------------------------------------------------------------------
   # Publish release

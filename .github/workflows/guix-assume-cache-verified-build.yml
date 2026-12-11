@@ -308,7 +308,7 @@ jobs:
         with:
           name: ${{ matrix.builder == 'principle' && inputs.basename || format('cv-{0}', inputs.basename) }}
           path: candidate/*
-          retention-days: 3
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
           if-no-files-found: error
 
       - name: Upload symbols artifact
@@ -317,7 +317,7 @@ jobs:
         with:
           name: ${{ matrix.builder == 'principle' && format('symbols-{0}', inputs.basename) || format('cv-symbols-{0}', inputs.basename) }}
           path: symbols/*
-          retention-days: 3
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
           if-no-files-found: warn
 
       - name: Upload comparison material
@@ -327,7 +327,7 @@ jobs:
           path: |
             output/SHA256SUMS
             output/toolchain.txt
-          retention-days: 3
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
 
   compare:
     needs: [ build ]
@@ -421,7 +421,7 @@ jobs:
         with:
           name: diffoscope-${{ inputs.basename }}
           path: report
-          retention-days: 7
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
 
       - name: Fail on difference or missing
         if: steps.compare.outputs.differ == 'true' || steps.compare.outputs.missing == 'true'

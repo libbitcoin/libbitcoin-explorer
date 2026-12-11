@@ -113,7 +113,7 @@ jobs:
         with:
           name: sdk-${{ inputs.sdk }}-${{ matrix.builder }}
           path: sdk-cache/
-          retention-days: 3
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
           if-no-files-found: error
 
   compare:
