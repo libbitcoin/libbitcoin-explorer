@@ -38,6 +38,7 @@ console_result shrincs_sign::invoke(std::ostream& output,
     const auto depth = get_depth_option();
     const auto balanced = get_balanced_option();
     const auto count = get_count_option();
+    const auto tapscript = get_tapscript_option();
     const data_chunk& secret = get_shrincs_secret_argument();
     const chain::script& contract = get_contract_argument();
     const tx_type& tx = get_transaction_argument();
@@ -62,7 +63,8 @@ console_result shrincs_sign::invoke(std::ostream& output,
     }
 
     uint8_t hash_type = (chain::coverage)sign_type;
-    if (hash_type == chain::coverage::hash_default)
+    const auto defaulted = (hash_type == chain::coverage::hash_default);
+    if (defaulted && (!tapscript || anyone_can_pay))
     {
         error << BX_SHRINCS_SIGN_INVALID_SIGN_TYPE << std::endl;
         return console_result::failure;
@@ -78,7 +80,8 @@ console_result shrincs_sign::invoke(std::ostream& output,
     hash_digest hash{};
     const auto input = std::next(ins.begin(), index);
     const auto leaf = to_shared<hash_digest>(chain::taproot::leaf_hash(
-        chain::csmux_leaf_version, contract));
+        tapscript ? chain::tapscript_version : chain::csmux_leaf_version,
+        contract));
 
     if (!tx.signature_hash(hash, input, contract, (*input)->prevout->value(),
         leaf, chain::script_version::merkle_root, hash_type,
@@ -117,8 +120,11 @@ console_result shrincs_sign::invoke(std::ostream& output,
         }
     }
 
-    output << encode_base16(signature) << encode_base16({ hash_type })
-        << std::endl;
+    output << encode_base16(signature);
+    if (!defaulted)
+        output << encode_base16({ hash_type });
+
+    output << std::endl;
 
     return console_result::okay;
 }

@@ -3092,6 +3092,7 @@ BC_AUTO_TEST_CASE(generated__parse__shrincs_sign__okay)
         "--depth", "42",
         "--balanced",
         "--count", "42",
+        "--tapscript",
         "--",
         "baadf00d",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
@@ -3099,7 +3100,7 @@ BC_AUTO_TEST_CASE(generated__parse__shrincs_sign__okay)
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 17, argv));
+    BC_REQUIRE(metadata.parse(message, input, 18, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
