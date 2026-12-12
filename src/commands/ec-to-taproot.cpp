@@ -32,7 +32,7 @@ console_result ec_to_taproot::invoke(std::ostream& output,
 {
     // Bound parameters.
     const data_chunk& root = get_root_option();
-    const std::string& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_option();
     const auto& point = get_ec_public_key_argument();
 
     if (!root.empty() && root.size() != hash_size)

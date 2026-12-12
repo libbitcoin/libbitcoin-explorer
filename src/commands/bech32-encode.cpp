@@ -35,7 +35,7 @@ console_result bech32_encode::invoke(std::ostream& output,
 {
     // Bound parameters.
     const uint8_t version = get_version_option();
-    const std::string& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_option();
     const data_chunk& program = get_program_argument();
 
     if (witness_address::parse_prefix(prefix) !=

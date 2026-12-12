@@ -100,7 +100,6 @@ public:
     virtual arguments_metadata& load_arguments()
     {
         return get_argument_metadata()
-            .add("prefix", 1)
             .add("PROGRAM", 1);
     }
 
@@ -145,8 +144,8 @@ public:
             "The desired witness version, between 0 and 16, defaults to 0."
         )
         (
-            "prefix",
-            value<std::string>(&argument_.prefix),
+            "prefix,x",
+            value<std::string>(&option_.prefix),
             "The desired witness address prefix, defaults to that of the network."
         )
         (
@@ -164,10 +163,10 @@ public:
      */
     virtual void set_defaults_from_config(po::variables_map& variables)
     {
-        const auto& argument_prefix = variables["prefix"];
-        if (argument_prefix.empty() || argument_prefix.defaulted())
+        const auto& option_prefix = variables["prefix"];
+        if (option_prefix.empty() || option_prefix.defaulted())
         {
-            argument_.prefix = get_prefix_witness_setting();
+            option_.prefix = get_prefix_witness_setting();
         }
     }
 
@@ -181,23 +180,6 @@ public:
         std::ostream& cerr);
 
     /* Properties */
-
-    /**
-     * Get the value of the prefix argument.
-     */
-    virtual std::string& get_prefix_argument()
-    {
-        return argument_.prefix;
-    }
-
-    /**
-     * Set the value of the prefix argument.
-     */
-    virtual void set_prefix_argument(
-        const std::string& value)
-    {
-        argument_.prefix = value;
-    }
 
     /**
      * Get the value of the PROGRAM argument.
@@ -233,6 +215,23 @@ public:
         option_.version = value;
     }
 
+    /**
+     * Get the value of the prefix option.
+     */
+    virtual std::string& get_prefix_option()
+    {
+        return option_.prefix;
+    }
+
+    /**
+     * Set the value of the prefix option.
+     */
+    virtual void set_prefix_option(
+        const std::string& value)
+    {
+        option_.prefix = value;
+    }
+
 private:
 
     /**
@@ -243,12 +242,10 @@ private:
     struct argument
     {
         argument()
-          : prefix(),
-            program()
+          : program()
         {
         }
 
-        std::string prefix;
         system::config::base16 program;
     } argument_;
 
@@ -260,11 +257,13 @@ private:
     struct option
     {
         option()
-          : version()
+          : version(),
+            prefix()
         {
         }
 
         explorer::config::byte version;
+        std::string prefix;
     } option_;
 };
 

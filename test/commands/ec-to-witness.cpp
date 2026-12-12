@@ -50,7 +50,7 @@ BC_AUTO_TEST_CASE(ec_to_witness__invoke__test_list__valid_expected)
     {
         BX_DECLARE_COMMAND(ec_to_witness);
         command.set_ec_public_key_argument({ test.public_key });
-        command.set_prefix_argument({ test.prefix });
+        command.set_prefix_option({ test.prefix });
         BX_REQUIRE_OKAY(command.invoke(output, error));
         BX_REQUIRE_OUTPUT(test.output);
     }
@@ -60,7 +60,7 @@ BC_AUTO_TEST_CASE(ec_to_witness__invoke__invalid_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(ec_to_witness);
     command.set_ec_public_key_argument({ PUBLIC_KEY1 });
-    command.set_prefix_argument({ "bC" });
+    command.set_prefix_option({ "bC" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_EC_TO_WITNESS_INVALID_PREFIX "\n");
 }

@@ -184,10 +184,6 @@ BC_AUTO_TEST_CASE(generated__property__bech32_encode__round_trips)
 {
     bech32_encode command;
 
-    const std::string prefix_argument{ "string" };
-    command.set_prefix_argument(prefix_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
-
     const system::config::base16 program_argument{ "baadf00d" };
     command.set_program_argument(program_argument);
     BC_REQUIRE_EQUAL(serial(command.get_program_argument()), serial(program_argument));
@@ -195,6 +191,10 @@ BC_AUTO_TEST_CASE(generated__property__bech32_encode__round_trips)
     const explorer::config::byte version_option{ 42 };
     command.set_version_option(version_option);
     BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__bitcoin160__round_trips)
@@ -539,10 +539,6 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_taproot__round_trips)
 {
     ec_to_taproot command;
 
-    const std::string prefix_argument{ "string" };
-    command.set_prefix_argument(prefix_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
-
     const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
     command.set_ec_public_key_argument(ec_public_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
@@ -550,6 +546,10 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_taproot__round_trips)
     const system::config::base16 root_option{ "baadf00d" };
     command.set_root_option(root_option);
     BC_REQUIRE_EQUAL(serial(command.get_root_option()), serial(root_option));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__ec_to_wif__round_trips)
@@ -573,13 +573,13 @@ BC_AUTO_TEST_CASE(generated__property__ec_to_witness__round_trips)
 {
     ec_to_witness command;
 
-    const std::string prefix_argument{ "string" };
-    command.set_prefix_argument(prefix_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
-
     const system::wallet::ec_public ec_public_key_argument{ "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5" };
     command.set_ec_public_key_argument(ec_public_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ec_public_key_argument()), serial(ec_public_key_argument));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__ek_address__round_trips)
@@ -2052,13 +2052,13 @@ BC_AUTO_TEST_CASE(generated__property__p2mr_address__round_trips)
 {
     p2mr_address command;
 
-    const std::string prefix_argument{ "string" };
-    command.set_prefix_argument(prefix_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
-
     const system::config::base16 root_argument{ "baadf00d" };
     command.set_root_argument(root_argument);
     BC_REQUIRE_EQUAL(serial(command.get_root_argument()), serial(root_argument));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__p2mr_control__round_trips)
@@ -2165,13 +2165,13 @@ BC_AUTO_TEST_CASE(generated__property__script_to_witness__round_trips)
 {
     script_to_witness command;
 
-    const std::string prefix_argument{ "string" };
-    command.set_prefix_argument(prefix_argument);
-    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
-
     const system::config::script script_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
     command.set_script_argument(script_argument);
     BC_REQUIRE_EQUAL(serial(command.get_script_argument()), serial(script_argument));
+
+    const std::string prefix_option{ "string" };
+    command.set_prefix_option(prefix_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_option()), serial(prefix_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__send_tx__round_trips)

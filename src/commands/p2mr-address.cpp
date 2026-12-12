@@ -31,7 +31,7 @@ console_result p2mr_address::invoke(std::ostream& output,
     std::ostream& error)
 {
     // Bound parameters.
-    const std::string& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_option();
     const data_chunk& root = get_root_argument();
 
     if (root.size() != hash_size)

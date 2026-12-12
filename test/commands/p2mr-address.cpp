@@ -29,7 +29,7 @@ BC_AUTO_TEST_SUITE(p2mr_address__invoke)
 BC_AUTO_TEST_CASE(p2mr_address__invoke__single_leaf_script_tree__okay_output)
 {
     BX_DECLARE_COMMAND(p2mr_address);
-    command.set_prefix_argument({ "bc" });
+    command.set_prefix_option({ "bc" });
     command.set_root_argument({ "c525714a7f49c28aedbbba78c005931a81c234b2f6c99a73e4d06082adc8bf2b" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("bc1zc5jhzjnlf8pg4mdmhfuvqpvnr2quyd9j7mye5uly6psg9twghu4ssr0v9k\n");
@@ -38,7 +38,7 @@ BC_AUTO_TEST_CASE(p2mr_address__invoke__single_leaf_script_tree__okay_output)
 BC_AUTO_TEST_CASE(p2mr_address__invoke__different_version_leaves__okay_output)
 {
     BX_DECLARE_COMMAND(p2mr_address);
-    command.set_prefix_argument({ "bc" });
+    command.set_prefix_option({ "bc" });
     command.set_root_argument({ "6c2dc106ab816b73f9d07e3cd1ef2c8c1256f519748e0813e4edd2405d277bef" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("bc1zdskuzp4ts94h87ws0c7drmev3sf9dagewj8qsylyahfyqhf800hsam4d6e\n");
@@ -47,7 +47,7 @@ BC_AUTO_TEST_CASE(p2mr_address__invoke__different_version_leaves__okay_output)
 BC_AUTO_TEST_CASE(p2mr_address__invoke__short_root__failure_error)
 {
     BX_DECLARE_COMMAND(p2mr_address);
-    command.set_prefix_argument({ "bc" });
+    command.set_prefix_option({ "bc" });
     command.set_root_argument({ "00" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_P2MR_ADDRESS_INVALID_ROOT "\n");
@@ -56,7 +56,7 @@ BC_AUTO_TEST_CASE(p2mr_address__invoke__short_root__failure_error)
 BC_AUTO_TEST_CASE(p2mr_address__invoke__invalid_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(p2mr_address);
-    command.set_prefix_argument({ "" });
+    command.set_prefix_option({ "" });
     command.set_root_argument({ "c525714a7f49c28aedbbba78c005931a81c234b2f6c99a73e4d06082adc8bf2b" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_P2MR_ADDRESS_INVALID_PREFIX "\n");

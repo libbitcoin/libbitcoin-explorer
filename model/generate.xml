@@ -187,7 +187,7 @@
 
   <command symbol="bech32-encode" output="witness_address" category="ENCODING" description="Encode a Base16 witness program with a prefix and version as a bech32 witness address, bech32m for version 1 and above.">
     <option name="version" type="byte" default="0" description="The desired witness version, between 0 and 16, defaults to 0." />
-    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="PROGRAM" stdin="true" type="base16" description="The Base16 witness program to encode. If not specified the value is read from STDIN." />
     <define name="BX_BECH32_ENCODE_SHORT_PROGRAM" value="The program is too short." />
     <define name="BX_BECH32_ENCODE_LONG_PROGRAM" value="The program is too long." />
@@ -340,7 +340,7 @@
 
   <command symbol="ec-to-taproot" output="witness_address" category="WALLET" description="Create a BIP341 pay-to-taproot address from an EC public key, the internal key, committed to an optional script tree merkle root.">
     <option name="root" shortcut="r" type="base16" description="The script tree merkle root to commit to, if any." />
-    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the internal key. If not specified the key is read from STDIN." />
     <define name="BX_EC_TO_TAPROOT_INVALID_ROOT" value="The merkle root is not 32 bytes." />
     <define name="BX_EC_TO_TAPROOT_INVALID_KEY" value="The internal key cannot be tweaked." />
@@ -354,7 +354,7 @@
   </command>
 
   <command symbol="ec-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-public-key-hash address from an EC public key.">
-    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="EC_PUBLIC_KEY" stdin="true" type="ec_public" description="The Base16 EC public key of the address. If not specified the key is read from STDIN." />
     <define name="BX_EC_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command> 
@@ -991,7 +991,7 @@
   </command>
 
   <command symbol="p2mr-address" output="witness_address" category="WALLET" description="Create a BIP360 pay-to-merkle-root address from a script tree merkle root.">
-    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="ROOT" stdin="true" type="base16" description="The Base16 script tree merkle root. If not specified the root is read from STDIN." />
     <define name="BX_P2MR_ADDRESS_INVALID_ROOT" value="The merkle root is not 32 bytes." />
     <define name="BX_P2MR_ADDRESS_INVALID_PREFIX" value="The prefix is invalid." />
@@ -1043,7 +1043,7 @@
   </command>
 
   <command symbol="script-to-witness" output="witness_address" category="WALLET" description="Create a BIP173 pay-to-witness-script-hash address from a script.">
-    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <option name="prefix" shortcut="x" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
     <argument name="SCRIPT" stdin="true" type="script" description="The script to use in the address. Multiple tokens must be quoted. If not specified the script is read from STDIN."/>
     <define name="BX_SCRIPT_TO_WITNESS_INVALID_PREFIX" value="The prefix is invalid." />
   </command>

@@ -291,13 +291,13 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_encode__okay)
     {
         "bech32-encode",
         "--version", "42",
+        "--prefix", "string",
         "--",
-        "string",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -741,13 +741,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_taproot__okay)
     {
         "ec-to-taproot",
         "--root", "baadf00d",
+        "--prefix", "string",
         "--",
-        "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(metadata.parse(message, input, 7, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -780,13 +780,13 @@ BC_AUTO_TEST_CASE(generated__parse__ec_to_witness__okay)
     const char* argv[]
     {
         "ec-to-witness",
+        "--prefix", "string",
         "--",
-        "string",
         "03ac9e60013853128b42a1324609bac2ccff6a0b4844b6301f1f552e15ee14c7a5",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2788,13 +2788,13 @@ BC_AUTO_TEST_CASE(generated__parse__p2mr_address__okay)
     const char* argv[]
     {
         "p2mr-address",
+        "--prefix", "string",
         "--",
-        "string",
         "baadf00d",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
@@ -2957,13 +2957,13 @@ BC_AUTO_TEST_CASE(generated__parse__script_to_witness__okay)
     const char* argv[]
     {
         "script-to-witness",
+        "--prefix", "string",
         "--",
-        "string",
         "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

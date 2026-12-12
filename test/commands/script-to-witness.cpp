@@ -30,7 +30,7 @@ BC_AUTO_TEST_SUITE(script_to_witness__invoke)
 BC_AUTO_TEST_CASE(script_to_witness__invoke__mainnet__okay_output)
 {
     BX_DECLARE_COMMAND(script_to_witness);
-    command.set_prefix_argument({ "bc" });
+    command.set_prefix_option({ "bc" });
     command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("bc1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqmsl4ur\n");
@@ -39,7 +39,7 @@ BC_AUTO_TEST_CASE(script_to_witness__invoke__mainnet__okay_output)
 BC_AUTO_TEST_CASE(script_to_witness__invoke__testnet__okay_output)
 {
     BX_DECLARE_COMMAND(script_to_witness);
-    command.set_prefix_argument({ "tb" });
+    command.set_prefix_option({ "tb" });
     command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("tb1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqvcf6xv\n");
@@ -48,7 +48,7 @@ BC_AUTO_TEST_CASE(script_to_witness__invoke__testnet__okay_output)
 BC_AUTO_TEST_CASE(script_to_witness__invoke__invalid_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(script_to_witness);
-    command.set_prefix_argument({ "bC" });
+    command.set_prefix_option({ "bC" });
     command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_SCRIPT_TO_WITNESS_INVALID_PREFIX "\n");

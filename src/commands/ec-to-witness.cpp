@@ -30,7 +30,7 @@ console_result ec_to_witness::invoke(std::ostream& output,
 {
     // Bound parameters.
     const auto& point = get_ec_public_key_argument();
-    const std::string& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_option();
 
     const witness_address address(point, prefix);
     if (!address)

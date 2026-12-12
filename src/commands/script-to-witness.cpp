@@ -29,7 +29,7 @@ console_result script_to_witness::invoke(std::ostream& output,
     std::ostream& error)
 {
     // Bound parameters.
-    const std::string& prefix = get_prefix_argument();
+    const std::string& prefix = get_prefix_option();
     const auto& script = get_script_argument();
 
     const witness_address address(script, prefix);

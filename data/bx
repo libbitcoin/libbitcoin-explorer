@@ -223,7 +223,7 @@ _bx()
             options="--version -v"
             ;;
         bech32-encode)
-            options="--version -v"
+            options="--version -v --prefix -x"
             ;;
         checked-encode)
             options="--version -v"
@@ -253,10 +253,13 @@ _bx()
             options="--uncompressed -u"
             ;;
         ec-to-taproot)
-            options="--root -r"
+            options="--root -r --prefix -x"
             ;;
         ec-to-wif)
             options="--uncompressed -u --version -v"
+            ;;
+        ec-to-witness)
+            options="--prefix -x"
             ;;
         ek-address)
             options="--uncompressed -u --version -v"
@@ -375,6 +378,9 @@ _bx()
         noise-cert)
             options="--valid_from -v --days -d --auxiliary -a"
             ;;
+        p2mr-address)
+            options="--prefix -x"
+            ;;
         p2mr-control)
             options="--path -p --version -v"
             ;;
@@ -389,6 +395,9 @@ _bx()
             ;;
         script-to-key)
             options="--version -v"
+            ;;
+        script-to-witness)
+            options="--prefix -x"
             ;;
         shrincs-public)
             options="--depth -d --balanced -b"
