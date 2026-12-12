@@ -57,6 +57,72 @@ BC_AUTO_TEST_CASE(shrincs_sign__invoke__shrincs_leaf__verified)
     BC_REQUIRE(shrincs128::verify(base16_array(SHRINCS_SIGN_PUBLIC), signature, hash, chain::shrincs_tapscript_context));
 }
 
+#define SHRINCS_SIGN_TAPSCRIPT_LEAF "[" SHRINCS_SIGN_PUBLIC "] checkshrincs"
+
+BC_AUTO_TEST_CASE(shrincs_sign__invoke__tapscript_default_sign_type__verified_without_sign_type)
+{
+    BX_DECLARE_COMMAND(shrincs_sign);
+    command.set_tapscript_option(true);
+    command.set_sign_type_option({ "default" });
+    command.set_prevouts_option({ { SHRINCS_SIGN_PREVOUT } });
+    command.set_shrincs_secret_argument({ SHRINCS_SIGN_SECRET });
+    command.set_contract_argument({ SHRINCS_SIGN_TAPSCRIPT_LEAF });
+    command.set_transaction_argument({ SHRINCS_SIGN_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+
+    data_chunk endorsement{};
+    BC_REQUIRE(decode_base16(endorsement, trim_copy(output.str())));
+    BC_REQUIRE_EQUAL(endorsement.size(), shrincs128::stateless_size);
+
+    hash_digest hash{};
+    const chain::script leaf{ SHRINCS_SIGN_TAPSCRIPT_LEAF };
+    const chain::transaction tx{ base16_chunk(SHRINCS_SIGN_TX), true };
+    const auto leaf_hash = to_shared<hash_digest>(chain::taproot::leaf_hash(chain::tapscript_version, leaf));
+    (*tx.inputs_ptr())[0]->prevout = to_shared<chain::output>(system::config::output{ SHRINCS_SIGN_PREVOUT });
+    BC_REQUIRE(tx.signature_hash(hash, tx.inputs_ptr()->begin(), leaf, 42, leaf_hash, chain::script_version::merkle_root, chain::coverage::hash_default, chain::flags::all_rules, chain::key_version::shrincs));
+    BC_REQUIRE(shrincs128::verify(base16_array(SHRINCS_SIGN_PUBLIC), endorsement, hash, chain::shrincs_tapscript_context));
+}
+
+BC_AUTO_TEST_CASE(shrincs_sign__invoke__tapscript_all__verified_with_sign_type)
+{
+    BX_DECLARE_COMMAND(shrincs_sign);
+    command.set_tapscript_option(true);
+    command.set_prevouts_option({ { SHRINCS_SIGN_PREVOUT } });
+    command.set_shrincs_secret_argument({ SHRINCS_SIGN_SECRET });
+    command.set_contract_argument({ SHRINCS_SIGN_TAPSCRIPT_LEAF });
+    command.set_transaction_argument({ SHRINCS_SIGN_TX });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+
+    data_chunk endorsement{};
+    BC_REQUIRE(decode_base16(endorsement, trim_copy(output.str())));
+    BC_REQUIRE_EQUAL(endorsement.size(), add1(shrincs128::stateless_size));
+    BC_REQUIRE_EQUAL(endorsement.back(), chain::coverage::hash_all);
+
+    hash_digest hash{};
+    const chain::script leaf{ SHRINCS_SIGN_TAPSCRIPT_LEAF };
+    const chain::transaction tx{ base16_chunk(SHRINCS_SIGN_TX), true };
+    const auto leaf_hash = to_shared<hash_digest>(chain::taproot::leaf_hash(chain::tapscript_version, leaf));
+    (*tx.inputs_ptr())[0]->prevout = to_shared<chain::output>(system::config::output{ SHRINCS_SIGN_PREVOUT });
+    BC_REQUIRE(tx.signature_hash(hash, tx.inputs_ptr()->begin(), leaf, 42, leaf_hash, chain::script_version::merkle_root, chain::coverage::hash_all, chain::flags::all_rules, chain::key_version::shrincs));
+
+    const data_slice signature{ endorsement.data(), std::prev(endorsement.data() + endorsement.size()) };
+    BC_REQUIRE(shrincs128::verify(base16_array(SHRINCS_SIGN_PUBLIC), signature, hash, chain::shrincs_tapscript_context));
+}
+
+BC_AUTO_TEST_CASE(shrincs_sign__invoke__tapscript_default_sign_type_anyone__failure_error)
+{
+    BX_DECLARE_COMMAND(shrincs_sign);
+    command.set_tapscript_option(true);
+    command.set_anyone_option(true);
+    command.set_sign_type_option({ "default" });
+    command.set_prevouts_option({ { SHRINCS_SIGN_PREVOUT } });
+    command.set_shrincs_secret_argument({ SHRINCS_SIGN_SECRET });
+    command.set_contract_argument({ SHRINCS_SIGN_TAPSCRIPT_LEAF });
+    command.set_transaction_argument({ SHRINCS_SIGN_TX });
+    BX_REQUIRE_FAILURE(command.invoke(output, error));
+    BX_REQUIRE_ERROR(BX_SHRINCS_SIGN_INVALID_SIGN_TYPE "\n");
+}
+
 BC_AUTO_TEST_CASE(shrincs_sign__invoke__invalid_index__failure_error)
 {
     BX_DECLARE_COMMAND(shrincs_sign);

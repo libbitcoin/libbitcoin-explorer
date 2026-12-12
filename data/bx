@@ -394,7 +394,7 @@ _bx()
             options="--depth -d --balanced -b"
             ;;
         shrincs-sign)
-            options="--anyone -a --index -i --sign_type -s --prevout -p --depth -d --balanced -b --count -u"
+            options="--anyone -a --index -i --sign_type -s --prevout -p --depth -d --balanced -b --count -u --tapscript -t"
             ;;
         slip39-combine)
             options="--passphrase -p"

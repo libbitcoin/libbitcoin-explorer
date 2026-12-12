@@ -41,7 +41,7 @@ namespace commands {
 #define BX_SHRINCS_SIGN_INVALID_SECRET \
     "The secret is not 48 bytes."
 #define BX_SHRINCS_SIGN_INVALID_SIGN_TYPE \
-    "The default sign type is not valid."
+    "The default sign type requires tapscript."
 #define BX_SHRINCS_SIGN_FAILED \
     "The signing operation failed."
 #define BX_SHRINCS_SIGN_STATEFUL \
@@ -91,7 +91,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Create a SHRINCS endorsement for a leaf version 0xc2 script tree leaf of a transaction input, stateless unless depth is set.";
+        return "Create a SHRINCS endorsement for a script tree leaf of a transaction input, of leaf version 0xc2 unless tapscript is set, stateless unless depth is set.";
     }
 
     /**
@@ -155,7 +155,7 @@ public:
         (
             "sign_type,s",
             value<explorer::config::sighash>(&option_.sign_type),
-            "A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', defaults to 'all'."
+            "A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', and with tapscript 'default', defaults to 'all'."
         )
         (
             "prevout,p",
@@ -176,6 +176,11 @@ public:
             "count,u",
             value<uint64_t>(&option_.count),
             "The number of stateful signatures previously created by the key, which selects the signing leaf, defaults to 0. Never sign twice with one count, which allows forgery."
+        )
+        (
+            "tapscript,t",
+            value<bool>(&option_.tapscript)->zero_tokens(),
+            "Sign for a leaf version 0xc0 leaf, where the default sign type omits the sign type byte."
         )
         (
             "SHRINCS_SECRET",
@@ -385,6 +390,23 @@ public:
         option_.count = value;
     }
 
+    /**
+     * Get the value of the tapscript option.
+     */
+    virtual bool& get_tapscript_option()
+    {
+        return option_.tapscript;
+    }
+
+    /**
+     * Set the value of the tapscript option.
+     */
+    virtual void set_tapscript_option(
+        const bool& value)
+    {
+        option_.tapscript = value;
+    }
+
 private:
 
     /**
@@ -420,7 +442,8 @@ private:
             prevouts(),
             depth(),
             balanced(),
-            count()
+            count(),
+            tapscript()
         {
         }
 
@@ -431,6 +454,7 @@ private:
         uint8_t depth;
         bool balanced;
         uint64_t count;
+        bool tapscript;
     } option_;
 };
 
