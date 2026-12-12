@@ -2780,6 +2780,43 @@ BC_AUTO_TEST_CASE(generated__parse__noise_public__okay)
     BC_REQUIRE(!metadata.help());
 }
 
+BC_AUTO_TEST_CASE(generated__parse__p2mr_address__okay)
+{
+    p2mr_address command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "p2mr-address",
+        "--",
+        "string",
+        "baadf00d",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 4, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__p2mr_control__okay)
+{
+    p2mr_control command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "p2mr-control",
+        "--path", "baadf00d",
+        "--version", "42",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 5, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
 BC_AUTO_TEST_CASE(generated__parse__qrcode__okay)
 {
     qrcode command;
@@ -3016,6 +3053,53 @@ BC_AUTO_TEST_CASE(generated__parse__sha512__okay)
 
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 3, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__shrincs_public__okay)
+{
+    shrincs_public command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "shrincs-public",
+        "--depth", "42",
+        "--balanced",
+        "--",
+        "baadf00d",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 6, argv));
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!metadata.help());
+}
+
+BC_AUTO_TEST_CASE(generated__parse__shrincs_sign__okay)
+{
+    shrincs_sign command;
+    std::string message;
+    std::stringstream input;
+    const char* argv[]
+    {
+        "shrincs-sign",
+        "--anyone",
+        "--index", "42",
+        "--sign_type", "all",
+        "--prevout", "[baadf00d]:42",
+        "--depth", "42",
+        "--balanced",
+        "--count", "42",
+        "--",
+        "baadf00d",
+        "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig",
+        "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000",
+    };
+
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 17, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }

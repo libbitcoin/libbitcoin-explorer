@@ -742,6 +742,16 @@ BC_AUTO_TEST_CASE(generated__symbol__noise_public__returns_expected_value)
     BC_REQUIRE_EQUAL(noise_public::symbol(), "noise-public");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__p2mr_address__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(p2mr_address::symbol(), "p2mr-address");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__p2mr_control__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(p2mr_control::symbol(), "p2mr-control");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__qrcode__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(qrcode::symbol(), "qrcode");
@@ -805,6 +815,16 @@ BC_AUTO_TEST_CASE(generated__symbol__sha256__returns_expected_value)
 BC_AUTO_TEST_CASE(generated__symbol__sha512__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(sha512::symbol(), "sha512");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__shrincs_public__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(shrincs_public::symbol(), "shrincs-public");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__shrincs_sign__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(shrincs_sign::symbol(), "shrincs-sign");
 }
 
 BC_AUTO_TEST_CASE(generated__symbol__slip39_combine__returns_expected_value)

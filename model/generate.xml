@@ -55,6 +55,9 @@
     <setting name="bip54_sigops" type="bool" description="Limit legacy signature operations per transaction, defaults to {} (soft fork)." />
     <setting name="bip54_txsize" type="bool" description="Disallow 64 byte witness-stripped transactions, defaults to {} (soft fork)." />
     <setting name="bip54_coinbase" type="bool" description="Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)." />
+    <setting name="bip360" type="bool" description="Witness version 2 (pay to merkle root), defaults to {} (soft fork)." />
+    <setting name="bip_csmux" type="bool" description="Leaf version 0xc2 (signature scheme multiplexing), defaults to {} (soft fork)." />
+    <setting name="bip_panic" type="bool" description="SHRINCS as a bip_csmux signature scheme, defaults to {} (soft fork)." />
     <setting name="time_warp_patch" type="bool" description="Assume time_warp_patch activation if enabled, defaults to {} (testnet4)." />
     <setting name="block_storm_patch" type="bool" description="Assume block_storm_patch activation if enabled, defaults to {} (testnet4)." />
     <setting name="signet" type="bool" description="Require signet block solutions, defaults to {} (signet)." />
@@ -986,6 +989,21 @@
     <define name="BX_NOISE_PUBLIC_INVALID_KEY" value="The private key is not valid." />
   </command>
 
+  <command symbol="p2mr-address" output="witness_address" category="WALLET" description="Create a BIP360 pay-to-merkle-root address from a script tree merkle root.">
+    <argument name="prefix" type="string" configuration="prefix.witness" description="The desired witness address prefix, defaults to that of the network." />
+    <argument name="ROOT" stdin="true" type="base16" description="The Base16 script tree merkle root. If not specified the root is read from STDIN." />
+    <define name="BX_P2MR_ADDRESS_INVALID_ROOT" value="The merkle root is not 32 bytes." />
+    <define name="BX_P2MR_ADDRESS_INVALID_PREFIX" value="The prefix is invalid." />
+  </command>
+
+  <command symbol="p2mr-control" output="base16" category="TRANSACTION" description="Create the BIP360 control block of a script tree leaf, for a pay-to-merkle-root witness.">
+    <option name="path" shortcut="p" multiple="true" type="base16" description="A 32 byte hash of the leaf path, from leaf to root, multiple allowed." />
+    <option name="version" shortcut="v" type="byte" default="192" description="The leaf version, defaults to 192." />
+    <define name="BX_P2MR_CONTROL_INVALID_PATH" value="A path hash is not 32 bytes." />
+    <define name="BX_P2MR_CONTROL_INVALID_VERSION" value="The leaf version is not even." />
+    <define name="BX_P2MR_CONTROL_PATH_LIMIT" value="The path exceeds 128 hashes." />
+  </command>
+
   <command symbol="qrcode" category="WALLET" output="bytes" description="Create a square QRCODE PNG file for text, such as a Bitcoin URI, an address or a key.">
     <option name="margin" type="uint16_t" default="2" description="The pixel width of the QRCODE margin, defaults to 2." />
     <option name="pixels" type="uint16_t" default="8" description="The pixel width of the QRCODE modules, defaults to 8." />
@@ -1051,6 +1069,33 @@
 
   <command symbol="sha512" output="base16" category="HASH" description="Perform a SHA512 hash of Base16 data.">
     <argument name="BASE16" stdin="true" type="base16" description="The Base16 data to hash. If not specified the value is read from STDIN."/>
+  </command>
+
+  <command symbol="shrincs-public" output="base16" category="WALLET" description="Derive the SHRINCS public key of a secret, with the stateful path disabled unless depth is set.">
+    <option name="depth" type="uint8_t" description="The depth of the stateful tree, defaults to 0, which disables the stateful path." />
+    <option name="balanced" description="Use a balanced stateful tree, of depth up to 64, defaults to unbalanced." />
+    <argument name="SHRINCS_SECRET" stdin="true" type="base16" description="The Base16 SHRINCS secret of 48 bytes. If not specified the secret is read from STDIN." />
+    <define name="BX_SHRINCS_PUBLIC_INVALID_SECRET" value="The secret is not 48 bytes." />
+    <define name="BX_SHRINCS_PUBLIC_INVALID_DEPTH" value="The depth of a balanced tree exceeds 64." />
+  </command>
+
+  <command symbol="shrincs-sign" output="base16" category="TRANSACTION" description="Create a SHRINCS endorsement for a leaf version 0xc2 script tree leaf of a transaction input, stateless unless depth is set.">
+    <option name="anyone" description="Modify signature hashing so that other inputs are ignored." />
+    <option name="index" type="uint32_t" description="The ordinal position of the input within the transaction, defaults to 0." />
+    <option name="sign_type" type="sighash" description="A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', defaults to 'all'." />
+    <option name="prevout" shortcut="p" multiple="true" type="output" description="The previous output of each input, in input order, encoded as SCRIPT:SATOSHI, which the signature commits to." />
+    <option name="depth" type="uint8_t" description="The depth of the stateful tree of the key, defaults to 0, which signs statelessly." />
+    <option name="balanced" description="Use a balanced stateful tree, of depth up to 64, defaults to unbalanced." />
+    <option name="count" shortcut="u" type="uint64_t" description="The number of stateful signatures previously created by the key, which selects the signing leaf, defaults to 0. Never sign twice with one count, which allows forgery." />
+    <argument name="SHRINCS_SECRET" required="true" type="base16" description="The Base16 SHRINCS secret of 48 bytes." />
+    <argument name="CONTRACT" required="true" type="script" description="The script tree leaf of the input. Multiple tokens must be quoted." />
+    <argument name="TRANSACTION" fileX="true" stdin="true" type="transaction" description="The Base16 transaction. If not specified the transaction is read from STDIN."/>
+    <define name="BX_SHRINCS_SIGN_INDEX_OUT_OF_RANGE" value="The index does not refer to an existing input." />
+    <define name="BX_SHRINCS_SIGN_PREVOUTS" value="The signature requires the previous output of each input." />
+    <define name="BX_SHRINCS_SIGN_INVALID_SECRET" value="The secret is not 48 bytes." />
+    <define name="BX_SHRINCS_SIGN_INVALID_SIGN_TYPE" value="The default sign type is not valid." />
+    <define name="BX_SHRINCS_SIGN_FAILED" value="The signing operation failed." />
+    <define name="BX_SHRINCS_SIGN_STATEFUL" value="The depth is not valid or the count exceeds the leaves of the tree." />
   </command>
 
   <command symbol="slip39-combine" output="base16" category="WALLET" description="Recover a master secret from SLIP39 shares, as Base16. A threshold of shares from each of a threshold of groups is required.">

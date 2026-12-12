@@ -2029,6 +2029,34 @@ BC_AUTO_TEST_CASE(generated__help__noise_public__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__p2mr_address__okay_output)
+{
+    p2mr_address command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "p2mr-address", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__p2mr_control__okay_output)
+{
+    p2mr_control command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "p2mr-control", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__qrcode__okay_output)
 {
     qrcode command;
@@ -2203,6 +2231,34 @@ BC_AUTO_TEST_CASE(generated__help__sha512__okay_output)
     std::string message;
     std::stringstream input, output;
     const char* argv[]{ "sha512", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__shrincs_public__okay_output)
+{
+    shrincs_public command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "shrincs-public", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__shrincs_sign__okay_output)
+{
+    shrincs_sign command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "shrincs-sign", "--help" };
     parser metadata(command);
     BC_REQUIRE(metadata.parse(message, input, 2, argv));
     BC_REQUIRE(metadata.help());

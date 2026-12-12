@@ -161,6 +161,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/noise-cert.cpp \
     ${srcdir}/../../src/commands/noise-new.cpp \
     ${srcdir}/../../src/commands/noise-public.cpp \
+    ${srcdir}/../../src/commands/p2mr-address.cpp \
+    ${srcdir}/../../src/commands/p2mr-control.cpp \
     ${srcdir}/../../src/commands/qrcode.cpp \
     ${srcdir}/../../src/commands/ripemd160.cpp \
     ${srcdir}/../../src/commands/satoshi-to-btc.cpp \
@@ -174,6 +176,8 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/sha160.cpp \
     ${srcdir}/../../src/commands/sha256.cpp \
     ${srcdir}/../../src/commands/sha512.cpp \
+    ${srcdir}/../../src/commands/shrincs-public.cpp \
+    ${srcdir}/../../src/commands/shrincs-sign.cpp \
     ${srcdir}/../../src/commands/slip39-combine.cpp \
     ${srcdir}/../../src/commands/slip39-decode.cpp \
     ${srcdir}/../../src/commands/slip39-split.cpp \
@@ -413,6 +417,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/noise-cert.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/noise-new.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/noise-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/p2mr-address.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/p2mr-control.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/qrcode.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ripemd160.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/satoshi-to-btc.hpp \
@@ -426,6 +432,8 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/sha160.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/sha256.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/sha512.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/shrincs-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/shrincs-sign.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-combine.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-decode.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/slip39-split.hpp \
@@ -634,6 +642,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/noise-cert.cpp \
     ${srcdir}/../../test/commands/noise-new.cpp \
     ${srcdir}/../../test/commands/noise-public.cpp \
+    ${srcdir}/../../test/commands/p2mr-address.cpp \
+    ${srcdir}/../../test/commands/p2mr-control.cpp \
     ${srcdir}/../../test/commands/qrcode.cpp \
     ${srcdir}/../../test/commands/ripemd160.cpp \
     ${srcdir}/../../test/commands/satoshi-to-btc.cpp \
@@ -647,6 +657,8 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/sha160.cpp \
     ${srcdir}/../../test/commands/sha256.cpp \
     ${srcdir}/../../test/commands/sha512.cpp \
+    ${srcdir}/../../test/commands/shrincs-public.cpp \
+    ${srcdir}/../../test/commands/shrincs-sign.cpp \
     ${srcdir}/../../test/commands/slip39-combine.cpp \
     ${srcdir}/../../test/commands/slip39-decode.cpp \
     ${srcdir}/../../test/commands/slip39-split.cpp \

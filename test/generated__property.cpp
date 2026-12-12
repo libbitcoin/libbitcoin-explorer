@@ -2048,6 +2048,32 @@ BC_AUTO_TEST_CASE(generated__property__noise_public__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_private_key_argument()), serial(private_key_argument));
 }
 
+BC_AUTO_TEST_CASE(generated__property__p2mr_address__round_trips)
+{
+    p2mr_address command;
+
+    const std::string prefix_argument{ "string" };
+    command.set_prefix_argument(prefix_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_prefix_argument()), serial(prefix_argument));
+
+    const system::config::base16 root_argument{ "baadf00d" };
+    command.set_root_argument(root_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_root_argument()), serial(root_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__p2mr_control__round_trips)
+{
+    p2mr_control command;
+
+    const std::vector<system::config::base16> paths_option{ { "baadf00d" } };
+    command.set_paths_option(paths_option);
+    BC_REQUIRE_EQUAL(serial(command.get_paths_option()), serial(paths_option));
+
+    const explorer::config::byte version_option{ 42 };
+    command.set_version_option(version_option);
+    BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__qrcode__round_trips)
 {
     qrcode command;
@@ -2186,6 +2212,68 @@ BC_AUTO_TEST_CASE(generated__property__sha512__round_trips)
     const system::config::base16 base16_argument{ "baadf00d" };
     command.set_base16_argument(base16_argument);
     BC_REQUIRE_EQUAL(serial(command.get_base16_argument()), serial(base16_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__shrincs_public__round_trips)
+{
+    shrincs_public command;
+
+    const system::config::base16 shrincs_secret_argument{ "baadf00d" };
+    command.set_shrincs_secret_argument(shrincs_secret_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_shrincs_secret_argument()), serial(shrincs_secret_argument));
+
+    const uint8_t depth_option{ 42 };
+    command.set_depth_option(depth_option);
+    BC_REQUIRE_EQUAL(serial(command.get_depth_option()), serial(depth_option));
+
+    const bool balanced_option{ true };
+    command.set_balanced_option(balanced_option);
+    BC_REQUIRE_EQUAL(serial(command.get_balanced_option()), serial(balanced_option));
+}
+
+BC_AUTO_TEST_CASE(generated__property__shrincs_sign__round_trips)
+{
+    shrincs_sign command;
+
+    const system::config::base16 shrincs_secret_argument{ "baadf00d" };
+    command.set_shrincs_secret_argument(shrincs_secret_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_shrincs_secret_argument()), serial(shrincs_secret_argument));
+
+    const system::config::script contract_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_contract_argument(contract_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_contract_argument()), serial(contract_argument));
+
+    const system::config::transaction transaction_argument{ "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000" };
+    command.set_transaction_argument(transaction_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_transaction_argument()), serial(transaction_argument));
+
+    const bool anyone_option{ true };
+    command.set_anyone_option(anyone_option);
+    BC_REQUIRE_EQUAL(serial(command.get_anyone_option()), serial(anyone_option));
+
+    const uint32_t index_option{ 42 };
+    command.set_index_option(index_option);
+    BC_REQUIRE_EQUAL(serial(command.get_index_option()), serial(index_option));
+
+    const explorer::config::sighash sign_type_option{ "all" };
+    command.set_sign_type_option(sign_type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_sign_type_option()), serial(sign_type_option));
+
+    const std::vector<system::config::output> prevouts_option{ { "[baadf00d]:42" } };
+    command.set_prevouts_option(prevouts_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prevouts_option()), serial(prevouts_option));
+
+    const uint8_t depth_option{ 42 };
+    command.set_depth_option(depth_option);
+    BC_REQUIRE_EQUAL(serial(command.get_depth_option()), serial(depth_option));
+
+    const bool balanced_option{ true };
+    command.set_balanced_option(balanced_option);
+    BC_REQUIRE_EQUAL(serial(command.get_balanced_option()), serial(balanced_option));
+
+    const uint64_t count_option{ 42 };
+    command.set_count_option(count_option);
+    BC_REQUIRE_EQUAL(serial(command.get_count_option()), serial(count_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__slip39_combine__round_trips)

@@ -308,6 +308,21 @@ public:
             "Require coinbase locktime of parent height and non-final sequence, defaults to {} (soft fork)."
         )
         (
+            "forks.bip360",
+            po::setting(&setting_.forks.bip360),
+            "Witness version 2 (pay to merkle root), defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip_csmux",
+            po::setting(&setting_.forks.bip_csmux),
+            "Leaf version 0xc2 (signature scheme multiplexing), defaults to {} (soft fork)."
+        )
+        (
+            "forks.bip_panic",
+            po::setting(&setting_.forks.bip_panic),
+            "SHRINCS as a bip_csmux signature scheme, defaults to {} (soft fork)."
+        )
+        (
             "forks.time_warp_patch",
             po::setting(&setting_.forks.time_warp_patch),
             "Assume time_warp_patch activation if enabled, defaults to {} (testnet4)."
@@ -868,6 +883,54 @@ public:
     }
 
     /**
+     * Get the value of the forks.bip360 setting.
+     */
+    virtual bool get_forks_bip360_setting() const
+    {
+        return setting_.forks.bip360;
+    }
+
+    /**
+     * Set the value of the forks.bip360 setting.
+     */
+    virtual void set_forks_bip360_setting(bool value)
+    {
+        setting_.forks.bip360 = value;
+    }
+
+    /**
+     * Get the value of the forks.bip_csmux setting.
+     */
+    virtual bool get_forks_bip_csmux_setting() const
+    {
+        return setting_.forks.bip_csmux;
+    }
+
+    /**
+     * Set the value of the forks.bip_csmux setting.
+     */
+    virtual void set_forks_bip_csmux_setting(bool value)
+    {
+        setting_.forks.bip_csmux = value;
+    }
+
+    /**
+     * Get the value of the forks.bip_panic setting.
+     */
+    virtual bool get_forks_bip_panic_setting() const
+    {
+        return setting_.forks.bip_panic;
+    }
+
+    /**
+     * Set the value of the forks.bip_panic setting.
+     */
+    virtual void set_forks_bip_panic_setting(bool value)
+    {
+        setting_.forks.bip_panic = value;
+    }
+
+    /**
      * Get the value of the forks.time_warp_patch setting.
      */
     virtual bool get_forks_time_warp_patch_setting() const
@@ -1333,6 +1396,9 @@ private:
                 bip54_sigops(),
                 bip54_txsize(),
                 bip54_coinbase(),
+                bip360(),
+                bip_csmux(),
+                bip_panic(),
                 time_warp_patch(),
                 block_storm_patch(),
                 signet(),
@@ -1364,6 +1430,9 @@ private:
             bool bip54_sigops;
             bool bip54_txsize;
             bool bip54_coinbase;
+            bool bip360;
+            bool bip_csmux;
+            bool bip_panic;
             bool time_warp_patch;
             bool block_storm_patch;
             bool signet;

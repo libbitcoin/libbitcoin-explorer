@@ -174,6 +174,8 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<noise_cert>());
     func(make_shared<noise_new>());
     func(make_shared<noise_public>());
+    func(make_shared<p2mr_address>());
+    func(make_shared<p2mr_control>());
     func(make_shared<qrcode>());
     func(make_shared<ripemd160>());
     func(make_shared<satoshi_to_btc>());
@@ -187,6 +189,8 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<sha160>());
     func(make_shared<sha256>());
     func(make_shared<sha512>());
+    func(make_shared<shrincs_public>());
+    func(make_shared<shrincs_sign>());
     func(make_shared<slip39_combine>());
     func(make_shared<slip39_decode>());
     func(make_shared<slip39_split>());
@@ -514,6 +518,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<noise_new>();
     if (symbol == noise_public::symbol())
         return make_shared<noise_public>();
+    if (symbol == p2mr_address::symbol())
+        return make_shared<p2mr_address>();
+    if (symbol == p2mr_control::symbol())
+        return make_shared<p2mr_control>();
     if (symbol == qrcode::symbol())
         return make_shared<qrcode>();
     if (symbol == ripemd160::symbol())
@@ -540,6 +548,10 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<sha256>();
     if (symbol == sha512::symbol())
         return make_shared<sha512>();
+    if (symbol == shrincs_public::symbol())
+        return make_shared<shrincs_public>();
+    if (symbol == shrincs_sign::symbol())
+        return make_shared<shrincs_sign>();
     if (symbol == slip39_combine::symbol())
         return make_shared<slip39_combine>();
     if (symbol == slip39_decode::symbol())
