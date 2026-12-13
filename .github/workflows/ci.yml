@@ -143,7 +143,8 @@ jobs:
               fi
             fi
 
-            echo "${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
+            echo "sha-${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
+
             echo "libbitcoin-${REPO} ${REF} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
           }
 
@@ -279,7 +280,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-system'
-          ref: ${{ needs.resolve.outputs.system }}
+          ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository_owner }}/libbitcoin-system
 
       - name: Checkout repository [libbitcoin-system] cleanup on failure
@@ -297,7 +298,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-network'
-          ref: ${{ needs.resolve.outputs.network }}
+          ref: ${{ needs.resolve.outputs.sha-network }}
           repository: ${{ github.repository_owner }}/libbitcoin-network
 
       - name: Checkout repository [libbitcoin-network] cleanup on failure
@@ -314,7 +315,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-explorer'
-          ref: ${{ needs.resolve.outputs.explorer }}
+          ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
 
 
@@ -517,7 +518,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-system'
-          ref: ${{ needs.resolve.outputs.system }}
+          ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository_owner }}/libbitcoin-system
 
       - name: Checkout repository [libbitcoin-system] cleanup on failure
@@ -535,7 +536,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-network'
-          ref: ${{ needs.resolve.outputs.network }}
+          ref: ${{ needs.resolve.outputs.sha-network }}
           repository: ${{ github.repository_owner }}/libbitcoin-network
 
       - name: Checkout repository [libbitcoin-network] cleanup on failure
@@ -552,7 +553,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-explorer'
-          ref: ${{ needs.resolve.outputs.explorer }}
+          ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
 
 
@@ -747,7 +748,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-system'
-          ref: ${{ needs.resolve.outputs.system }}
+          ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository_owner }}/libbitcoin-system
 
       - name: Checkout repository [libbitcoin-system] cleanup on failure
@@ -765,7 +766,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-network'
-          ref: ${{ needs.resolve.outputs.network }}
+          ref: ${{ needs.resolve.outputs.sha-network }}
           repository: ${{ github.repository_owner }}/libbitcoin-network
 
       - name: Checkout repository [libbitcoin-network] cleanup on failure
@@ -782,7 +783,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-explorer'
-          ref: ${{ needs.resolve.outputs.explorer }}
+          ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
 
 
@@ -981,7 +982,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-system'
-          ref: ${{ needs.resolve.outputs.system }}
+          ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository_owner }}/libbitcoin-system
 
       - name: Checkout repository [libbitcoin-system] cleanup on failure
@@ -998,7 +999,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-network'
-          ref: ${{ needs.resolve.outputs.network }}
+          ref: ${{ needs.resolve.outputs.sha-network }}
           repository: ${{ github.repository_owner }}/libbitcoin-network
 
       - name: Checkout repository [libbitcoin-network] cleanup on failure
@@ -1014,7 +1015,7 @@ jobs:
         with:
           fetch-depth: 1
           path: 'libbitcoin-explorer'
-          ref: ${{ needs.resolve.outputs.explorer }}
+          ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
 
       - name: Register warning matcher
