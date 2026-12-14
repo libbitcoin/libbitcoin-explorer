@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 ###############################################################################
 #  Copyright (c) 2014-2026 libbitcoin-explorer-test developers (see COPYING).
 #
