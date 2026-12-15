@@ -196,8 +196,9 @@ jobs:
             link: "static"
             cc: "gcc-13"
             cxx: "g++-13"
-            flags: "--coverage -fprofile-update=atomic -fno-inline"
+            flags: ""
             coverage: "lcov"
+            coverage_flags: "--coverage -fprofile-update=atomic -fno-inline"
             options: "--enable-isystem"
 
           - image: ubuntu-24.04
@@ -267,12 +268,9 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
       QEMU_LD_PREFIX: "${{ matrix.host && format('/usr/{0}', matrix.host) || '' }}"
 
     steps:
-
       - name: Checkout repository [libbitcoin-system]
         id: checkout-libbitcoin-system
         continue-on-error: true
@@ -289,7 +287,6 @@ jobs:
         shell: bash
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-system"
-
 
       - name: Checkout repository [libbitcoin-network]
         id: checkout-libbitcoin-network
@@ -308,7 +305,6 @@ jobs:
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-network"
 
-
       - name: Checkout repository [libbitcoin-explorer]
         id: checkout-libbitcoin-explorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -317,7 +313,6 @@ jobs:
           path: 'libbitcoin-explorer'
           ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
-
 
       - name: Prepare toolchain [linux]
         if: ${{ startsWith(matrix.image, 'ubuntu') }}
@@ -393,14 +388,18 @@ jobs:
           EOF
           echo "::add-matcher::$RUNNER_TEMP/warning-matcher.json"
 
-      - name: Execute installation
+      - name: Execute installation - dependencies
         shell: bash
         working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }}'
+          CXXFLAGS: '${{ matrix.flags }}'
         run: >
           ./builds/gnu/install-gnu.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
           --prefix="${{ github.workspace }}/prefix"
+          --build-limit=dependencies
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
@@ -408,6 +407,27 @@ jobs:
           --build-link="${{ matrix.link }}"
           ${{ matrix.options }}
           ${{ matrix.host && format('--host={0}', matrix.host) || '' }}
+
+      - name: Execute installation - target
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+          CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+        run: >
+          ./builds/gnu/install-gnu.sh
+          --build-use-local-src
+          --build-src-dir="${{ github.workspace }}"
+          --prefix="${{ github.workspace }}/prefix"
+          --build-limit=target
+          --build-post-install-clean
+          --build-obj-dir="obj"
+          --build-obj-dir-relative
+          --build-config="${{ matrix.config }}"
+          --build-link="${{ matrix.link }}"
+          ${{ matrix.options }}
+          ${{ matrix.host && format('--host={0}', matrix.host) || '' }}
+
 
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
@@ -505,11 +525,8 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
 
     steps:
-
       - name: Checkout repository [libbitcoin-system]
         id: checkout-libbitcoin-system
         continue-on-error: true
@@ -526,7 +543,6 @@ jobs:
         shell: bash
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-system"
-
 
       - name: Checkout repository [libbitcoin-network]
         id: checkout-libbitcoin-network
@@ -545,7 +561,6 @@ jobs:
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-network"
 
-
       - name: Checkout repository [libbitcoin-explorer]
         id: checkout-libbitcoin-explorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -554,7 +569,6 @@ jobs:
           path: 'libbitcoin-explorer'
           ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
-
 
       - name: Prepare toolchain [linux]
         if: ${{ startsWith(matrix.image, 'ubuntu') }}
@@ -618,20 +632,44 @@ jobs:
           EOF
           echo "::add-matcher::$RUNNER_TEMP/warning-matcher.json"
 
-      - name: Execute installation
+      - name: Execute installation - dependencies
         shell: bash
         working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }}'
+          CXXFLAGS: '${{ matrix.flags }}'
         run: >
           ./builds/cmake/install-cmake.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
           --prefix="${{ github.workspace }}/prefix"
+          --build-limit=dependencies
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
           --build-config="${{ matrix.config }}"
           --build-link="${{ matrix.link }}"
           ${{ matrix.options }}
+
+      - name: Execute installation - target
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+          CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+        run: >
+          ./builds/cmake/install-cmake.sh
+          --build-use-local-src
+          --build-src-dir="${{ github.workspace }}"
+          --prefix="${{ github.workspace }}/prefix"
+          --build-limit=target
+          --build-post-install-clean
+          --build-obj-dir="obj"
+          --build-obj-dir-relative
+          --build-config="${{ matrix.config }}"
+          --build-link="${{ matrix.link }}"
+          ${{ matrix.options }}
+
 
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
@@ -734,11 +772,8 @@ jobs:
     env:
       CC: '${{ matrix.cc }}'
       CXX: '${{ matrix.cxx }}'
-      CFLAGS: '${{ matrix.flags }}'
-      CXXFLAGS: '${{ matrix.flags }}'
 
     steps:
-
       - name: Checkout repository [libbitcoin-system]
         id: checkout-libbitcoin-system
         continue-on-error: true
@@ -755,7 +790,6 @@ jobs:
         shell: bash
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-system"
-
 
       - name: Checkout repository [libbitcoin-network]
         id: checkout-libbitcoin-network
@@ -774,7 +808,6 @@ jobs:
         run: |
           rm -rf "${{ github.workspace }}/libbitcoin-network"
 
-
       - name: Checkout repository [libbitcoin-explorer]
         id: checkout-libbitcoin-explorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -783,7 +816,6 @@ jobs:
           path: 'libbitcoin-explorer'
           ref: ${{ needs.resolve.outputs.sha-explorer }}
           repository: ${{ github.repository }}
-
 
       - name: Prepare toolchain [linux]
         if: ${{ startsWith(matrix.image, 'ubuntu') }}
@@ -847,15 +879,32 @@ jobs:
           EOF
           echo "::add-matcher::$RUNNER_TEMP/warning-matcher.json"
 
-      - name: Execute installation
+      - name: Execute installation - dependencies
         shell: bash
         working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }}'
+          CXXFLAGS: '${{ matrix.flags }}'
         run: >
           ./builds/cmake/install-presets.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
           --build-preset="${{ matrix.preset }}"
           ${{ matrix.options }}
+
+      - name: Execute installation - target
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        env:
+          CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+          CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
+        run: >
+          ./builds/cmake/install-presets.sh
+          --build-use-local-src
+          --build-src-dir="${{ github.workspace }}"
+          --build-preset="${{ matrix.preset }}"
+          ${{ matrix.options }}
+
 
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}

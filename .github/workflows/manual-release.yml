@@ -528,12 +528,23 @@ jobs:
 
           echo "✅ All signatures successfully verified with the provided public key."
 
+      - name: Export public key to artifacts
+        if: ${{ vars.PGP_SIGNING_ENABLED != '' && vars.PGP_PUBLIC_KEY != '' }}
+        working-directory: artifacts
+        env:
+          PUBLIC_KEY: ${{ vars.PGP_PUBLIC_KEY }}
+        run: |
+          echo "Exporting public key..."
+          echo "$PUBLIC_KEY" > public_key.asc
+
       - name: Upload signed artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           if-no-files-found: error
           name: explorer-${{ github.event.inputs.tag-explorer }}-release-artifacts
-          path: artifacts/*/*
+          path: |
+            artifacts/*/*
+            artifacts/*.asc
           retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
 
   # ---------------------------------------------------------------------------
@@ -587,6 +598,7 @@ jobs:
           overwrite_files: false
           files: |
             release/*/*
+            release/*.asc
           body: |
             **libbitcoin-explorer [${{ github.event.inputs.tag-explorer }}](https://github.com/${{ github.repository_owner }}/libbitcoin-explorer/tree/${{ github.event.inputs.tag-explorer }})**
 
@@ -594,4 +606,4 @@ jobs:
             - ${{ github.repository_owner }}/libbitcoin-explorer [${{ github.event.inputs.tag-explorer }}](https://github.com/${{ github.repository_owner }}/libbitcoin-explorer/tree/${{ github.event.inputs.tag-explorer }})
             - ${{ github.repository_owner }}/libbitcoin-network [${{ github.event.inputs.tag-network }}](https://github.com/${{ github.repository_owner }}/libbitcoin-network/tree/${{ github.event.inputs.tag-network }})
             - ${{ github.repository_owner }}/libbitcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libbitcoin-system/tree/${{ github.event.inputs.tag-system }})
-            ${{ vars.PGP_SIGNING_ENABLED != '' && vars.PGP_PUBLIC_KEY != '' && format(fromJSON('"\nSigned with:\n{0}"'), vars.PGP_PUBLIC_KEY) || '' }}
+            ${{ vars.PGP_SIGNING_ENABLED != '' && vars.PGP_PUBLIC_KEY != '' && 'Signed with public_key.asc file below.' }}
