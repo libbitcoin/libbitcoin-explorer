@@ -702,8 +702,8 @@ jobs:
           ./builds/gnu/install-gnu.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=dependencies
+          --prefix="${{ github.workspace }}/prefix"
           ${{ !matrix.host && '--build-post-install-clean' || '' }}
           --build-obj-dir="obj"
           --build-obj-dir-relative
@@ -711,6 +711,14 @@ jobs:
           --build-link="${{ matrix.link }}"
           ${{ matrix.options }}
           ${{ matrix.host && format('--host={0}', matrix.host) || '' }}
+
+      - name: Inventory potential intermediate state
+        continue-on-error: true
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        run: |
+          du -h
+          ls -lahR
 
       - name: Execute installation - target
         shell: bash
@@ -723,8 +731,8 @@ jobs:
           ./builds/gnu/install-gnu.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=target
+          --prefix="${{ github.workspace }}/prefix"
           ${{ !matrix.host && '--build-post-install-clean' || '' }}
           --build-obj-dir="obj"
           --build-obj-dir-relative
@@ -910,14 +918,22 @@ jobs:
           ./builds/gnu/install-gnu.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=dependencies
+          --prefix="${{ github.workspace }}/prefix"
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
           --build-config="${{ matrix.config }}"
           --build-link="${{ matrix.link }}"
           ${{ matrix.options }}
+
+      - name: Inventory potential intermediate state
+        continue-on-error: true
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        run: |
+          du -h
+          ls -lahR
 
       - name: Execute installation - target
         shell: bash
@@ -929,8 +945,8 @@ jobs:
           ./builds/gnu/install-gnu.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=target
+          --prefix="${{ github.workspace }}/prefix"
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
@@ -1446,14 +1462,22 @@ jobs:
           ./builds/cmake/install-cmake.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=dependencies
+          --prefix="${{ github.workspace }}/prefix"
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
           --build-config="${{ matrix.config }}"
           --build-link="${{ matrix.link }}"
           ${{ matrix.options }}
+
+      - name: Inventory potential intermediate state
+        continue-on-error: true
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        run: |
+          du -h
+          ls -lahR
 
       - name: Execute installation - target
         shell: bash
@@ -1465,8 +1489,8 @@ jobs:
           ./builds/cmake/install-cmake.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
-          --prefix="${{ github.workspace }}/prefix"
           --build-limit=target
+          --prefix="${{ github.workspace }}/prefix"
           --build-post-install-clean
           --build-obj-dir="obj"
           --build-obj-dir-relative
@@ -1905,8 +1929,17 @@ jobs:
           ./builds/cmake/install-presets.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
+          --build-limit=dependencies
           --build-preset="${{ matrix.preset }}"
           ${{ matrix.options }}
+
+      - name: Inventory potential intermediate state
+        continue-on-error: true
+        shell: bash
+        working-directory: 'libbitcoin-explorer'
+        run: |
+          du -h
+          ls -lahR
 
       - name: Execute installation - target
         shell: bash
@@ -1918,6 +1951,7 @@ jobs:
           ./builds/cmake/install-presets.sh
           --build-use-local-src
           --build-src-dir="${{ github.workspace }}"
+          --build-limit=target
           --build-preset="${{ matrix.preset }}"
           ${{ matrix.options }}
 
