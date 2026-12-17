@@ -1,0 +1,25 @@
+class LibbitcoinExplorer < Formula
+  desc "Bitcoin Command Line Tool"
+  homepage "https://github.com/libbitcoin/libbitcoin-explorer"
+  version "@VERSION@"
+  license "AGPL-3.0-or-later"
+
+  on_macos do
+    on_arm do
+      url "@RELEASE_URL@/bx-macos-arm64"
+      sha256 "@SHA256_ARM64@"
+    end
+    on_intel do
+      url "@RELEASE_URL@/bx-macos-x64"
+      sha256 "@SHA256_X64@"
+    end
+  end
+
+  def install
+    bin.install Dir["bx-macos-*"].first => "bx"
+  end
+
+  test do
+    system bin/"bx", "version"
+  end
+end
