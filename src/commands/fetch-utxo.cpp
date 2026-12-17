@@ -95,7 +95,7 @@ console_result fetch_utxo::invoke(std::ostream& output,
     const selection algorithm = get_algorithm_option();
     const auto satoshi = get_satoshi_argument();
     const hash_digest& hash = get_hash_argument();
-    const auto path = "address/" + encode_hash(hash);
+    const auto path = "address/" + encode_hash(hash) + "/confirmed";
     client server(*this, get_server_url_argument());
 
     json::value response{};
