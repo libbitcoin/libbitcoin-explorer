@@ -176,6 +176,9 @@ void broadcast(const function<void(shared_ptr<command>)> func)
     func(make_shared<noise_public>());
     func(make_shared<p2mr_address>());
     func(make_shared<p2mr_control>());
+    func(make_shared<p521_new>());
+    func(make_shared<p521_public>());
+    func(make_shared<p521_sign>());
     func(make_shared<qrcode>());
     func(make_shared<ripemd160>());
     func(make_shared<satoshi_to_btc>());
@@ -522,6 +525,12 @@ shared_ptr<command> find(const string& symbol)
         return make_shared<p2mr_address>();
     if (symbol == p2mr_control::symbol())
         return make_shared<p2mr_control>();
+    if (symbol == p521_new::symbol())
+        return make_shared<p521_new>();
+    if (symbol == p521_public::symbol())
+        return make_shared<p521_public>();
+    if (symbol == p521_sign::symbol())
+        return make_shared<p521_sign>();
     if (symbol == qrcode::symbol())
         return make_shared<qrcode>();
     if (symbol == ripemd160::symbol())

@@ -752,6 +752,21 @@ BC_AUTO_TEST_CASE(generated__symbol__p2mr_control__returns_expected_value)
     BC_REQUIRE_EQUAL(p2mr_control::symbol(), "p2mr-control");
 }
 
+BC_AUTO_TEST_CASE(generated__symbol__p521_new__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(p521_new::symbol(), "p521-new");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__p521_public__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(p521_public::symbol(), "p521-public");
+}
+
+BC_AUTO_TEST_CASE(generated__symbol__p521_sign__returns_expected_value)
+{
+    BC_REQUIRE_EQUAL(p521_sign::symbol(), "p521-sign");
+}
+
 BC_AUTO_TEST_CASE(generated__symbol__qrcode__returns_expected_value)
 {
     BC_REQUIRE_EQUAL(qrcode::symbol(), "qrcode");

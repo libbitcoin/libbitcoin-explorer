@@ -2074,6 +2074,65 @@ BC_AUTO_TEST_CASE(generated__property__p2mr_control__round_trips)
     BC_REQUIRE_EQUAL(serial(command.get_version_option()), serial(version_option));
 }
 
+BC_AUTO_TEST_CASE(generated__property__p521_new__round_trips)
+{
+    p521_new command;
+
+    const system::config::base16 entropy_argument{ "baadf00d" };
+    command.set_entropy_argument(entropy_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_entropy_argument()), serial(entropy_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__p521_public__round_trips)
+{
+    p521_public command;
+
+    const system::config::base16 p521_secret_argument{ "baadf00d" };
+    command.set_p521_secret_argument(p521_secret_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_p521_secret_argument()), serial(p521_secret_argument));
+}
+
+BC_AUTO_TEST_CASE(generated__property__p521_sign__round_trips)
+{
+    p521_sign command;
+
+    const system::config::base16 p521_secret_argument{ "baadf00d" };
+    command.set_p521_secret_argument(p521_secret_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_p521_secret_argument()), serial(p521_secret_argument));
+
+    const system::config::script contract_argument{ "dup hash160 [001fa7459a6cfc64bdc178ba7e7a21603bb2568f] equalverify checksig" };
+    command.set_contract_argument(contract_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_contract_argument()), serial(contract_argument));
+
+    const system::config::transaction transaction_argument{ "0100000001b3807042c92f449bbf79b33ca59d7dfec7f4cc71096704a9c526dddf496ee0970100000000ffffffff01905f0100000000001976a91418c0bd8d1818f1bf99cb1df2269c645318ef7b7388ac00000000" };
+    command.set_transaction_argument(transaction_argument);
+    BC_REQUIRE_EQUAL(serial(command.get_transaction_argument()), serial(transaction_argument));
+
+    const bool anyone_option{ true };
+    command.set_anyone_option(anyone_option);
+    BC_REQUIRE_EQUAL(serial(command.get_anyone_option()), serial(anyone_option));
+
+    const uint32_t index_option{ 42 };
+    command.set_index_option(index_option);
+    BC_REQUIRE_EQUAL(serial(command.get_index_option()), serial(index_option));
+
+    const explorer::config::sighash sign_type_option{ "all" };
+    command.set_sign_type_option(sign_type_option);
+    BC_REQUIRE_EQUAL(serial(command.get_sign_type_option()), serial(sign_type_option));
+
+    const std::vector<system::config::output> prevouts_option{ { "[baadf00d]:42" } };
+    command.set_prevouts_option(prevouts_option);
+    BC_REQUIRE_EQUAL(serial(command.get_prevouts_option()), serial(prevouts_option));
+
+    const system::config::base16 auxiliary_option{ "baadf00d" };
+    command.set_auxiliary_option(auxiliary_option);
+    BC_REQUIRE_EQUAL(serial(command.get_auxiliary_option()), serial(auxiliary_option));
+
+    const bool tapscript_option{ true };
+    command.set_tapscript_option(tapscript_option);
+    BC_REQUIRE_EQUAL(serial(command.get_tapscript_option()), serial(tapscript_option));
+}
+
 BC_AUTO_TEST_CASE(generated__property__qrcode__round_trips)
 {
     qrcode command;

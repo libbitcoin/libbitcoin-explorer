@@ -197,6 +197,9 @@
     <ClCompile Include="..\..\..\..\test\commands\noise-public.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\p2mr-address.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\p2mr-control.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\p521-new.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\p521-public.cpp" />
+    <ClCompile Include="..\..\..\..\test\commands\p521-sign.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\qrcode.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\ripemd160.cpp" />
     <ClCompile Include="..\..\..\..\test\commands\satoshi-to-btc.cpp" />

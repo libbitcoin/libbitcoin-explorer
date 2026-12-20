@@ -2057,6 +2057,48 @@ BC_AUTO_TEST_CASE(generated__help__p2mr_control__okay_output)
     BC_REQUIRE(!output.str().empty());
 }
 
+BC_AUTO_TEST_CASE(generated__help__p521_new__okay_output)
+{
+    p521_new command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "p521-new", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__p521_public__okay_output)
+{
+    p521_public command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "p521-public", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
+BC_AUTO_TEST_CASE(generated__help__p521_sign__okay_output)
+{
+    p521_sign command;
+    std::string message;
+    std::stringstream input, output;
+    const char* argv[]{ "p521-sign", "--help" };
+    parser metadata(command);
+    BC_REQUIRE(metadata.parse(message, input, 2, argv));
+    BC_REQUIRE(metadata.help());
+    command.write_help(output);
+    BC_REQUIRE(message.empty());
+    BC_REQUIRE(!output.str().empty());
+}
+
 BC_AUTO_TEST_CASE(generated__help__qrcode__okay_output)
 {
     qrcode command;

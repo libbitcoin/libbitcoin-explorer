@@ -163,6 +163,9 @@ src_libbitcoin_explorer_la_SOURCES = \
     ${srcdir}/../../src/commands/noise-public.cpp \
     ${srcdir}/../../src/commands/p2mr-address.cpp \
     ${srcdir}/../../src/commands/p2mr-control.cpp \
+    ${srcdir}/../../src/commands/p521-new.cpp \
+    ${srcdir}/../../src/commands/p521-public.cpp \
+    ${srcdir}/../../src/commands/p521-sign.cpp \
     ${srcdir}/../../src/commands/qrcode.cpp \
     ${srcdir}/../../src/commands/ripemd160.cpp \
     ${srcdir}/../../src/commands/satoshi-to-btc.cpp \
@@ -419,6 +422,9 @@ include_bitcoin_explorer_commands_HEADERS = \
     ${srcdir}/../../include/bitcoin/explorer/commands/noise-public.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/p2mr-address.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/p2mr-control.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/p521-new.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/p521-public.hpp \
+    ${srcdir}/../../include/bitcoin/explorer/commands/p521-sign.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/qrcode.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/ripemd160.hpp \
     ${srcdir}/../../include/bitcoin/explorer/commands/satoshi-to-btc.hpp \
@@ -644,6 +650,9 @@ test_libbitcoin_explorer_test_SOURCES = \
     ${srcdir}/../../test/commands/noise-public.cpp \
     ${srcdir}/../../test/commands/p2mr-address.cpp \
     ${srcdir}/../../test/commands/p2mr-control.cpp \
+    ${srcdir}/../../test/commands/p521-new.cpp \
+    ${srcdir}/../../test/commands/p521-public.cpp \
+    ${srcdir}/../../test/commands/p521-sign.cpp \
     ${srcdir}/../../test/commands/qrcode.cpp \
     ${srcdir}/../../test/commands/ripemd160.cpp \
     ${srcdir}/../../test/commands/satoshi-to-btc.cpp \
