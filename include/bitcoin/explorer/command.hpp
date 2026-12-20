@@ -320,7 +320,7 @@ public:
         (
             "forks.bip_panic",
             po::setting(&setting_.forks.bip_panic),
-            "SHRINCS as a bip_csmux signature scheme, defaults to {} (soft fork)."
+            "SHRINCS, and P-521 with bip_p521, as bip_csmux signature schemes, defaults to {} (soft fork)."
         )
         (
             "forks.bip_hashcover",
