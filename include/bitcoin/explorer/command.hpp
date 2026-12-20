@@ -328,6 +328,11 @@ public:
             "SHRINCS signature opcodes in tapscript, defaults to {} (soft fork)."
         )
         (
+            "forks.bip_p521",
+            po::setting(&setting_.forks.bip_p521),
+            "P-521 schnorr public keys in tapscript, defaults to {} (soft fork)."
+        )
+        (
             "forks.time_warp_patch",
             po::setting(&setting_.forks.time_warp_patch),
             "Assume time_warp_patch activation if enabled, defaults to {} (testnet4)."
@@ -952,6 +957,22 @@ public:
     }
 
     /**
+     * Get the value of the forks.bip_p521 setting.
+     */
+    virtual bool get_forks_bip_p521_setting() const
+    {
+        return setting_.forks.bip_p521;
+    }
+
+    /**
+     * Set the value of the forks.bip_p521 setting.
+     */
+    virtual void set_forks_bip_p521_setting(bool value)
+    {
+        setting_.forks.bip_p521 = value;
+    }
+
+    /**
      * Get the value of the forks.time_warp_patch setting.
      */
     virtual bool get_forks_time_warp_patch_setting() const
@@ -1421,6 +1442,7 @@ private:
                 bip_csmux(),
                 bip_panic(),
                 bip_hashcover(),
+                bip_p521(),
                 time_warp_patch(),
                 block_storm_patch(),
                 signet(),
@@ -1456,6 +1478,7 @@ private:
             bool bip_csmux;
             bool bip_panic;
             bool bip_hashcover;
+            bool bip_p521;
             bool time_warp_patch;
             bool block_storm_patch;
             bool signet;
