@@ -215,6 +215,9 @@
     <ClCompile Include="..\..\..\..\src\commands\noise-public.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\p2mr-address.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\p2mr-control.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\p521-new.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\p521-public.cpp" />
+    <ClCompile Include="..\..\..\..\src\commands\p521-sign.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\qrcode.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\ripemd160.cpp" />
     <ClCompile Include="..\..\..\..\src\commands\satoshi-to-btc.cpp" />
@@ -443,6 +446,9 @@
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\noise-public.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p2mr-address.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p2mr-control.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p521-new.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p521-public.hpp" />
+    <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\p521-sign.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\qrcode.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\ripemd160.hpp" />
     <ClInclude Include="..\..\..\..\include\bitcoin\explorer\commands\satoshi-to-btc.hpp" />

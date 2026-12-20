@@ -752,6 +752,21 @@ BC_AUTO_TEST_CASE(generated__find__p2mr_control__returns_object)
     BC_REQUIRE(find("p2mr-control") != nullptr);
 }
 
+BC_AUTO_TEST_CASE(generated__find__p521_new__returns_object)
+{
+    BC_REQUIRE(find("p521-new") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__p521_public__returns_object)
+{
+    BC_REQUIRE(find("p521-public") != nullptr);
+}
+
+BC_AUTO_TEST_CASE(generated__find__p521_sign__returns_object)
+{
+    BC_REQUIRE(find("p521-sign") != nullptr);
+}
+
 BC_AUTO_TEST_CASE(generated__find__qrcode__returns_object)
 {
     BC_REQUIRE(find("qrcode") != nullptr);

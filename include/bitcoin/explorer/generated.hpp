@@ -165,6 +165,9 @@
 #include <bitcoin/explorer/commands/noise-public.hpp>
 #include <bitcoin/explorer/commands/p2mr-address.hpp>
 #include <bitcoin/explorer/commands/p2mr-control.hpp>
+#include <bitcoin/explorer/commands/p521-new.hpp>
+#include <bitcoin/explorer/commands/p521-public.hpp>
+#include <bitcoin/explorer/commands/p521-sign.hpp>
 #include <bitcoin/explorer/commands/qrcode.hpp>
 #include <bitcoin/explorer/commands/ripemd160.hpp>
 #include <bitcoin/explorer/commands/satoshi-to-btc.hpp>

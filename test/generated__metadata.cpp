@@ -1188,6 +1188,30 @@ BC_AUTO_TEST_CASE(generated__metadata__p2mr_control__returns_expected_values)
     BC_REQUIRE(!command.requires_raw_output());
 }
 
+BC_AUTO_TEST_CASE(generated__metadata__p521_new__returns_expected_values)
+{
+    p521_new command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__p521_public__returns_expected_values)
+{
+    p521_public command;
+    BC_REQUIRE_EQUAL(command.category(), "WALLET");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
+BC_AUTO_TEST_CASE(generated__metadata__p521_sign__returns_expected_values)
+{
+    p521_sign command;
+    BC_REQUIRE_EQUAL(command.category(), "TRANSACTION");
+    BC_REQUIRE(!command.requires_raw_input());
+    BC_REQUIRE(!command.requires_raw_output());
+}
+
 BC_AUTO_TEST_CASE(generated__metadata__qrcode__returns_expected_values)
 {
     qrcode command;

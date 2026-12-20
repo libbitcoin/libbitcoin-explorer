@@ -152,6 +152,9 @@ _bx()
         noise-public
         p2mr-address
         p2mr-control
+        p521-new
+        p521-public
+        p521-sign
         qrcode
         ripemd160
         satoshi-to-btc
@@ -383,6 +386,9 @@ _bx()
             ;;
         p2mr-control)
             options="--path -p --version -v"
+            ;;
+        p521-sign)
+            options="--anyone -a --index -i --sign_type -s --prevout -p --auxiliary -x --tapscript -t"
             ;;
         qrcode)
             options="--margin -m --pixels -p --version -v"
