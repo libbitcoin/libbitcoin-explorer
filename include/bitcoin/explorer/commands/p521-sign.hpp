@@ -43,7 +43,7 @@ namespace commands {
 #define BX_P521_SIGN_INVALID_AUXILIARY \
     "The auxiliary randomness is not 32 bytes."
 #define BX_P521_SIGN_INVALID_SIGN_TYPE \
-    "The default sign type requires tapscript."
+    "The default sign type does not combine with anyone."
 #define BX_P521_SIGN_FAILED \
     "The signing operation failed."
 
@@ -91,7 +91,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Create a P-521 schnorr endorsement for a script tree leaf of a transaction input, of leaf version 0xc2 unless tapscript is set.";
+        return "Create a P-521 schnorr endorsement for a leaf version 0xc2 script tree leaf of a transaction input.";
     }
 
     /**
@@ -155,7 +155,7 @@ public:
         (
             "sign_type,s",
             value<explorer::config::sighash>(&option_.sign_type),
-            "A token that indicates how the transaction should be hashed for signing. Options are 'all', 'none', and 'single', and with tapscript 'default', defaults to 'all'."
+            "A token that indicates how the transaction should be hashed for signing. Options are 'default', 'all', 'none', and 'single', defaults to 'all'."
         )
         (
             "prevout,p",
@@ -166,11 +166,6 @@ public:
             "auxiliary,x",
             value<system::config::base16>(&option_.auxiliary),
             "The 32 bytes of auxiliary randomness of the signature, defaults to zero."
-        )
-        (
-            "tapscript,t",
-            value<bool>(&option_.tapscript)->zero_tokens(),
-            "Sign for a leaf version 0xc0 leaf, where the default sign type omits the sign type byte."
         )
         (
             "P521_SECRET",
@@ -346,23 +341,6 @@ public:
         option_.auxiliary = value;
     }
 
-    /**
-     * Get the value of the tapscript option.
-     */
-    virtual bool& get_tapscript_option()
-    {
-        return option_.tapscript;
-    }
-
-    /**
-     * Set the value of the tapscript option.
-     */
-    virtual void set_tapscript_option(
-        const bool& value)
-    {
-        option_.tapscript = value;
-    }
-
 private:
 
     /**
@@ -396,8 +374,7 @@ private:
             index(),
             sign_type(),
             prevouts(),
-            auxiliary(),
-            tapscript()
+            auxiliary()
         {
         }
 
@@ -406,7 +383,6 @@ private:
         explorer::config::sighash sign_type;
         std::vector<system::config::output> prevouts;
         system::config::base16 auxiliary;
-        bool tapscript;
     } option_;
 };
 

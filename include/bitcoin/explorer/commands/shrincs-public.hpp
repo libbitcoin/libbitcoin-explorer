@@ -37,7 +37,7 @@ namespace commands {
 #define BX_SHRINCS_PUBLIC_INVALID_SECRET \
     "The secret is not 48 bytes."
 #define BX_SHRINCS_PUBLIC_INVALID_DEPTH \
-    "The depth of a balanced tree exceeds 64."
+    "The depth of a balanced tree exceeds 32."
 
 /**
  * Class to implement the shrincs-public command.
@@ -140,7 +140,7 @@ public:
         (
             "balanced,b",
             value<bool>(&option_.balanced)->zero_tokens(),
-            "Use a balanced stateful tree, of depth up to 64, defaults to unbalanced."
+            "Use a balanced stateful tree, of depth up to 32, defaults to unbalanced."
         )
         (
             "SHRINCS_SECRET",

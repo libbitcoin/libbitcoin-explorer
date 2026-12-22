@@ -25,8 +25,7 @@ BC_AUTO_TEST_SUITE(p521_sign__invoke)
 
 #define P521_SIGN_SECRET "0042ea1882caaa1477fd449c7e8b01096c3c626bc8ab2d251ca626e3643276a75bb32eaee92a1e500310cae508e61e00c4ea1fd101f6a63452755ecb458d6d79eba4"
 #define P521_SIGN_PUBLIC "0151e8d91095023f14b08b15834b42f153be2a8ca68610645d7d90b1401836b20823e11d4a3e750ab3865c614d82233067baaf62843a61165d0423d18897bc0bfa02"
-#define P521_SIGN_LEAF "[04" P521_SIGN_PUBLIC "] checksig"
-#define P521_SIGN_TAPSCRIPT_LEAF "[" P521_SIGN_PUBLIC "] checksig"
+#define P521_SIGN_LEAF "[" P521_SIGN_PUBLIC "] checksig"
 #define P521_SIGN_PREVOUT "2 [c525714a7f49c28aedbbba78c005931a81c234b2f6c99a73e4d06082adc8bf2b]:42"
 #define P521_SIGN_TX "010000000101000000000000000000000000000000000000000000000000000000000000000000000000ffffffff012a000000000000000000000000"
 
@@ -65,14 +64,13 @@ BC_AUTO_TEST_CASE(p521_sign__invoke__csmux_leaf__verified)
     BC_REQUIRE(secp521r1_schnorr::verify(signature, base16_array(P521_SIGN_PUBLIC), hash));
 }
 
-BC_AUTO_TEST_CASE(p521_sign__invoke__tapscript_default_sign_type__verified_without_sign_type)
+BC_AUTO_TEST_CASE(p521_sign__invoke__default_sign_type__verified_without_sign_type)
 {
     BX_DECLARE_COMMAND(p521_sign);
-    command.set_tapscript_option(true);
     command.set_sign_type_option({ "default" });
     command.set_prevouts_option({ { P521_SIGN_PREVOUT } });
     command.set_p521_secret_argument({ P521_SIGN_SECRET });
-    command.set_contract_argument({ P521_SIGN_TAPSCRIPT_LEAF });
+    command.set_contract_argument({ P521_SIGN_LEAF });
     command.set_transaction_argument({ P521_SIGN_TX });
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
@@ -80,19 +78,18 @@ BC_AUTO_TEST_CASE(p521_sign__invoke__tapscript_default_sign_type__verified_witho
     BC_REQUIRE(decode_base16(endorsement, trim_copy(output.str())));
     BC_REQUIRE_EQUAL(endorsement.size(), array_count<secp521r1_schnorr::signature_t>);
 
-    const auto hash = p521_sign_hash(P521_SIGN_TAPSCRIPT_LEAF, chain::tapscript_version, chain::coverage::hash_default);
+    const auto hash = p521_sign_hash(P521_SIGN_LEAF, chain::csmux_leaf_version, chain::coverage::hash_default);
     const auto signature = data_slice{ endorsement }.to_array<array_count<secp521r1_schnorr::signature_t>>();
     BC_REQUIRE(secp521r1_schnorr::verify(signature, base16_array(P521_SIGN_PUBLIC), hash));
 }
 
-BC_AUTO_TEST_CASE(p521_sign__invoke__tapscript_all_auxiliary__verified_with_sign_type)
+BC_AUTO_TEST_CASE(p521_sign__invoke__all_auxiliary__verified_with_sign_type)
 {
     BX_DECLARE_COMMAND(p521_sign);
-    command.set_tapscript_option(true);
     command.set_auxiliary_option({ "c86958a86209fe80c7b0a17dae1669175179d103e87daa8a7bc16193aa34759d" });
     command.set_prevouts_option({ { P521_SIGN_PREVOUT } });
     command.set_p521_secret_argument({ P521_SIGN_SECRET });
-    command.set_contract_argument({ P521_SIGN_TAPSCRIPT_LEAF });
+    command.set_contract_argument({ P521_SIGN_LEAF });
     command.set_transaction_argument({ P521_SIGN_TX });
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
@@ -101,28 +98,15 @@ BC_AUTO_TEST_CASE(p521_sign__invoke__tapscript_all_auxiliary__verified_with_sign
     BC_REQUIRE_EQUAL(endorsement.size(), add1(array_count<secp521r1_schnorr::signature_t>));
     BC_REQUIRE_EQUAL(endorsement.back(), chain::coverage::hash_all);
 
-    const auto hash = p521_sign_hash(P521_SIGN_TAPSCRIPT_LEAF, chain::tapscript_version, chain::coverage::hash_all);
+    const auto hash = p521_sign_hash(P521_SIGN_LEAF, chain::csmux_leaf_version, chain::coverage::hash_all);
     const auto signature = data_slice{ endorsement }.to_array<array_count<secp521r1_schnorr::signature_t>>();
     BC_REQUIRE(secp521r1_schnorr::verify(signature, base16_array(P521_SIGN_PUBLIC), hash));
 }
 
-BC_AUTO_TEST_CASE(p521_sign__invoke__tapscript_default_sign_type_anyone__failure_error)
+BC_AUTO_TEST_CASE(p521_sign__invoke__default_sign_type_anyone__failure_error)
 {
     BX_DECLARE_COMMAND(p521_sign);
-    command.set_tapscript_option(true);
     command.set_anyone_option(true);
-    command.set_sign_type_option({ "default" });
-    command.set_prevouts_option({ { P521_SIGN_PREVOUT } });
-    command.set_p521_secret_argument({ P521_SIGN_SECRET });
-    command.set_contract_argument({ P521_SIGN_TAPSCRIPT_LEAF });
-    command.set_transaction_argument({ P521_SIGN_TX });
-    BX_REQUIRE_FAILURE(command.invoke(output, error));
-    BX_REQUIRE_ERROR(BX_P521_SIGN_INVALID_SIGN_TYPE "\n");
-}
-
-BC_AUTO_TEST_CASE(p521_sign__invoke__default_sign_type__failure_error)
-{
-    BX_DECLARE_COMMAND(p521_sign);
     command.set_sign_type_option({ "default" });
     command.set_prevouts_option({ { P521_SIGN_PREVOUT } });
     command.set_p521_secret_argument({ P521_SIGN_SECRET });
