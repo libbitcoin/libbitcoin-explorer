@@ -52,10 +52,10 @@ BC_AUTO_TEST_CASE(shrincs_public__invoke__balanced_depth_five__okay_output)
     BX_REQUIRE_OUTPUT("fd88bc133af444b91aa77bcd01bd27dda8750154f486a3e00a563d51d96729add5dab9e1d2e67006791e40f0a8e5f1a9\n");
 }
 
-BC_AUTO_TEST_CASE(shrincs_public__invoke__balanced_depth_above_64__failure_error)
+BC_AUTO_TEST_CASE(shrincs_public__invoke__balanced_depth_above_32__failure_error)
 {
     BX_DECLARE_COMMAND(shrincs_public);
-    command.set_depth_option(65);
+    command.set_depth_option(33);
     command.set_balanced_option(true);
     command.set_shrincs_secret_argument({ "659f1db58b8e2d879fc3915ba778c93b62262cbc144bf4707d0705780ba2e2e8fd88bc133af444b91aa77bcd01bd27dd" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));

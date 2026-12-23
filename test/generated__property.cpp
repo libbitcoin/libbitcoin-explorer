@@ -2127,10 +2127,6 @@ BC_AUTO_TEST_CASE(generated__property__p521_sign__round_trips)
     const system::config::base16 auxiliary_option{ "baadf00d" };
     command.set_auxiliary_option(auxiliary_option);
     BC_REQUIRE_EQUAL(serial(command.get_auxiliary_option()), serial(auxiliary_option));
-
-    const bool tapscript_option{ true };
-    command.set_tapscript_option(tapscript_option);
-    BC_REQUIRE_EQUAL(serial(command.get_tapscript_option()), serial(tapscript_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__qrcode__round_trips)
@@ -2333,10 +2329,6 @@ BC_AUTO_TEST_CASE(generated__property__shrincs_sign__round_trips)
     const uint64_t count_option{ 42 };
     command.set_count_option(count_option);
     BC_REQUIRE_EQUAL(serial(command.get_count_option()), serial(count_option));
-
-    const bool tapscript_option{ true };
-    command.set_tapscript_option(tapscript_option);
-    BC_REQUIRE_EQUAL(serial(command.get_tapscript_option()), serial(tapscript_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__slip39_combine__round_trips)

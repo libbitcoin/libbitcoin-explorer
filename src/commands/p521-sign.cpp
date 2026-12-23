@@ -36,7 +36,6 @@ console_result p521_sign::invoke(std::ostream& output,
     const auto sign_type = get_sign_type_option();
     const auto& prevouts = get_prevouts_option();
     const data_chunk& auxiliary = get_auxiliary_option();
-    const auto tapscript = get_tapscript_option();
     const data_chunk& secret = get_p521_secret_argument();
     const chain::script& contract = get_contract_argument();
     const tx_type& tx = get_transaction_argument();
@@ -69,7 +68,7 @@ console_result p521_sign::invoke(std::ostream& output,
 
     uint8_t hash_type = (chain::coverage)sign_type;
     const auto defaulted = (hash_type == chain::coverage::hash_default);
-    if (defaulted && (!tapscript || anyone_can_pay))
+    if (defaulted && anyone_can_pay)
     {
         error << BX_P521_SIGN_INVALID_SIGN_TYPE << std::endl;
         return console_result::failure;
@@ -85,8 +84,7 @@ console_result p521_sign::invoke(std::ostream& output,
     hash_digest hash{};
     const auto input = std::next(ins.begin(), index);
     const auto leaf = to_shared<hash_digest>(chain::taproot::leaf_hash(
-        tapscript ? chain::tapscript_version : chain::csmux_leaf_version,
-        contract));
+        chain::csmux_leaf_version, contract));
 
     if (!tx.signature_hash(hash, input, contract, (*input)->prevout->value(),
         leaf, chain::script_version::merkle_root, hash_type,

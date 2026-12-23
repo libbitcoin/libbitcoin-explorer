@@ -315,22 +315,17 @@ public:
         (
             "forks.bip_csmux",
             po::setting(&setting_.forks.bip_csmux),
-            "Leaf version 0xc2 (signature scheme multiplexing), defaults to {} (soft fork)."
+            "Leaf version 0xc2, 6,000 byte elements and public keys typed by size, defaults to {} (soft fork)."
         )
         (
             "forks.bip_panic",
             po::setting(&setting_.forks.bip_panic),
-            "SHRINCS, and P-521 with bip_p521, as bip_csmux signature schemes, defaults to {} (soft fork)."
-        )
-        (
-            "forks.bip_hashcover",
-            po::setting(&setting_.forks.bip_hashcover),
-            "SHRINCS signature opcodes in tapscript, defaults to {} (soft fork)."
+            "SHRINCS public keys in leaf version 0xc2, defaults to {} (soft fork)."
         )
         (
             "forks.bip_p521",
             po::setting(&setting_.forks.bip_p521),
-            "P-521 schnorr public keys in tapscript, defaults to {} (soft fork)."
+            "P-521 schnorr public keys in leaf version 0xc2, defaults to {} (soft fork)."
         )
         (
             "forks.time_warp_patch",
@@ -941,22 +936,6 @@ public:
     }
 
     /**
-     * Get the value of the forks.bip_hashcover setting.
-     */
-    virtual bool get_forks_bip_hashcover_setting() const
-    {
-        return setting_.forks.bip_hashcover;
-    }
-
-    /**
-     * Set the value of the forks.bip_hashcover setting.
-     */
-    virtual void set_forks_bip_hashcover_setting(bool value)
-    {
-        setting_.forks.bip_hashcover = value;
-    }
-
-    /**
      * Get the value of the forks.bip_p521 setting.
      */
     virtual bool get_forks_bip_p521_setting() const
@@ -1441,7 +1420,6 @@ private:
                 bip360(),
                 bip_csmux(),
                 bip_panic(),
-                bip_hashcover(),
                 bip_p521(),
                 time_warp_patch(),
                 block_storm_patch(),
@@ -1477,7 +1455,6 @@ private:
             bool bip360;
             bool bip_csmux;
             bool bip_panic;
-            bool bip_hashcover;
             bool bip_p521;
             bool time_warp_patch;
             bool block_storm_patch;
