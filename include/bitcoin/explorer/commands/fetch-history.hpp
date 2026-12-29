@@ -81,7 +81,7 @@ public:
      */
     virtual const char* description()
     {
-        return "Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.";
+        return "Get list of output points and values for a payment key, both spent and unspent. Requires a Libbitcoin server connection.";
     }
 
     /**
@@ -134,12 +134,12 @@ public:
         (
             "confirmed,o",
             value<bool>(&option_.confirmed)->zero_tokens(),
-            "Get only the confirmed history."
+            "Get only the confirmed outputs that are unspent."
         )
         (
             "unconfirmed,u",
             value<bool>(&option_.unconfirmed)->zero_tokens(),
-            "Get only the unconfirmed history."
+            "Get only the unconfirmed outputs that are unspent."
         )
         (
             "hash",

@@ -539,11 +539,11 @@
     <option name="candidate" shortcut="a" description="Get the candidate chain height, defaults to the confirmed chain." />
   </command>
 
-  <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points, values, and spends for a payment key. Requires a Libbitcoin server connection.">
+  <command symbol="fetch-history" output="history_row" category="ONLINE" network="true" description="Get list of output points and values for a payment key, both spent and unspent. Requires a Libbitcoin server connection.">
     <argument name="hash" stdin="true" type="hash256" description="The Base16 payments search key. If not specified the key is read from STDIN."/>
     <argument name="server-url" type="url" description="The URL of the Libbitcoin server to use. If not specified the URL is obtained from configuration settings or defaults."/>
-    <option name="confirmed" shortcut="o" description="Get only the confirmed history." />
-    <option name="unconfirmed" description="Get only the unconfirmed history." />
+    <option name="confirmed" shortcut="o" description="Get only the confirmed outputs that are unspent." />
+    <option name="unconfirmed" description="Get only the unconfirmed outputs that are unspent." />
     <define name="BX_FETCH_HISTORY_EXCLUSIVE" value="The confirmed and unconfirmed options are exclusive." />
   </command>
 
