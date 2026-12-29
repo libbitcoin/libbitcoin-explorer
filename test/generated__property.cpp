@@ -1200,6 +1200,10 @@ BC_AUTO_TEST_CASE(generated__property__fetch_utxo__round_trips)
     const explorer::config::algorithm algorithm_option{ "greedy" };
     command.set_algorithm_option(algorithm_option);
     BC_REQUIRE_EQUAL(serial(command.get_algorithm_option()), serial(algorithm_option));
+
+    const bool all_option{ true };
+    command.set_all_option(all_option);
+    BC_REQUIRE_EQUAL(serial(command.get_all_option()), serial(all_option));
 }
 
 BC_AUTO_TEST_CASE(generated__property__get_address__round_trips)

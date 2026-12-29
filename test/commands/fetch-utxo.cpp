@@ -104,6 +104,20 @@ BC_AUTO_TEST_CASE(fetch_utxo__invoke__greedy_insufficient__failure_error)
     BX_REQUIRE_ERROR(BX_FETCH_UTXO_INSUFFICIENT "\n");
 }
 
+BC_AUTO_TEST_CASE(fetch_utxo__invoke__all__okay_all_outputs)
+{
+    BX_DECLARE_COMMAND(fetch_utxo);
+    const http_server server{ network::http::status::ok, FETCH_UTXO_UNSPENT };
+    command.set_server_connect_timeout_seconds_setting(10);
+    command.set_server_url_argument({ server.url() });
+    command.set_hash_argument({ BX_GENESIS_BLOCK_HASH });
+    command.set_algorithm_option({ "individual" });
+    command.set_satoshi_argument(4701);
+    command.set_all_option({ true });
+    BX_REQUIRE_OKAY(command.invoke(output, error));
+    BX_REQUIRE_OUTPUT(FETCH_UTXO_UNSPENT "\n");
+}
+
 BC_AUTO_TEST_CASE(fetch_utxo__invoke__served_object__failure_error)
 {
     BX_DECLARE_COMMAND(fetch_utxo);

@@ -51,10 +51,16 @@ static uint64_t value_of(const json::value& unspent) NOEXCEPT
 }
 
 // Greedy takes the largest outputs until the amount is covered, individual
-// takes the smallest single output that covers it.
+// takes the smallest single output that covers it. All returns the full set.
 static bool select(json::array& out, const json::array& unspent,
-    uint64_t satoshi, selection algorithm) NOEXCEPT
+    uint64_t satoshi, selection algorithm, bool all) NOEXCEPT
 {
+    if (all)
+    {
+        out = unspent;
+        return true;
+    }
+
     json::array sorted(unspent);
     std::sort(sorted.begin(), sorted.end(),
         [](const json::value& left, const json::value& right) NOEXCEPT
@@ -93,6 +99,7 @@ console_result fetch_utxo::invoke(std::ostream& output,
 {
     // Bound parameters.
     const selection algorithm = get_algorithm_option();
+    const auto all = get_all_option();
     const auto satoshi = get_satoshi_argument();
     const hash_digest& hash = get_hash_argument();
     const auto path = "address/" + encode_hash(hash) + "/confirmed";
@@ -111,7 +118,7 @@ console_result fetch_utxo::invoke(std::ostream& output,
     }
 
     json::array selected{};
-    if (!select(selected, *unspent, satoshi, algorithm))
+    if (!select(selected, *unspent, satoshi, algorithm, all))
     {
         error << BX_FETCH_UTXO_INSUFFICIENT << std::endl;
         return console_result::failure;

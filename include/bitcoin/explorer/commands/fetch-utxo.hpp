@@ -146,6 +146,11 @@ public:
             "The algorithm for unspent output selection. Options are 'greedy' and 'individual', defaults to 'greedy'."
         )
         (
+            "all,A",
+            value<bool>(&option_.all)->zero_tokens(),
+            "Return all unspent outputs, ignoring the SATOSHI argument."
+        )
+        (
             "SATOSHI",
             value<uint64_t>(&argument_.satoshi)->required(),
             "The whole number of satoshi."
@@ -251,6 +256,23 @@ public:
         option_.algorithm = value;
     }
 
+    /**
+     * Get the value of the all option.
+     */
+    virtual bool& get_all_option()
+    {
+        return option_.all;
+    }
+
+    /**
+     * Set the value of the all option.
+     */
+    virtual void set_all_option(
+        const bool& value)
+    {
+        option_.all = value;
+    }
+
 private:
 
     /**
@@ -280,11 +302,13 @@ private:
     struct option
     {
         option()
-          : algorithm()
+          : algorithm(),
+            all()
         {
         }
 
         explorer::config::algorithm algorithm;
+        bool all;
     } option_;
 };
 

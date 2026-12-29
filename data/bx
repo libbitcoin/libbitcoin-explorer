@@ -334,7 +334,7 @@ _bx()
             options="--witness -w --details -d --header -r"
             ;;
         fetch-utxo)
-            options="--algorithm -a"
+            options="--algorithm -a --all -A"
             ;;
         hd-convert)
             options="--type -t --secret_version -s --public_version -v"

@@ -1501,6 +1501,7 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_utxo__okay)
     {
         "fetch-utxo",
         "--algorithm", "greedy",
+        "--all",
         "--",
         "42",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
@@ -1508,7 +1509,7 @@ BC_AUTO_TEST_CASE(generated__parse__fetch_utxo__okay)
     };
 
     parser metadata(command);
-    BC_REQUIRE(metadata.parse(message, input, 7, argv));
+    BC_REQUIRE(metadata.parse(message, input, 8, argv));
     BC_REQUIRE(message.empty());
     BC_REQUIRE(!metadata.help());
 }
