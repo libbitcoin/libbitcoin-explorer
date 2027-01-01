@@ -6,6 +6,7 @@ Maintainer: libbitcoin developers <eric@voskuil.org>
 Section: net
 Priority: optional
 Homepage: https://github.com/libbitcoin/libbitcoin-explorer
-Description: Bitcoin Command Line Tool
- Bitcoin Explorer (bx) is a command line tool for bitcoin keys, addresses,
- transactions, scripts and encodings, and for queries of a libbitcoin server.
+Description:  Bitcoin Explorer (bx) is a command line tool for bitcoin
+  keys, addresses, trnsactions, scripts nd encodings, and
+  for queries of a libbitcoin server.
+
