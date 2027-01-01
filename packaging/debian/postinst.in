@@ -1,0 +1,29 @@
+###############################################################################
+#  Copyright (c) 2014-2026 libbitcoin-explorer developers (see COPYING).
+#
+#         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
+#
+###############################################################################
+#!/usr/bin/env sh
+set -euo pipefail
+
+postinst_configure() {
+    DIRECTORY=/usr/lib/libbitcoin-explorer
+    BASELINE=@BASELINE@
+    ln -sf "${DIRECTORY}/${BASELINE}" /usr/bin/bx
+    echo "libbitcoin-explorer: installed ${BASELINE} as /usr/bin/bx."
+}
+
+case "$1" in
+    configure)
+        postinst_configure
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+    *)
+        echo "postinst called with unknown argument: $1" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

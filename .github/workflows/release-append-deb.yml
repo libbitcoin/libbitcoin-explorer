@@ -1,0 +1,316 @@
+###############################################################################
+#  Copyright (c) 2014-2026 libbitcoin-explorer developers (see COPYING).
+#
+#         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
+#
+###############################################################################
+
+name: Release - append Debian .deb files
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: >
+          Release tag (draft, prerelease, or published) whose Linux assets
+          will be packaged.
+        type: string
+        required: true
+
+      intermediate-artifact-name:
+        description: >
+          Name of the Actions artifact that will hold the generated .deb files.
+        type: string
+        default: 'debian-packages'
+        required: false
+
+      require-signed-inputs:
+        description: >
+          If true, require vars.PGP_PUBLIC_KEY and a matching .asc for every
+          staged binary; verification failures fail the job. If false, verify
+          only when both the key and a sidecar are present.
+        type: boolean
+        default: true
+        required: false
+
+  workflow_call:
+    inputs:
+      tag:
+        description: >
+          Release tag (draft, prerelease, or published) whose Linux assets
+          will be packaged.
+        type: string
+        required: true
+
+      intermediate-artifact-name:
+        description: >
+          Name of the Actions artifact that will hold the generated .deb files.
+        type: string
+        default: 'debian-packages'
+        required: false
+
+      require-signed-inputs:
+        description: >
+          If true, require vars.PGP_PUBLIC_KEY and a matching .asc for every
+          staged binary; verification failures fail the job. If false, verify
+          only when both the key and a sidecar are present.
+        type: boolean
+        default: true
+        required: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    # required to read draft releases
+    permissions:
+      contents: write
+
+    steps:
+      - name: Compute version from tag
+        id: version
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          echo "version=${TAG#v}" >> "${GITHUB_OUTPUT}"
+
+      - name: Download and stage release release assets
+        shell: bash
+        env:
+          BINARY_NAME: 'bx'
+          PATTERN: '*-linux-*'
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          PGP_PUBLIC_KEY: ${{ vars.PGP_PUBLIC_KEY }}
+          VALIDATE_SIGNATURE: ${{ inputs.require-signed-inputs }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p release-assets staging
+
+          gh release download "${TAG}" \
+            --repo "${{ github.repository }}" \
+            --pattern "${PATTERN}" \
+            --dir release-assets \
+            --clobber
+
+          echo "Downloaded assets:"
+          ls -lah release-assets/
+
+          if [ -z "$(ls -A release-assets 2>/dev/null)" ]; then
+            echo "No assets matched '${PATTERN}' for tag '${TAG}'"
+            exit 1
+          fi
+
+          if [[ "${VALIDATE_SIGNATURE}" == "true" ]] && [ -z "${PGP_PUBLIC_KEY:-}" ]; then
+            echo "Required validation impossible due to empty PGP_PUBLIC_KEY."
+            exit 1
+          fi
+
+          if [ -n "${PGP_PUBLIC_KEY:-}" ]; then
+            printf '%s\n' "${PGP_PUBLIC_KEY}" | \
+              gpg --batch --import --pinentry-mode loopback
+          fi
+
+          for ASSET in release-assets/*; do
+            [ -f "${ASSET}" ] || continue
+            NAME=$(basename "${ASSET}")
+            case "${NAME}" in
+              *.asc|*.sig|*.sha256|*.sha512|*.txt|*.md) continue ;;
+            esac
+
+            ASC="release-assets/${NAME}.asc"
+            if [ -n "${PGP_PUBLIC_KEY:-}" ]; then
+              if [ -f "${ASC}" ]; then
+                echo "Verifying '${NAME}'..."
+                gpg --batch --verify "${ASC}" "${ASSET}"
+              elif [[ "${VALIDATE_SIGNATURE}" == "true" ]]; then
+                echo "Missing required signature sidecar: '${NAME}.asc'"
+                exit 1
+              else
+                echo "No '${NAME}.asc' present; staging without verification."
+              fi
+            fi
+
+            mkdir -p "staging/${NAME}"
+            cp "${ASSET}" "staging/${NAME}/${BINARY_NAME}"
+            chmod 0755 "staging/${NAME}/${BINARY_NAME}"
+            echo "Staged ${NAME}/${BINARY_NAME}"
+          done
+
+          if [ -z "$(ls -A staging 2>/dev/null)" ]; then
+            echo "Nothing to stage after filtering sidecars"
+            exit 1
+          fi
+
+      - name: Upload staging tree
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: error
+          name: staging-tree-${{ inputs.intermediate-artifact-name }}
+          path: staging
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
+
+  package:
+    needs: [ stage ]
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+    env:
+      VERSION: ${{ needs.stage.outputs.version }}
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout packaging
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: 'project'
+          sparse-checkout: 'packaging'
+
+      - name: Retrieve staged binaries
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: staging-tree-${{ inputs.intermediate-artifact-name }}
+          path: binaries
+
+      - name: Assemble package
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PACKAGING="project/packaging/debian"
+          LIBRARY="package/usr/lib/libbitcoin-explorer"
+          mkdir -p package/DEBIAN "${LIBRARY}" packages
+
+          FOUND=0
+          for DIR in binaries/${{ matrix.pattern }}; do
+            [ -d "${DIR}" ] || continue
+            NAME=$(basename "${DIR}")
+            BIN="${DIR}/bx"
+            if [ ! -f "${BIN}" ]; then
+              # tolerate BINARY_NAME mismatches if any
+              BIN=$(find "${DIR}" -maxdepth 1 -type f ! -name '*.asc' | head -n1 || true)
+            fi
+            [ -n "${BIN}" ] && [ -f "${BIN}" ] || continue
+
+            install -m 0755 "${BIN}" "${LIBRARY}/${NAME}"
+            FOUND=1
+            echo "Packaged ${NAME}"
+          done
+
+          if [ "${FOUND}" -eq 0 ]; then
+            echo "No binaries matched pattern '${{ matrix.pattern }}'"
+            ls -lahR binaries/ || true
+            exit 1
+          fi
+
+          if [ ! -x "${LIBRARY}/${{ matrix.baseline }}" ]; then
+            echo "Baseline binary '${{ matrix.baseline }}' is missing from the package"
+            exit 1
+          fi
+
+          sed -e "s|@VERSION@|${VERSION}|" \
+              -e "s|@ARCHITECTURE@|${{ matrix.architecture }}|" \
+              -e "s|@INSTALLED_SIZE@|$(du -sk package/usr | cut -f1)|" \
+              "${PACKAGING}/control.in" > package/DEBIAN/control
+
+          sed -e "s|@BASELINE@|${{ matrix.baseline }}|" \
+              "${PACKAGING}/postinst.in" > package/DEBIAN/postinst
+
+          install -m 0755 "${PACKAGING}/prerm" package/DEBIAN/prerm
+          install -m 0755 "${PACKAGING}/postrm" package/DEBIAN/postrm
+          chmod 0755 package/DEBIAN/postinst
+
+          DEB="packages/libbitcoin-server_${VERSION}_${{ matrix.architecture }}.deb"
+          dpkg-deb --root-owner-group --build package "${DEB}"
+          dpkg-deb --info "${DEB}"
+          dpkg-deb --contents "${DEB}"
+
+      # One artifact per arch → sign_artifacts-pgp sees subdirs when pattern-downloaded.
+      - name: Upload package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: error
+          name: ${{ inputs.intermediate-artifact-name }}-${{ matrix.architecture }}
+          path: packages/*
+          retention-days: ${{ vars.ARTIFACT_RETENTION || '1' }}
+
+  sign:
+    needs: [ package ]
+
+    uses: ./.github/workflows/sign_artifacts-pgp.yml
+
+    secrets: inherit
+
+    with:
+      artifact-name: ${{ inputs.intermediate-artifact-name }}-*
+      exact-name: false
+      output-name: ${{ inputs.intermediate-artifact-name }}-signed
+      environment: pgp
+
+  append-release:
+    needs: [ package, sign ]
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download PGP-signed packages
+        if: needs.sign.outputs.signed == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: ${{ inputs.intermediate-artifact-name }}-signed
+          path: packages
+
+      - name: Download unsigned packages
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: needs.sign.outputs.signed != 'true'
+        with:
+          merge-multiple: true
+          path: packages
+          pattern: ${{ inputs.intermediate-artifact-name }}-*
+
+      - name: List packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Release assets to upload:"
+          find packages -type f \( -name '*.deb' -o -name '*.asc' \) -ls
+
+      - name: Attach packages to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          mapfile -t FILES < <(
+            find packages -type f \
+              \( -name '*.deb' -o -name '*.deb.asc' -o -name '*.asc' \) \
+              ! -name 'public_key.asc' | sort
+          )
+
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "No .deb / .asc files to upload"
+            exit 1
+          fi
+
+          gh release upload "${TAG}" \
+            --repo "${{ github.repository }}" \
+            --clobber \
+            "${FILES[@]}"
+
+          echo "Uploaded:"
+          printf '%s\n' "${FILES[@]}"
