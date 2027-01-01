@@ -163,6 +163,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - architecture: "amd64"
+            baseline: "bx-linux-x64"
+            pattern: "*x64*"
+
+          - architecture: "arm64"
+            baseline: "bx-linux-arm64"
+            pattern: "*arm64*"
+
     env:
       VERSION: ${{ needs.stage.outputs.version }}
 
