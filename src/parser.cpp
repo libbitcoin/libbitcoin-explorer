@@ -105,7 +105,7 @@ struct fork_setting
 { "forks." #name, &system::forks::name, &command::get_forks_##name##_setting, \
     &command::set_forks_##name##_setting }
 
-static const std::array<fork_setting, 32> fork_settings
+static const std::array<fork_setting, 31> fork_settings
 { {
     FORK_SETTING(difficult),
     FORK_SETTING(retarget),
@@ -137,7 +137,6 @@ static const std::array<fork_setting, 32> fork_settings
     FORK_SETTING(block_storm_patch),
     FORK_SETTING(signet),
     FORK_SETTING(ltc_time_warp_patch),
-    FORK_SETTING(ltc_retarget_overflow_patch),
     FORK_SETTING(ltc_scrypt_proof_of_work)
 } };
 
