@@ -63,7 +63,6 @@
     <setting name="block_storm_patch" type="bool" description="Assume block_storm_patch activation if enabled, defaults to {} (testnet4)." />
     <setting name="signet" type="bool" description="Require signet block solutions, defaults to {} (signet)." />
     <setting name="ltc_time_warp_patch" type="bool" description="Fix time warp bug, defaults to {} (litecoin)." />
-    <setting name="ltc_retarget_overflow_patch" type="bool" description="Fix target overflow for very low difficulty, defaults to {} (litecoin)." />
     <setting name="ltc_scrypt_proof_of_work" type="bool" description="Use scrypt hashing for proof of work, defaults to {} (litecoin)." />
   </configuration>
 

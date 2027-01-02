@@ -348,11 +348,6 @@ public:
             "Fix time warp bug, defaults to {} (litecoin)."
         )
         (
-            "forks.ltc_retarget_overflow_patch",
-            po::setting(&setting_.forks.ltc_retarget_overflow_patch),
-            "Fix target overflow for very low difficulty, defaults to {} (litecoin)."
-        )
-        (
             "forks.ltc_scrypt_proof_of_work",
             po::setting(&setting_.forks.ltc_scrypt_proof_of_work),
             "Use scrypt hashing for proof of work, defaults to {} (litecoin)."
@@ -1016,22 +1011,6 @@ public:
     }
 
     /**
-     * Get the value of the forks.ltc_retarget_overflow_patch setting.
-     */
-    virtual bool get_forks_ltc_retarget_overflow_patch_setting() const
-    {
-        return setting_.forks.ltc_retarget_overflow_patch;
-    }
-
-    /**
-     * Set the value of the forks.ltc_retarget_overflow_patch setting.
-     */
-    virtual void set_forks_ltc_retarget_overflow_patch_setting(bool value)
-    {
-        setting_.forks.ltc_retarget_overflow_patch = value;
-    }
-
-    /**
      * Get the value of the forks.ltc_scrypt_proof_of_work setting.
      */
     virtual bool get_forks_ltc_scrypt_proof_of_work_setting() const
@@ -1425,7 +1404,6 @@ private:
                 block_storm_patch(),
                 signet(),
                 ltc_time_warp_patch(),
-                ltc_retarget_overflow_patch(),
                 ltc_scrypt_proof_of_work()
             {
             }
@@ -1460,7 +1438,6 @@ private:
             bool block_storm_patch;
             bool signet;
             bool ltc_time_warp_patch;
-            bool ltc_retarget_overflow_patch;
             bool ltc_scrypt_proof_of_work;
         } forks;
 
